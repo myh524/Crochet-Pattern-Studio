@@ -1,0 +1,37 @@
+{
+  "primitive_id": "technique_jogless_color_change",
+  "title": "螺旋钩织无缝换色与防错位斜线技巧",
+  "category": "technique",
+  "shapes": [
+    "cylinder",
+    "sphere",
+    "garment_tube"
+  ],
+  "tags": [
+    "无缝换色",
+    "螺旋钩织",
+    "阶梯错位",
+    "条纹换色",
+    "引拔换色",
+    "藏线压线",
+    "防斜线",
+    "配色工艺"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.106 / 玩偶配色与无缝换色规范 #14",
+  "applicable_conditions": "适用于海魂条纹衣、长袜、蜜蜂身体、色块拼接等需要在螺旋钩织或环形圈织中保持齐平水平色带交界的部件。",
+  "recommended_params": {
+    "color_switch_step": "last_yarn_over_of_previous_stitch",
+    "jogless_first_stitch": "slip_stitch_then_BLO_sc_next_round",
+    "hide_seam_position": "center_back_or_inner_side",
+    "stripe_min_rounds": 2,
+    "carry_unused_yarn_max_rounds": 3
+  },
+  "craft_notes": "标准换色必须在旧色最后一针的“最后一次绕线拉出”步骤切换新色，使新色直接形成下一针的针辫。针对螺旋钩织天然存在的色带高低错位（阶梯感），采用经典无阶梯无缝换色三步法：1) 换入新色后，新色第 1 针钩一个平齐引拔针（SL）并适度拉松；2) 随后继续钩新色短针直至绕完一圈；3) 下一圈钩到该引拔针上方时，只挑该针内半针（BLO）或直接并入下一针脚钩织，使上下两圈高度自然咬合消除台阶。所有换色接缝点统一隐藏在玩偶背后正中或手臂内侧。2~3 圈宽的密集条纹可在织物内侧松弛挂线带色，避免频繁剪线产生大量线头。",
+  "pitfalls": [
+    "在换色时把第一针引拔针拉得过紧，下一圈根本插不进针或导致局部缩针少针。",
+    "换色后误把引拔针和起立针都算作有效针目，导致每换一次色总针数意外 +1。",
+    "螺旋钩织每圈起点会向右缓慢斜移，长条纹衣身若不定期校正起点，背面接缝会斜穿到侧面。"
+  ],
+  "verified_count": 10
+}

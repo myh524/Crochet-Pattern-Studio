@@ -1,0 +1,39 @@
+{
+  "primitive_id": "clothes_cardigan_open_back",
+  "title": "玩偶开衫/后开襟防卡头穿脱结构",
+  "category": "clothes",
+  "shapes": [
+    "garment_flat",
+    "garment_tube"
+  ],
+  "tags": [
+    "可拆卸",
+    "开衫",
+    "后开襟",
+    "外套",
+    "毛衣开衫",
+    "防卡头",
+    "片钩往返",
+    "扣眼系带",
+    "连衣裙开背"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.90 / 大头玩偶开襟上衣穿脱规范 #12",
+  "applicable_conditions": "适用于大头小身（头围远大于胸围）玩偶的可拆卸外套、开衫毛衣、背心及后开襟连衣裙，从结构上彻底规避套头卡头问题。",
+  "recommended_params": {
+    "construction_mode": "top_down_raglan_flat_rows",
+    "collar_ease_ratio": 1.12,
+    "armhole_ease_ratio": 1.2,
+    "placket_overlap_stitches": 2,
+    "closure_type": "mini_buttons_or_snap_or_ribbon",
+    "stretch_allowance": 1.18,
+    "has_opening_closure": true
+  },
+  "craft_notes": "当玩偶头部最大直径超过颈围 2 倍以上时，套头上衣极难通过头部，此时必须优先采用前开襟开衫或后开襟片钩结构。推荐“自上而下往返片钩插肩法（Top-down Raglan）”：按颈围 × 1.12 起锁针，将针数划分为前片/后片/左右袖与 4 处插肩加针筋（每处筋钩 (X, CH, X) 或 3X），片钩往返加针至腋下高度后，跳过左右袖针数并腋下加 2~4CH 形成宽松袖笼，继续往返片钩衣身下摆；最后沿门襟边缘挑钩 1~2 行短针门襟边，一侧留 2~3CH 锁针扣眼，对侧缝微型树脂扣/按扣或织细系带。因门襟可完全打开，穿脱时只需套入双臂再扣合，完全绕开大头通过性瓶颈。",
+  "pitfalls": [
+    "片钩往返行若忘记在每行末尾钩起立针或漏钩最后一针，门襟两侧边缘会歪斜成梯形。",
+    "袖笼留口过小会导致手臂塞入困难甚至扯坏袖洞，袖笼围度应至少大于手臂最大围度的 20%。",
+    "连衣裙采用后开襟时，建议开襟至少延伸至臀围最宽处，否则仍会卡在圆润肚子处无法向上拉起。"
+  ],
+  "verified_count": 9
+}

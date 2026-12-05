@@ -1,0 +1,38 @@
+{
+  "primitive_id": "limb_curved_arm_short_rows",
+  "title": "弯曲手臂基础柱体与微弯塑形",
+  "category": "limb",
+  "shapes": [
+    "tube_curved",
+    "cylinder"
+  ],
+  "tags": [
+    "手臂",
+    "弯曲手臂",
+    "手肘塑形",
+    "微弯",
+    "肢体",
+    "对折封口",
+    "上肢",
+    "自然抱姿"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.41 / 玩偶四肢曲线塑形规范 #05",
+  "applicable_conditions": "适用于需要自然向前微弯抱姿、叉腰或抬手动作的玩偶手臂与弯曲长腿，手臂直径通常为 8X~14X。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 6,
+    "arm_body_stitches_range": [8, 12],
+    "elbow_bend_position_ratio": 0.5,
+    "bend_method": "opposing_dec_inc_same_round",
+    "stuffing_ratio_upper": 0.55,
+    "top_flatten_close": true
+  },
+  "craft_notes": "在手臂中段（约总圈数 45%~55% 的手肘位置）采用“同圈对侧减加针法”实现不改变总针数的自然弯曲：在臂弯内侧钩 1~2 组隐形减针（A），在正对的臂弯外侧（肘尖处）同步钩 1~2 组加针（V），重复 1~2 圈即可使柱体形成 20°~35° 的柔和弯弧，且总针数恒定不破坏图解校验。手掌前端饱满塞棉以撑出圆润爪型，上臂顶部 1/3 处仅轻塞或空置，最后将开口对折并穿过双层针目钩短针合并封口（如 10X 对折钩 4~5X），使缝合到肩膀后自然下垂贴身、不向外炸开。",
+  "pitfalls": [
+    "整条手臂从头塞满过硬棉花会导致手臂像木棍般僵直外翘，且极难套入毛衣袖筒。",
+    "左右手臂弯弧方向与对折封口方向必须成镜像对称，否则会出现一只朝前一只朝后。",
+    "当玩偶需要穿脱长袖衣服时，手臂最大外径必须比袖口最小内径小至少 15%（含弹性余量）。"
+  ],
+  "verified_count": 6
+}

@@ -1,0 +1,41 @@
+{
+  "primitive_id": "clothes_overalls_removable",
+  "title": "可拆卸背带裤分腿连体+背带穿脱固定工艺",
+  "category": "clothes",
+  "shapes": [
+    "garment_tube",
+    "strap"
+  ],
+  "tags": [
+    "可拆卸",
+    "背带裤",
+    "工装裤",
+    "连体裤",
+    "分腿裤筒",
+    "背带",
+    "纽扣固定",
+    "玩偶衣服",
+    "穿脱通过性"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.82 / 玩偶可拆卸下装与背带规范 #11",
+  "applicable_conditions": "适用于可自由穿脱的玩偶背带裤、牛仔背带短裤及工装连体裤，通过双腿裤筒向上提穿并由前胸片与双肩背带扣合固定。",
+  "recommended_params": {
+    "leg_opening_to_foot_ratio": 1.15,
+    "hip_ease_ratio": 1.12,
+    "stretch_allowance": 1.2,
+    "crotch_join_chains": 2,
+    "bib_width_ratio_of_waist": 0.28,
+    "strap_type": "removable_button_or_cross_back",
+    "tail_hole_optional": true,
+    "tail_hole_skip_stitches": 5
+  },
+  "craft_notes": "可拆卸背带裤必须按“脚掌通过性 -> 臀围包覆性 -> 尾孔避让 -> 背带可解扣”四步校核设计。首先分别钩两条裤筒，每条裤筒最小内径（含拉伸余量）必须大于玩偶脚掌最大截面直径（通常比腿围多 4~6 针，且起针采用松弛锁针或弹力起针）；两裤筒用 2CH 裆桥合并后继续向上钩裤身至高腰线，裤身最大围度应比素体最大腹围/臀围大 10%~15%。若素体带固定圆球尾，须在后腰对应圈居中预留尾孔（跳过 4~6 针 + 对应锁针架桥）。前胸片在前腰正中挑针片钩往返 4~6 行（宽约腰围 25%~30%）；两条背带自后腰对称起钩，在背部呈 X 交叉防滑肩后绕过肩部，末端留 2~3CH 扣眼套入前胸小木扣或缝暗扣，实现真正不卡头的便捷穿脱。",
+  "pitfalls": [
+    "将背带直接缝死在前胸片上会导致穿脱时无法绕过大头和双臂，彻底失去可拆卸功能。",
+    "裤筒只按脚踝围度计算而忽略宽大脚掌，会导致裤子卡在脚底根本穿不上去。",
+    "背带未在后背做 X 交叉且玩偶溜肩时，穿好后背带极易向两侧滑落。",
+    "后片遗漏尾巴洞会导致穿裤时尾巴被压扁或裤腰无法拉到腰线。"
+  ],
+  "verified_count": 10
+}

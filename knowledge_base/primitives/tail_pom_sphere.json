@@ -1,0 +1,37 @@
+{
+  "primitive_id": "tail_pom_sphere",
+  "title": "圆球小尾与藏线收口工艺",
+  "category": "tail",
+  "shapes": [
+    "sphere"
+  ],
+  "tags": [
+    "圆球尾",
+    "兔子尾巴",
+    "小尾巴",
+    "绒球尾",
+    "藏线收口",
+    "球形尾巴",
+    "坐姿支撑"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.67 / 小型圆尾与隐形缝合规范 #09",
+  "applicable_conditions": "适用于兔子、小熊、小鹿等圆润短尾巴部件，亦可用于坐姿玩偶后方辅助三点平衡支撑。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 6,
+    "max_stitches_range": [12, 24],
+    "flat_rounds": 2,
+    "leave_open_for_sewing": true,
+    "open_end_stitches_range": [12, 18],
+    "stuffing_density": "medium_firm",
+    "body_anchor_height_ratio": 0.25
+  },
+  "craft_notes": "采用 6X 环形起针扩至 12X~24X，接 2~3 圈不加不减后减 1 圈至 12X~18X 即停针（无需完全闭口），留约 25cm 长线头用于与臀部无缝对针缝合。缝至剩余 1/4 开口时用镊子塞入饱满珍珠棉，再收紧最后一圈并采用绕针藏线法将线头穿入身体内部深处剪断，确保尾根平滑无凸起结头。当玩偶穿着可拆卸背带裤或短裙时，若尾部固定于素体臀部，则裤装后臀正中必须预留对应尺寸的尾孔（通常跳过 4~6 针并配对应锁针搭桥），或将圆球尾设计为带按扣/别针的可拆卸配件。",
+  "pitfalls": [
+    "圆球尾若完全收口成闭球再点缝到臀部，接触面过小会导致尾巴晃动甚至脱落。",
+    "玩偶穿可拆卸背带裤时忘记考虑圆球尾厚度，容易造成裤腰后侧被顶起滑落。",
+    "坐姿玩偶尾根位置过高会失去后方支撑作用，过低则会顶起臀部使玩偶前倾。"
+  ],
+  "verified_count": 9
+}

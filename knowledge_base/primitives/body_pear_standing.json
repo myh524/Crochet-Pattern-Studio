@@ -1,0 +1,39 @@
+{
+  "primitive_id": "body_pear_standing",
+  "title": "梨形下坠重心素体与防歪颈收口",
+  "category": "body",
+  "shapes": [
+    "pear",
+    "ellipsoid"
+  ],
+  "tags": [
+    "梨形身体",
+    "站立素体",
+    "下坠重心",
+    "胖肚子",
+    "防歪颈",
+    "颈部收口",
+    "身体",
+    "重心稳定"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.26 / 素体结构与重心平衡规范 #03",
+  "applicable_conditions": "适用于 Q 版软萌动物玩偶、大头小身比例（头身比约 1:1~1:1.2）以及需要稳坐或站立展示的独立躯干部件。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 6,
+    "max_belly_position_ratio": 0.35,
+    "neck_to_belly_stitch_ratio": 0.42,
+    "neck_min_stitches": 12,
+    "neck_reinforcement_rounds": 2,
+    "bottom_flatten_blo": false,
+    "weighted_pellet_optional": true
+  },
+  "craft_notes": "自下而上钩织梨形躯干时，底部迅速扩径至最大腹围（通常 36X~48X），最大直径位置控制在整体高度的下 1/3 处以降低重心；中上段采用缓步间隔减针（每隔 1~2 圈减 6 针，如 5X+A 后接 1 圈不加不减），使肩胸线条柔顺过渡而非生硬锥形。到达颈部目标针数（建议 12X~18X，且与头部开口针数完全一致）后，必须额外追加 1~2 圈不加不减的颈圈，以提供稳定的缝合立领并防止大头压弯脖颈。如需自稳坐姿，可在底部第 4~5 圈内填装少量无纺布包裹的配重胶粒并压实下腹棉花。",
+  "pitfalls": [
+    "颈部针数与头部底口针数不一致时，强行强扯缝合会导致歪头或颈部起褶。",
+    "躯干上部减针过快会让肩膀塌陷，穿戴背带裤或外套时易滑肩。",
+    "仅靠普通柔软棉花塞颈部容易在玩偶完工一周后出现低头垂头，大头玩偶必须配颈部支撑或加厚塞棉。"
+  ],
+  "verified_count": 10
+}

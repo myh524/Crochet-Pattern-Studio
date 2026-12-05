@@ -1,0 +1,40 @@
+{
+  "primitive_id": "clothes_beanie_removable",
+  "title": "可拆卸毛线帽帽围弹性留量与罗纹卷边工艺",
+  "category": "clothes",
+  "shapes": [
+    "garment_tube",
+    "sphere"
+  ],
+  "tags": [
+    "可拆卸",
+    "毛线帽",
+    "针织帽",
+    "冷帽",
+    "帽子",
+    "帽围弹性",
+    "罗纹卷边",
+    "BLO罗纹",
+    "穿脱",
+    "耳孔预留"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.74 / 玩偶可穿脱帽饰工程规范 #10",
+  "applicable_conditions": "适用于需反复自由穿脱的玩偶毛线帽、冷帽、瓜皮帽及贝雷帽，需适配头部最大围度并兼顾耳朵避让。",
+  "recommended_params": {
+    "hat_to_head_circumference_ratio": 1.08,
+    "stretch_allowance": 1.22,
+    "brim_rib_method": "BLO_short_rows_or_FPDC_BPDC",
+    "brim_fold_rows": 4,
+    "hook_size_up_mm": 0.5,
+    "ear_slit_optional": true,
+    "ear_slit_skip_stitches": 6
+  },
+  "craft_notes": "可拆卸毛线帽严禁直接照搬素体头部的最大针数与相同钩针手劲，否则套上后会紧绷卡头甚至挤压变形。工程标准为：帽身最大针数需比素体头部最大围度多 6%~12%（或同等针数改用大 0.5mm 钩针并改用弹性更好的中长针 T / 长针 F），确保横向弹性拉伸系数达到 1.18~1.25。帽檐收口强烈推荐两种弹性罗纹工艺：一是先片钩内半针短针（BLO）弹性罗纹带围合后再沿侧边挑针向上收顶；二是自帽顶环形起针向下钩至帽檐后，改用内外钩长针（FPDC/BPDC）单罗纹钩 4~6 圈并向上翻折形成卷边，既防松脱又具极佳回弹力。若玩偶带有大立耳或高位垂耳，可在耳位圈对称留出“跳过 N 针 + N 个锁针”的穿耳孔。",
+  "pitfalls": [
+    "用紧实短针（X）且与头部完全同针数钩织帽子，成品往往根本套不进头部最大径。",
+    "帽檐最后一圈若习惯性加钩一整圈引拔针（SL）收边，会彻底锁死横向弹性导致无法穿脱。",
+    "帽深过浅容易从圆滑头顶弹飞，标准帽深应覆盖头高自顶向下约 42%~50%（眉弓略上方）。"
+  ],
+  "verified_count": 11
+}

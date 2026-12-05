@@ -1,0 +1,38 @@
+{
+  "primitive_id": "clothes_pullover_clearance",
+  "title": "套头毛衣领口拉伸通过性校核工艺",
+  "category": "clothes",
+  "shapes": [
+    "garment_tube"
+  ],
+  "tags": [
+    "可拆卸",
+    "套头毛衣",
+    "卫衣",
+    "上衣",
+    "领口通过性",
+    "拉伸校核",
+    "自下而上",
+    "弹性起针",
+    "套穿"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.98 / 套头服饰穿脱通过性校核规范 #13",
+  "applicable_conditions": "适用于无开襟设计的可拆卸套头毛衣、卫衣、套头连衣裙，必须通过“领口或下摆至少一端可顺利穿过素体最大截面”的几何校核。",
+  "recommended_params": {
+    "pass_through_direction": "bottom_up_over_hips_or_top_down_over_head",
+    "min_clearance_stretch_ratio": 1.08,
+    "recommended_stretch_allowance": 1.24,
+    "collar_stitch_type": "T_or_F_or_BLO_rib",
+    "foundation_method": "foundation_hdc_or_large_hook_ch",
+    "has_opening_closure": false,
+    "fallback_back_slit_if_ratio_exceeds": 1.45
+  },
+  "craft_notes": "无开襟套头毛衣能否真正穿脱，取决于刚性几何约束：套头穿入时需满足「领口展开周长 × 针法横向拉伸系数 ≥ 头部最大周长 × 1.05」；若采用从脚底向上套穿（适用于头极大但下半身纤细的玩偶），则需满足「下摆周长 × 拉伸系数 ≥ 臀腹最大周长 × 1.08」且领口穿好后贴合脖颈。若计算得出头部周长与领口自然周长比值超过 1.45，纯毛线弹性将无法承受，此时强行做封闭套头必然卡头，必须在后领口加开 3~5 行小开衩并配一颗小纽扣或抽绳。领口与下摆起针严禁使用普通紧锁针，须改用大一号钩针起松锁针或无锁针弹性起针（FHDC），并采用中长针（T）或罗纹针提升延展性。",
+  "pitfalls": [
+    "只校验下摆能过肚子却忽略手臂无法同时塞进紧窄袖笼，导致毛衣套到胸口卡死。",
+    "套头毛衣领口过宽以强行通过大头，穿上后会滑落露肩，此时应改用后背隐形开襟或荷叶抽绳领。",
+    "普通锁针起针链几乎无横向弹性，往往成为整件套头衫最先崩断或卡死的一圈。"
+  ],
+  "verified_count": 8
+}

@@ -1,0 +1,31 @@
+# Python & virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets & environment
+.env
+.env.local
+
+# Local-only AI handover guide (kept in workspace, not pushed to remote)
+HANDOVER.md
+
+# Runtime SQLite database, user uploads, calibration & generated order outputs
+workspace/studio.db*
+workspace/orders/
+workspace/gauge_calibration.json
+workspace/demo_output/*
+!workspace/demo_output/*.glb
+!workspace/demo_output/*.obj
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

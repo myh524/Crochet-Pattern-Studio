@@ -1,0 +1,40 @@
+{
+  "primitive_id": "ear_lop_bunny_droopy",
+  "title": "垂耳兔长水滴扁耳与顶部对折缝合锚点工艺",
+  "category": "ear",
+  "shapes": [
+    "oval_flat",
+    "cone",
+    "tube_curved"
+  ],
+  "tags": [
+    "垂耳兔",
+    "长耳朵",
+    "垂耳",
+    "兔子耳朵",
+    "水滴扁耳",
+    "对折缝合",
+    "不塞棉",
+    "自然下垂"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.55 / 垂耳兔长耳造型规范 #07",
+  "applicable_conditions": "适用于垂耳兔、垂耳小狗等需要修长柔软下垂双耳的玩偶，耳朵长度通常为头部高度的 0.9~1.35 倍。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 6,
+    "ear_length_to_head_height_ratio": 1.1,
+    "max_ear_stitches_range": [16, 24],
+    "top_taper_stitches": 8,
+    "stuffing": "none",
+    "top_fold_before_sewing": true,
+    "head_anchor_round_ratio": 0.35
+  },
+  "craft_notes": "自耳尖起针（6X 环形起针），前 3~5 圈较快扩至最大耳宽（16X~24X）形成饱满圆润的下垂水滴耳坠，中段保持 4~8 圈不加不减，随后在上半段每隔 2~3 圈缓慢减 2 针收窄至耳根（8X~10X），呈现出上窄下宽的自然垂坠水滴轮廓。整只垂耳绝对不要塞棉（或仅在耳尖塞极薄一撮棉），压平后将耳根开口横向对折钩短针封口，并进一步沿纵向二次对折捏出耳廓褶皱后，缝合固定在头顶偏侧方（约头高自上而下 30%~40% 圈位）。如此既能让长耳自然贴脸垂落，也便于穿戴预留耳孔或帽檐略宽的可拆卸毛线帽。",
+  "pitfalls": [
+    "垂耳内塞入过多棉花会使其变得厚硬僵直、向外飞起，完全丧失垂耳兔柔顺下垂的神态。",
+    "耳根收口过宽且未做二次对折时，缝合点过扁缺乏立体感，容易翻折遮挡眼睛。",
+    "若玩偶搭配可拆卸毛线帽，必须明确长耳是从帽檐下方露出还是从帽子耳孔穿出，并在设计阶段校核耳根锚点高度。"
+  ],
+  "verified_count": 11
+}

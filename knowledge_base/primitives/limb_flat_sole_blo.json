@@ -1,0 +1,39 @@
+{
+  "primitive_id": "limb_flat_sole_blo",
+  "title": "平底鞋/脚掌内半针(BLO)折角立边工艺",
+  "category": "limb",
+  "shapes": [
+    "oval_flat",
+    "cylinder"
+  ],
+  "tags": [
+    "平底鞋",
+    "脚掌",
+    "鞋底",
+    "内半针",
+    "BLO",
+    "折角立边",
+    "椭圆形起针",
+    "锁针绕钩",
+    "可脱小鞋"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.48 / 鞋底与脚掌立体折边规范 #06",
+  "applicable_conditions": "适用于需要平坦底面稳固站立的玩偶脚掌、靴筒，以及可拆卸毛线小皮鞋/运动鞋，基于锁针绕钩椭圆形底片起针。",
+  "recommended_params": {
+    "start_method": "CH",
+    "foundation_chain_range": [5, 9],
+    "sole_oval_rounds": 3,
+    "wall_transition_loop_mode": "BLO",
+    "exposed_flo_usage": "decorative_sole_edge_or_slip_stitch_trim",
+    "toe_decrease_stitch": "TA_or_A",
+    "removable_shoe_ease_stitches": 2
+  },
+  "craft_notes": "采用锁针起针（常见 5~8CH）进行椭圆形绕钩：两端分别以 3X（W）或 V 扩圆，钩 2~3 圈平整鞋底。从鞋底过渡到鞋帮（或脚踝立面）的关键一圈必须整圈钩内半针（BLO）不加不减短针，利用 BLO 形成的天然折痕让立面近 90° 垂直折起，同时底部外缘自动暴露出一整圈外半针（FLO），可用于后续引拔一圈撞色鞋边或固定塑形鞋垫。脚背收弧阶段集中在鞋头正中区域使用中长针减针（TA）或连续短针减针（A），既能收出立体的饱满鞋头，又能保持后跟垂直不前倾。若作为可拆卸小鞋，鞋底总针数需比素体脚底多 2~4 针，或配合鞋带/搭扣确保顺利穿脱。",
+  "pitfalls": [
+    "鞋底过渡圈若忘记使用 BLO 直接全针钩织，鞋底边缘会圆滚滚地向上翘起，玩偶完全无法平放站立。",
+    "暴露出的 FLO 若被其他装饰步骤重复引用，需在装配单中明确圈号避免针位冲突。",
+    "脚头减针偏离椭圆长轴中线会导致鞋头歪斜，建议每圈起点放于后脚跟正中。"
+  ],
+  "verified_count": 9
+}

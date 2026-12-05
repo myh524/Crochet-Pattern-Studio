@@ -1,0 +1,72 @@
+{
+  "primitive_id": "doll_size_10_15_20cm_guide",
+  "title": "10cm/15cm/20cm 棉花娃娃正常体与胖胖体三围及穿脱松量规范",
+  "category": "technique",
+  "shapes": [
+    "garment_tube",
+    "garment_flat",
+    "raglan_top",
+    "pleated_skirt",
+    "shoe_boot"
+  ],
+  "tags": [
+    "棉花娃娃",
+    "10cm娃衣",
+    "15cm娃衣",
+    "20cm娃衣",
+    "正常体",
+    "胖胖体",
+    "海星体",
+    "娃衣尺码",
+    "三围规范",
+    "穿脱松量"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.130 / 10/15/20cm 棉花娃娃尺码与穿脱松量工程规范 #17",
+  "applicable_conditions": "适用于为 10cm、15cm、20cm 棉花娃娃（含正常体、海星体与胖胖体）打版制作可穿脱上衣、裙裤、外套、鞋靴及头饰时的尺寸换算与通过性校验。",
+  "recommended_params": {
+    "doll_10cm_normal_cm": {
+      "head_circ": 19.0,
+      "neck_circ": 8.0,
+      "chest_circ": 11.2,
+      "waist_circ": 11.8,
+      "hip_circ": 12.8,
+      "foot_length": 2.2
+    },
+    "doll_15cm_normal_cm": {
+      "head_circ": 27.0,
+      "neck_circ": 11.5,
+      "chest_circ": 15.2,
+      "waist_circ": 16.2,
+      "hip_circ": 17.8,
+      "foot_length": 3.2
+    },
+    "doll_20cm_normal_cm": {
+      "head_circ": 33.0,
+      "neck_circ": 13.8,
+      "chest_circ": 18.2,
+      "waist_circ": 19.2,
+      "hip_circ": 21.0,
+      "foot_length": 4.2
+    },
+    "doll_20cm_chubby_cm": {
+      "head_circ": 34.0,
+      "neck_circ": 14.5,
+      "chest_circ": 21.0,
+      "waist_circ": 22.8,
+      "hip_circ": 24.2,
+      "foot_length": 4.5
+    },
+    "top_chest_ease_cm": [1.5, 2.5],
+    "skirt_waist_ease_cm": [1.0, 1.8],
+    "sleeve_armhole_ease_ratio": 1.25,
+    "shoe_length_ease_cm": [0.3, 0.5]
+  },
+  "craft_notes": "棉花娃娃与真人比例截然不同，核心特征是“超大头围 + 圆润鼓肚 + 短粗四肢”，且胖胖体/海星体在胸围、肚围和腿围上比同身高正常体大 2.5~3.5cm。打版松量准则：1) 上衣优先按胸围加 1.5~2.5cm 松量（约多 4~6 针），大头体严禁无开襟直接套头，须采用后开襟纽扣/系带结构，或从脚底向上套穿（此时领口或腰口最大拉伸周长必须大于臀围 × 1.05）；2) 裙装与背带裤腰围需兼顾圆鼓小肚子，建议取实际腰围加 1.0~1.8cm 或做后背开口配按扣；3) 袖笼与裤管必须预留 ≥25% 围度松量，否则胖胖体短粗手臂和腿根极难塞入；4) 娃鞋椭圆底成品长度应比素体脚长多 0.3~0.5cm，宽多 0.2~0.3cm，既能顺滑穿脱又能稳固站立。",
+  "pitfalls": [
+    "直接把 20cm 正常体娃衣套在 20cm 胖胖体上，极易卡在肚子、裆部或袖笼处导致门襟崩开。",
+    "忽略棉花娃娃炸毛/长毛假发带来的额外头围增量（通常比光头多 2~4cm），导致帽子戴不上。",
+    "按实际腰围紧贴起针且不做后开口，套穿时无法通过更宽的臀围与腿部。"
+  ],
+  "verified_count": 12
+}

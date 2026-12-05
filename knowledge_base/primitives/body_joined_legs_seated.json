@@ -1,0 +1,36 @@
+{
+  "primitive_id": "body_joined_legs_seated",
+  "title": "双腿锁针连体坐姿素体起针工艺",
+  "category": "body",
+  "shapes": [
+    "pear",
+    "cylinder"
+  ],
+  "tags": [
+    "连体身体",
+    "双腿连体",
+    "锁针连接",
+    "坐姿素体",
+    "一体成型",
+    "无缝腿身",
+    "裆部连接"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.33 / 一体连体素体结构规范 #04",
+  "applicable_conditions": "适用于希望减少缝合工时、提升腿部牢固度及便于穿脱裤装的连体玩偶素体，双腿通过 2~4 个锁针连成完整躯干。",
+  "recommended_params": {
+    "leg_stitch_count_range": [12, 18],
+    "bridge_chain_stitches": 3,
+    "joined_round_formula": "leg1_st + leg2_st + 2 * bridge_chain_stitches",
+    "hip_increase_after_join": 6,
+    "crotch_gap_prevention": "stitch_into_back_bump_and_tighten",
+    "seated_hip_extra_front_back_diff": true
+  },
+  "craft_notes": "先分别钩织两条结构相同的腿部柱体（第一条断线，第二条不断线）。从第二条腿内侧中点起钩 2~4 个锁针（CH）作为裆桥，再直接钩入第一条腿对应内侧针目，绕第一条腿钩完一圈后，在锁针的一侧挑半针钩短针，接着绕第二条腿钩完一圈，再在锁针另一侧挑剩余半针钩短针，从而自然形成封闭的髋部大圈（总针数 = 左腿针数 + 右腿针数 + 2 × 锁针数）。连接后紧接 1~2 圈在臀部两侧或后侧微加针，可塑造饱满坐姿小屁股，且胯部无厚重缝合棱，穿脱可拆卸背带裤时顺滑不卡裆。",
+  "pitfalls": [
+    "两条腿连接角度未对齐脚尖朝向会导致成品内八字或外八字，连接前务必以记号扣标定脚尖正前方并校准内侧连接点。",
+    "裆桥锁针拉得太松会在两腿之间留下明显空洞漏棉，挑钩锁针两侧时需拉紧线并顺带挑入交界处一根过渡线。",
+    "若后续要穿可拆卸分腿背带裤，裆桥锁针数建议控制在 2~3CH，避免裤裆过紧无法拉提。"
+  ],
+  "verified_count": 7
+}

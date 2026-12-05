@@ -1,0 +1,41 @@
+{
+  "primitive_id": "chibi_cheek_asymmetric_head",
+  "title": "动漫 Q 版婴儿肥脸颊正面局部偏心加针塑形法",
+  "category": "head",
+  "shapes": [
+    "sphere",
+    "ellipsoid"
+  ],
+  "tags": [
+    "婴儿肥脸颊",
+    "动漫Q版头",
+    "二次元头型",
+    "偏心加针",
+    "正面加针",
+    "脸颊塑形",
+    "下巴收弧",
+    "拉线塑形"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.142 / 二次元 Q 版人物面部偏心塑形规范 #19",
+  "applicable_conditions": "适用于需要鲜明二次元萌感的动漫 Q 版人物头部，表现为额头饱满、面颊下半部带有柔和婴儿肥鼓包、下颌自然微收。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 6,
+    "base_max_stitches_range": [42, 60],
+    "eye_round_ratio": 0.56,
+    "cheek_increase_round_offset_below_eyes": 2,
+    "cheek_cluster_op": "V",
+    "cheek_cluster_count_per_side": 3,
+    "center_face_gap_stitches": 9,
+    "spiral_drift_compensation_stitches": -1,
+    "eye_socket_indent_pull_mm": 2.5
+  },
+  "craft_notes": "与普通动物圆球头不同，动漫 Q 版人物头部需要在眼眶下方 1~2 圈处精准塑造“正面低位婴儿肥脸颊”，同时保持后脑勺圆润平滑以便贴合假发帽底。具体做法：上半球按标准 6 的倍数错开加针至基础最大针数（如 48X 或 54X），平稳钩至眼位下 1~2 圈进入正面局部偏心加针圈——后脑勺全段不加针，仅在正面左腮位钩 `(X, V)*3`（或集中 `3V` 软鼓包），间隔中央鼻唇区 8~10X 后，在右腮位对称钩 `(V, X)*3`。随后钩 2~3 圈不加不减蓄出饱满腮肉厚度，再在腮部下方正对位置执行对称局部减针 `(X, A)*3` 快速收拢下巴线条，使侧脸呈现柔和“水滴弧”而非突兀圆球。因螺旋钩织存在向右自然偏移，规划正面中轴线时应比理论起点向左预移 1~2 针；塞棉饱满后配合隐形同色线轻拉眼角微陷 2~3mm 并向两颊外推棉花，即可凸显立体二次元幼态脸颊。",
+  "pitfalls": [
+    "正面腮部加针与下方腮底减针未上下垂直对齐，会导致脸颊下垂或左右高低脸。",
+    "忽略螺旋钩织每圈约 0.3~0.4 针的右偏累积，造成眼位、鼻梁与腮部鼓包整体歪向一侧。",
+    "后脑勺也跟着同步扩针会使头部变成扁大南瓜形，难以与标准弧度的假发帽底服帖贴合。"
+  ],
+  "verified_count": 10
+}

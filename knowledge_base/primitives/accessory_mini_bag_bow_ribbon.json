@@ -1,0 +1,44 @@
+{
+  "primitive_id": "accessory_mini_bag_bow_ribbon",
+  "title": "娃用斜挎小包、立体蝴蝶结发饰与领结配件工艺",
+  "category": "accessory",
+  "shapes": [
+    "oval_flat",
+    "strap"
+  ],
+  "tags": [
+    "斜挎小包",
+    "娃包",
+    "立体蝴蝶结",
+    "蝴蝶结发饰",
+    "领结",
+    "娃用配饰",
+    "防拉长肩带",
+    "虾辫子",
+    "迷你配件"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.196 / 娃用迷你斜挎包、立体蝴蝶结与领结配件工艺 #28",
+  "applicable_conditions": "适用于为 10cm/15cm/20cm 棉花娃娃及动漫 Q 版人物配套制作的可拆卸斜挎小包、邮差包、双马尾立体蝴蝶结发饰及学院风领结。",
+  "recommended_params": {
+    "mini_bag_sole_chains": [6, 10],
+    "mini_bag_body_rounds": [4, 7],
+    "strap_method": "CH_return_SL_or_romanian_cord",
+    "strap_length_cm_by_size": {
+      "10cm": 18.0,
+      "15cm": 24.0,
+      "20cm": 31.0
+    },
+    "bow_aspect_ratio": 2.0,
+    "bow_center_wrap_turns": [8, 12],
+    "mini_bow_mr_pattern": "(3CH, 3E, 3CH, SL)*2",
+    "fastener_options": ["mini_alligator_clip_25mm", "elastic_hair_band", "neck_ribbon_tie"]
+  },
+  "craft_notes": "迷你娃用配饰决定整套造型的完整度，工艺核心在于“小比例挺括不变形 + 防拉长肩带 + 便捷拆装结构”。1) 斜挎小包：用 6~10CH 绕钩 1~2 圈窄椭圆包底，经 1 圈 BLO 折角立边后直钩 4~7 圈包身（可单侧加钩翻盖片配微型纽扣或暗扣）；肩带严禁只钩单排锁针（极易拉长卷边），必须采用“锁针起针回钩一整排引拔针（SL）”或“虾辫子（Romanian Cord）”，长度按娃头斜套余量预留（10cm 约 18cm、15cm 约 24cm、20cm 约 31cm），确保不卡娃头。2) 立体蝴蝶结发饰与领结：中型挺括款采用“矩形片束腰法”——以宽高比约 2:1 片钩紧实短针/中长针矩形（四周引拔防卷边），居中捏褶并用同色线密绕 8~12 圈或另钩 3X 窄束腰带包裹缝合，底部可另接两根斜尾飘带；极迷你领结则采用“环起一体法”：`MR 内钩 (3CH, 3长长针, 3CH, SL)*2` 拉紧环口缠绕中心即成。背面按用途分别固定 2.5cm 迷你鸭嘴发夹、细皮筋发圈或颈围细系带实现自由拆换。",
+  "pitfalls": [
+    "包带直接用单排锁针充当，套过娃头几次后就会被拉长变形且扭曲打卷。",
+    "斜挎包肩带仅按躯干高度量取，未留出套过超大娃头的通道长度，导致成品套不上去。",
+    "蝴蝶结片材选针过大或未压紧中心束腰，佩戴后两侧结瓣容易软塌下垂失去立体蝴蝶结轮廓。"
+  ],
+  "verified_count": 10
+}

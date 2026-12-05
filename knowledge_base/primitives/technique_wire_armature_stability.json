@@ -1,0 +1,39 @@
+{
+  "primitive_id": "technique_wire_armature_stability",
+  "title": "骨架定型铁丝/颈部加固防低头工艺",
+  "category": "technique",
+  "shapes": [
+    "pear",
+    "cylinder",
+    "tube_curved"
+  ],
+  "tags": [
+    "骨架铁丝",
+    "定型铁丝",
+    "颈部加固",
+    "防低头",
+    "歪头修复",
+    "防晃动",
+    "胶棒支撑",
+    "稳固站立"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.122 / 玩偶内部支撑与防变形结构规范 #16",
+  "applicable_conditions": "适用于成品高度 ≥ 16cm、大头小身比例、细长颈部、可摆造型四肢或易点头倾倒的立姿/坐姿毛线玩偶。",
+  "recommended_params": {
+    "neck_support_options": ["double_twisted_wire_1.5mm", "hot_glue_stick_7mm", "crochet_inner_tube"],
+    "wire_diameter_mm": 1.5,
+    "wire_tip_safety_loop": true,
+    "tape_wrap_required": true,
+    "insertion_depth_head_ratio": 0.55,
+    "insertion_depth_body_ratio": 0.65,
+    "child_safe_option": "crochet_inner_tube_or_dense_cotton"
+  },
+  "craft_notes": "大头玩偶最常见的质量隐患是“颈部软塌点头”。按安全等级提供三种分级加固方案：1) 婴童安全级：钩织一根 6X 直径、长度 5~6cm 的紧实小棉柱（或加硬棉棒）居中贯通身体上部与头部下半部，并在外圈环绕压实珍珠棉；2) 常规展示级：取一段 7mm 直径热熔胶棒（两端修圆不烫熔）插入胸腔至头心，弹性好且不易折断；3) 可动造型级：采用 1.5mm~2.0mm 包胶铝线/定型铜丝双股拧合做一体十字骨架，所有金属末端必须回折成封闭小圆环并用医用胶布/电工胶带厚缠防刺出毛线，骨架置入轴心后四周均匀包裹珍珠棉填充，使头部、手臂和长耳均能稳定维持任意角度而不低头。",
+  "pitfalls": [
+    "铁丝末端未做回折圆环与胶带包裹，长时间把玩或快递挤压后会刺穿毛线针孔扎伤手指。",
+    "支撑棒插入头部深度不足（仅顶在颈口表面），依然会以棒端为支点发生剧烈歪头。",
+    "仅使用单股细铁丝（<1.0mm）反复弯折几次后容易在颈部金属疲劳折断。"
+  ],
+  "verified_count": 9
+}

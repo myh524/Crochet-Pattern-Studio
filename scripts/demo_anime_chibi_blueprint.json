@@ -1,0 +1,519 @@
+{
+  "gauge": {
+    "yarn_name": "四股牛奶棉",
+    "hook_size_mm": 2.0,
+    "stitches_per_cm": 2.4,
+    "rows_per_cm": 2.6,
+    "target_height_cm": 16.0,
+    "notation": "CN_LETTER",
+    "calibration_factor": 1.0,
+    "grams_per_100_stitches": 1.35
+  },
+  "brief": {
+    "title": "16cm 动漫 Q 版双马尾水手服少女（含可拆卸娃衣与玛丽珍鞋）",
+    "raw_description": "16cm Q 版动漫少女定制玩偶：1:1.4 头身比、正面偏心加针婴儿肥脸颊、樱花粉分层刘海假发、双腿锁针连体素体；配可拆卸后开襟奶白插肩袖水手服上衣、藏青高腰放量百褶裙与焦糖棕可拆卸玛丽珍鞋。",
+    "appearance_summary": "1:1.4 Q 版萌系比例，樱花粉长鬓角分层假发，学院风蓝白水手服套装配焦糖棕玛丽珍鞋。",
+    "expression_details": "8mm 深蓝动漫刺绣眼位于 R11–R12（间距 7 针），眼下外侧樱花粉腮红，温柔微笑小嘴。",
+    "clothing_items": ["可拆卸后开襟水手插肩袖上衣", "可拆卸藏青放量百褶裙"],
+    "accessory_items": ["可拆卸焦糖棕玛丽珍鞋"],
+    "removable_parts": ["水手插肩袖上衣", "藏青百褶裙", "焦糖棕玛丽珍鞋"],
+    "color_palette": [
+      {"name": "浅肤色", "hex": "#FDE8D7", "yarn_code": "雪妃尔萌娃娃 #02 浅肤", "usage": "头部与连体素体"},
+      {"name": "樱花粉", "hex": "#F2C6CE", "yarn_code": "雪妃尔萌娃娃 #16 浅粉", "usage": "分层假发帽底与发片"},
+      {"name": "奶白色", "hex": "#FAF7F2", "yarn_code": "雪妃尔萌娃娃 #01 奶白", "usage": "水手插肩袖上衣"},
+      {"name": "藏青", "hex": "#34495E", "yarn_code": "雪妃尔萌娃娃 #39 藏青", "usage": "放量百褶裙与水手领滚边"},
+      {"name": "焦糖棕", "hex": "#A46B48", "yarn_code": "雪妃尔萌娃娃 #46 焦糖", "usage": "玛丽珍鞋"}
+    ],
+    "checklist": [
+      {"id": "chk_1", "category": "尺寸比例", "requirement": "成品总高约 16cm（1:1.4 动漫 Q 版头身比）", "verified": false},
+      {"id": "chk_2", "category": "面部塑形", "requirement": "头部左右脸颊局部偏心加针，避免纯球形生硬感", "verified": false},
+      {"id": "chk_3", "category": "动漫发型", "requirement": "假发帽底 48 针与前刘海/鬓角/后发片占用底边针数严格配平", "verified": false},
+      {"id": "chk_4", "category": "素体工艺", "requirement": "双腿锁针 3CH 连体躯干，颈部预埋包胶铁丝防低头", "verified": false},
+      {"id": "chk_5", "category": "娃衣穿脱", "requirement": "上衣与百褶裙均采用后开襟暗扣结构，穿脱完全不卡头", "verified": false},
+      {"id": "chk_6", "category": "鞋靴结构", "requirement": "椭圆底 + BLO 折角立边 + 鞋头集中减针，可稳固套穿", "verified": false}
+    ],
+    "face_landmarks": {
+      "eye_round_range": "R11–R12",
+      "eye_spacing_stitches": 7,
+      "eye_size_mm": 8.0,
+      "eye_style": "8mm 深蓝高光动漫刺绣眼",
+      "blush_position": "眼下外侧 1 针（R12–R13 轻扫腮红/淡粉绣线）",
+      "nose_mouth_position": "R12 中央 2 针温柔弧线小嘴",
+      "eyebrow_position": "眼上方 2 圈（R9）斜绣 2 针浅棕眉",
+      "skin_hex": "#FDE8D7",
+      "eye_hex": "#2B3D59",
+      "blush_hex": "#F4A7B9"
+    },
+    "doll_fit": {
+      "doll_preset": "chibi_16cm_anime",
+      "doll_label": "16cm 动漫 Q 版人物（1:1.4 头身比）",
+      "head_circ_cm": 24.0,
+      "neck_circ_cm": 7.0,
+      "chest_circ_cm": 11.0,
+      "waist_circ_cm": 10.0,
+      "hip_circ_cm": 12.0,
+      "fit_notes": "水手服上衣与百褶裙均留有后开襟 4mm 迷你四合扣开口，兼容同尺寸 15-16cm 素体自由换装。"
+    }
+  },
+  "decisions": [
+    {
+      "topic": "动漫发型构建方案",
+      "part_ids": ["hair_wig"],
+      "selected_option_id": "opt_cap_grouped_strands",
+      "rationale": "采用 48 针贴合帽底 + 分组发片（前刘海 10 片 + 鬓角 6 片 + 后发 16 片×2 针），发缝零露白且发丝自然垂落。",
+      "options": [
+        {
+          "option_id": "opt_cap_grouped_strands",
+          "title": "假发帽底 + 分组锁针发片（推荐）",
+          "approach": "先钩贴合头围的 48 针圆片帽底，围绕底边逐组钩出刘海、鬓角与后发片",
+          "pros": ["发际线工整不露头皮", "发片弧度立体还原二次元层次", "底边针数可由程序严格配平校验"],
+          "cons": ["单条发片数量较多，需按分组做好记号扣标记"],
+          "recommended": true
+        },
+        {
+          "option_id": "opt_brush_yarn",
+          "title": "毛线植发梳毛",
+          "approach": "逐根钩挂毛线再刷毛定型",
+          "pros": ["毛绒质感柔和"],
+          "cons": ["易毛躁打结", "难以复刻动漫分缕刘海"],
+          "recommended": false
+        }
+      ]
+    },
+    {
+      "topic": "可拆卸水手服上衣穿脱结构",
+      "part_ids": ["sailor_top"],
+      "selected_option_id": "opt_raglan_open_back",
+      "rationale": "Q 版大头无法通过常规套头领口，自上而下插肩袖后开襟既免去缝合袖子，又彻底解决卡头痛点。",
+      "options": [
+        {
+          "option_id": "opt_raglan_open_back",
+          "title": "后开襟自上而下插肩袖（推荐）",
+          "approach": "锁针起领口片钩，四处插肩 W 加针后分袖，背后钉 2 颗 4mm 暗扣",
+          "pros": ["完全不卡大头", "肩线服帖免缝袖筒", "可快速替换不同袖长"],
+          "cons": ["需要在后背边缘加钩 1 行短针门襟"],
+          "recommended": true
+        },
+        {
+          "option_id": "opt_pullover_wide",
+          "title": "超大弹力领口套头衫",
+          "approach": "圈钩放大领口硬套过头",
+          "pros": ["免钉纽扣"],
+          "cons": ["领口过大露肩不贴脖", "极易把假发蹭乱"],
+          "recommended": false
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "part_id": "head",
+      "name": "Q版婴儿肥头部",
+      "category": "head",
+      "quantity": 1,
+      "removable": false,
+      "description": "采用正面左右偏心加针做出微凸婴儿肥脸颊，底部留 18 针颈口用于接入骨架。",
+      "stuffing_note": "脸颊两侧多塞入少量弹力棉顶出圆润弧度，中心预留 3mm 包胶铁丝插孔。",
+      "finish_off": "断线留 25cm 长线头用于与连体素体对针缝合。",
+      "profile": {
+        "shape": "sphere",
+        "target_height_cm": 6.8,
+        "max_diameter_cm": 6.4,
+        "start_method": "MR",
+        "start_stitches": 6,
+        "closed_end": false,
+        "open_end_diameter_cm": 2.4,
+        "primary_color": "浅肤色",
+        "primary_hex": "#FDE8D7",
+        "position_3d": [0.0, 9.2, 0.0],
+        "asymmetric_directives": [
+          {
+            "round_num": 10,
+            "zone": "left_right",
+            "shaping_op": "V",
+            "cluster_count": 3,
+            "note": "左右脸颊对称偏心集中加针，突出 Q 版圆润腮部"
+          }
+        ]
+      }
+    },
+    {
+      "part_id": "hair_wig",
+      "name": "樱花粉分层假发",
+      "category": "feature",
+      "quantity": 1,
+      "removable": false,
+      "description": "48 针贴合帽底 + 前刘海(10片) + 左右鬓角(6片) + 后披发(16片×2针)，总占用恰好 48 针。",
+      "stuffing_note": "无需塞棉，发片钩完可用低温蒸汽轻熨定型。",
+      "finish_off": "藏好线头，用定位珠针固定在头部后再隐形缝合或用酒精胶贴合。",
+      "assumptions": [
+        {
+          "id": "asm_hair_fit",
+          "part_id": "hair_wig",
+          "description": "假发帽底比头部多留 0.4cm 余量以覆盖脸颊加针弧度",
+          "risk_level": "medium",
+          "verification_hint": "试钩完帽底第 8 圈时直接扣在已塞棉的头上试戴，确保能包住后脑勺"
+        }
+      ],
+      "profile": {
+        "shape": "hair_wig",
+        "target_height_cm": 6.6,
+        "max_diameter_cm": 6.8,
+        "start_method": "MR",
+        "start_stitches": 6,
+        "closed_end": false,
+        "primary_color": "樱花粉",
+        "primary_hex": "#F2C6CE",
+        "position_3d": [0.0, 9.4, 0.0],
+        "hair_wig": {
+          "cap_max_stitches": 48,
+          "cap_rounds_after_inc": 2,
+          "strand_groups": [
+            {"group_name": "前刘海", "strand_count": 10, "chain_length": 9, "stitch_pattern": "X_T", "base_stitches_per_strand": 1, "note": "中间 4 片可略短 1 针露出眉眼"},
+            {"group_name": "左右鬓角", "strand_count": 6, "chain_length": 15, "stitch_pattern": "X_T_F", "base_stitches_per_strand": 1, "note": "左右各 3 片顺脸颊内扣包脸"},
+            {"group_name": "后披发层", "strand_count": 16, "chain_length": 19, "stitch_pattern": "X_T_F", "base_stitches_per_strand": 2, "note": "隔 1 针引拔留出自然发丝间隙"}
+          ]
+        }
+      }
+    },
+    {
+      "part_id": "body",
+      "name": "双腿锁针连体素体",
+      "category": "body",
+      "quantity": 1,
+      "removable": false,
+      "description": "单腿 12 针 + 裆部 3CH 锁针直接连体钩出躯干，腰部微收，颈部收至 18 针。",
+      "stuffing_note": "双腿与臀部塞棉扎实确保站姿稳固，胸腔至颈部插入对折包胶定型铁丝。",
+      "finish_off": "断线隐藏线头（缝合使用头部预留线头）。",
+      "profile": {
+        "shape": "joined_tubes",
+        "target_height_cm": 5.2,
+        "max_diameter_cm": 3.8,
+        "start_method": "CH",
+        "start_stitches": 30,
+        "closed_end": false,
+        "primary_color": "浅肤色",
+        "primary_hex": "#FDE8D7",
+        "position_3d": [0.0, 3.8, 0.0],
+        "joined_tubes": {
+          "leg_end_stitches": 12,
+          "bridge_chains": 3,
+          "upper_rounds": 10,
+          "waist_taper_stitches": 18
+        }
+      }
+    },
+    {
+      "part_id": "left_leg",
+      "name": "左腿（连体起针）",
+      "category": "limb",
+      "quantity": 1,
+      "symmetry_pair": "right_leg",
+      "removable": false,
+      "description": "从脚底环起 6X 扩至 12X 向上钩至大腿根部，直接衔接连体素体裆部左腿孔。",
+      "stuffing_note": "小腿塞棉紧实，脚掌平整，方便套穿可拆卸玛丽珍鞋。",
+      "finish_off": "与右腿通过 3CH 裆部锁针直接合并入 body.R1。",
+      "profile": {
+        "shape": "cylinder",
+        "target_height_cm": 3.8,
+        "max_diameter_cm": 1.6,
+        "start_method": "MR",
+        "start_stitches": 6,
+        "closed_end": false,
+        "primary_color": "浅肤色",
+        "primary_hex": "#FDE8D7",
+        "position_3d": [-1.0, 0.0, 0.0]
+      }
+    },
+    {
+      "part_id": "right_leg",
+      "name": "右腿（连体起针）",
+      "category": "limb",
+      "quantity": 1,
+      "symmetry_pair": "left_leg",
+      "removable": false,
+      "description": "与左腿对称，衔接连体素体裆部右腿孔。",
+      "stuffing_note": "与左腿塞棉紧实度保持一致，确保双脚等高站稳。",
+      "finish_off": "与左腿通过 3CH 裆部锁针直接合并入 body.R1。",
+      "profile": {
+        "shape": "cylinder",
+        "target_height_cm": 3.8,
+        "max_diameter_cm": 1.6,
+        "start_method": "MR",
+        "start_stitches": 6,
+        "closed_end": false,
+        "primary_color": "浅肤色",
+        "primary_hex": "#FDE8D7",
+        "position_3d": [1.0, 0.0, 0.0]
+      }
+    },
+    {
+      "part_id": "left_arm",
+      "name": "左臂",
+      "category": "limb",
+      "quantity": 1,
+      "symmetry_pair": "right_arm",
+      "removable": false,
+      "description": "纤细圆润 Q 版小手，末端自然微扁便于贴合身侧。",
+      "stuffing_note": "手掌轻塞少量棉，上臂少塞棉避免胳膊支棱起穿不进水手服袖筒。",
+      "profile": {
+        "shape": "cylinder",
+        "target_height_cm": 4.2,
+        "max_diameter_cm": 1.3,
+        "closed_end": false,
+        "primary_color": "浅肤色",
+        "primary_hex": "#FDE8D7",
+        "position_3d": [-2.3, 4.8, 0.0],
+        "rotation_3d": [0.0, 0.0, 0.25]
+      }
+    },
+    {
+      "part_id": "right_arm",
+      "name": "右臂",
+      "category": "limb",
+      "quantity": 1,
+      "symmetry_pair": "left_arm",
+      "removable": false,
+      "description": "与左臂完全对称。",
+      "stuffing_note": "与左臂塞棉松紧一致。",
+      "profile": {
+        "shape": "cylinder",
+        "target_height_cm": 4.2,
+        "max_diameter_cm": 1.3,
+        "closed_end": false,
+        "primary_color": "浅肤色",
+        "primary_hex": "#FDE8D7",
+        "position_3d": [2.3, 4.8, 0.0],
+        "rotation_3d": [0.0, 0.0, -0.25]
+      }
+    },
+    {
+      "part_id": "sailor_top",
+      "name": "可拆卸后开襟水手插肩袖上衣",
+      "category": "clothes",
+      "quantity": 1,
+      "removable": true,
+      "description": "自上而下插肩袖片钩上衣，后背全开襟配 2 颗 4mm 迷你暗扣，袖口与下摆可滚藏青边。",
+      "stuffing_note": "服饰无需塞棉，完成后蒸汽轻熨平整。",
+      "finish_off": "沿后背开襟两侧各钩 1 行短针门襟，缝上 2 组 4mm 暗扣或迷你珍珠扣。",
+      "profile": {
+        "shape": "raglan_top",
+        "target_height_cm": 4.2,
+        "max_diameter_cm": 4.4,
+        "start_method": "CH",
+        "start_stitches": 20,
+        "closed_end": false,
+        "primary_color": "奶白色",
+        "primary_hex": "#FAF7F2",
+        "secondary_colors": ["藏青"],
+        "position_3d": [0.0, 5.1, 0.0],
+        "raglan_top": {
+          "neck_stitches": 20,
+          "open_back": true,
+          "yoke_increase_rounds": 4,
+          "sleeve_split_chains": 3,
+          "body_rounds": 5,
+          "sleeve_rounds": 4
+        }
+      }
+    },
+    {
+      "part_id": "pleated_skirt",
+      "name": "可拆卸藏青放量百褶裙",
+      "category": "clothes",
+      "quantity": 1,
+      "removable": true,
+      "description": "高腰片钩 2 倍长针加针放量百褶裙，后腰开口暗扣，裙摆加白色滚边点缀。",
+      "stuffing_note": "服饰无需塞棉，蒸汽轻压出挺括百褶。",
+      "finish_off": "后腰缝上 1 颗 4mm 暗扣，下摆换奶白色线钩 1 行引拔或花边收尾。",
+      "profile": {
+        "shape": "pleated_skirt",
+        "target_height_cm": 3.5,
+        "max_diameter_cm": 5.8,
+        "start_method": "CH",
+        "start_stitches": 26,
+        "closed_end": false,
+        "primary_color": "藏青",
+        "primary_hex": "#34495E",
+        "secondary_colors": ["奶白色"],
+        "position_3d": [0.0, 2.4, 0.0],
+        "pleated_skirt": {
+          "waist_stitches": 26,
+          "open_back": true,
+          "pleat_multiplier": 2.0,
+          "skirt_rounds": 5,
+          "hem_stitch": "F",
+          "add_ruffle_edge": true
+        }
+      }
+    },
+    {
+      "part_id": "maryjane_shoes",
+      "name": "可拆卸玛丽珍鞋",
+      "category": "accessory",
+      "quantity": 2,
+      "removable": true,
+      "description": "椭圆鞋底 + BLO 内半针折角立边 + 鞋头集中减针，配横跨脚背锁针搭扣绊带。",
+      "stuffing_note": "鞋底可衬一层 1mm 白色不织布增加平整支撑。",
+      "finish_off": "鞋口外侧起 6CH 绊带跨过脚背引拔固定，点缀 3mm 金色迷你扣。",
+      "profile": {
+        "shape": "shoe_boot",
+        "target_height_cm": 2.2,
+        "max_diameter_cm": 2.4,
+        "start_method": "CH",
+        "start_stitches": 14,
+        "closed_end": false,
+        "primary_color": "焦糖棕",
+        "primary_hex": "#A46B48",
+        "position_3d": [0.0, 0.2, 0.0],
+        "shoe_boot": {
+          "sole_chain": 6,
+          "sole_rounds": 3,
+          "toe_decrease_rounds": 2,
+          "cuff_rounds": 2,
+          "strap_note": "横跨脚背 6CH 搭扣绊带 + 3mm 迷你扣"
+        }
+      }
+    }
+  ],
+  "assembly": [
+    {
+      "step_num": 1,
+      "source_part_id": "left_leg",
+      "target_part_id": "body",
+      "source_anchor": "left_leg.R10",
+      "target_anchor": "body.R1[st 15..26]",
+      "method": "8字形锁针连体合并（左腿槽）",
+      "anchor_mode": "ring_to_ring",
+      "leg_slot": "left",
+      "flip_child": true,
+      "offset_cm": 0.08,
+      "depends_on_steps": [],
+      "instruction": "左腿钩完 12 针后钩 3CH 裆部锁针，直接接入 body.R1 左侧 12 针腿孔连体向上钩织躯干。"
+    },
+    {
+      "step_num": 2,
+      "source_part_id": "right_leg",
+      "target_part_id": "body",
+      "source_anchor": "right_leg.R10",
+      "target_anchor": "body.R1[st 0..11]",
+      "method": "8字形锁针连体合并（右腿槽）",
+      "anchor_mode": "ring_to_ring",
+      "leg_slot": "right",
+      "flip_child": true,
+      "offset_cm": 0.08,
+      "depends_on_steps": [1],
+      "instruction": "右腿 12 针接入 body.R1 右侧腿孔，与左腿构成对称 30 针 8 字形裆部合并圈。"
+    },
+    {
+      "step_num": 3,
+      "source_part_id": "head",
+      "target_part_id": "body",
+      "source_anchor": "head.R18",
+      "target_anchor": "body.R10",
+      "method": "对针缝合 + 颈部铁丝加固",
+      "anchor_mode": "top_to_bottom",
+      "offset_cm": -0.35,
+      "depends_on_steps": [2],
+      "instruction": "将包胶铁丝从连体素体胸腔穿入头部中心，颈口 18 针对齐 body 顶端对针缝合一圈并拉紧。"
+    },
+    {
+      "step_num": 4,
+      "source_part_id": "left_arm",
+      "target_part_id": "body",
+      "source_anchor": "left_arm.R10",
+      "target_anchor": "body.R9..R10[st 4..7]",
+      "method": "对折压扁曲面贴缝",
+      "anchor_mode": "ring_to_surface",
+      "tilt_deg": -42,
+      "offset_cm": -0.22,
+      "depends_on_steps": [3],
+      "instruction": "将左臂顶端对折压扁，自然下垂 42° 缝合在素体肩线 body.R9..R10 左侧第 4–7 针。"
+    },
+    {
+      "step_num": 5,
+      "source_part_id": "right_arm",
+      "target_part_id": "body",
+      "source_anchor": "right_arm.R10",
+      "target_anchor": "body.R9..R10[st 14..17]",
+      "method": "对折压扁曲面贴缝",
+      "anchor_mode": "ring_to_surface",
+      "tilt_deg": -42,
+      "offset_cm": -0.22,
+      "depends_on_steps": [3],
+      "instruction": "将右臂与左臂严格对称，自然下垂 42° 缝合在 body.R9..R10 右侧第 14–17 针。"
+    },
+    {
+      "step_num": 6,
+      "source_part_id": "hair_wig",
+      "target_part_id": "head",
+      "source_anchor": "hair_wig.R10",
+      "target_anchor": "head.R10",
+      "method": "帽底套合 + 定位珠针固定缝合",
+      "anchor_mode": "ring_to_ring",
+      "flip_child": true,
+      "offset_cm": 0.25,
+      "depends_on_steps": [3],
+      "instruction": "先完成 R11–R12 五官刺绣与腮红，再将假发帽底边缘对齐 head.R10 眉线上方扣合，整理前刘海、鬓角与后发片弧度后固定。"
+    },
+    {
+      "step_num": 7,
+      "source_part_id": "sailor_top",
+      "target_part_id": "body",
+      "source_anchor": "sailor_top.R1",
+      "target_anchor": "body.R10",
+      "method": "后开襟暗扣穿脱",
+      "anchor_mode": "garment",
+      "wear_offset_y": -0.15,
+      "removable_action": "从背后展开上衣，依次套入左右手臂并扣合后背 2 颗 4mm 暗扣",
+      "depends_on_steps": [4, 5],
+      "clearance_rule": {
+        "opening_part_id": "sailor_top",
+        "opening_round": 1,
+        "pass_through_part_id": "head",
+        "min_stretch_ratio": 1.05,
+        "has_opening_closure": true
+      },
+      "instruction": "从肩颈处为素体穿上后开襟水手插肩袖上衣，确保腋下袖笼活动顺畅。"
+    },
+    {
+      "step_num": 8,
+      "source_part_id": "pleated_skirt",
+      "target_part_id": "body",
+      "source_anchor": "pleated_skirt.R1",
+      "target_anchor": "body.R5",
+      "method": "后开襟暗扣穿脱",
+      "anchor_mode": "garment",
+      "wear_offset_y": -2.4,
+      "removable_action": "在腰线 body.R5 处围合裙腰并扣合后背暗扣，压住水手服下摆",
+      "depends_on_steps": [7],
+      "clearance_rule": {
+        "opening_part_id": "pleated_skirt",
+        "opening_round": 1,
+        "pass_through_part_id": "body",
+        "min_stretch_ratio": 1.05,
+        "has_opening_closure": true
+      },
+      "instruction": "在腰线处穿好藏青高腰放量百褶裙，整理褶皱层次。"
+    },
+    {
+      "step_num": 9,
+      "source_part_id": "maryjane_shoes",
+      "target_part_id": "left_leg",
+      "source_anchor": "maryjane_shoes.R1",
+      "target_anchor": "left_leg.R1",
+      "method": "套穿于双脚脚底",
+      "anchor_mode": "ring_to_ring",
+      "flip_child": false,
+      "offset_cm": -0.18,
+      "removable_action": "将左右玛丽珍鞋分别套入左右脚掌，整理脚背 6CH 搭扣绊带",
+      "depends_on_steps": [1, 2],
+      "instruction": "将左右玛丽珍鞋鞋底对准左右脚底（left_leg.R1 / right_leg.R1）套穿贴合脚背。"
+    }
+  ],
+  "regenerate_rounds": true,
+  "auto_fix_lint": true,
+  "target_stage": "checked_awaiting_gate2",
+  "actor": "agent_brain",
+  "summary": "Agent 大脑直连导入：16cm 动漫 Q 版双马尾水手服少女（含可拆卸娃衣与玛丽珍鞋）"
+}

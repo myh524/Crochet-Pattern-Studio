@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crochet Pattern Studio · 定制图解打版台</title>
+  <link rel="stylesheet" href="/css/studio.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/three.module.js",
+        "three/addons/": "/vendor/three/addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Left Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32" fill="none">
+            <circle cx="18" cy="18" r="15" stroke="#C85A32" stroke-width="2.2" fill="#F9EAE4" />
+            <path d="M9 19c4-6 14-6 18 0" stroke="#C85A32" stroke-width="2" stroke-linecap="round" />
+            <path d="M11 13c4 5 10 8 16 7" stroke="#4E7A5B" stroke-width="1.8" stroke-linecap="round" />
+            <path d="M10 24c5-2 11-6 15-12" stroke="#2C241E" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="25" cy="11" r="2.2" fill="#C85A32" />
+          </svg>
+        </div>
+        <div class="brand-text">
+          <div class="brand-title">Crochet Pattern Studio</div>
+          <div class="brand-subtitle">定制图解打版台</div>
+        </div>
+      </div>
+
+      <div class="sidebar-status-bar">
+        <span class="badge badge-mode" id="llm-mode-badge" title="正在检测系统状态...">--</span>
+        <span class="status-meta" id="health-meta">加载中...</span>
+      </div>
+
+      <div class="sidebar-actions">
+        <button type="button" class="btn btn-primary btn-block" id="btn-new-order">
+          <span class="btn-icon">+</span> 新建定制单
+        </button>
+        <button type="button" class="btn btn-secondary btn-block" id="btn-open-kb">
+          <span class="btn-icon">◈</span> 工艺经验库
+          <span class="pill-count" id="kb-count-pill">0</span>
+        </button>
+      </div>
+
+      <div class="sidebar-section-header">
+        <span>打版工单</span>
+        <span class="order-count-label" id="order-count-label">0 单</span>
+      </div>
+
+      <div class="order-list" id="order-list">
+        <div class="sidebar-empty">正在加载工单列表...</div>
+      </div>
+
+      <div class="sidebar-footer">
+        <span>7 步打版工作流 · 确定性针法引擎</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-workspace" id="main-workspace">
+      <!-- View 1: New Order Form -->
+      <section class="workspace-view" id="view-new-order">
+        <div class="view-container narrow-container">
+          <header class="page-header">
+            <div>
+              <div class="eyebrow">Atelier Order Sheet · Step 1–2</div>
+              <h1>新建定制钩织打版单</h1>
+              <p class="page-subtitle">填写客户需求、目标尺寸与线材密度，系统将自动拆解核对清单并规划多套部件工艺方案。</p>
+            </div>
+            <button type="button" class="btn btn-accent-soft" id="btn-fill-flagship">
+              ✦ 一键填入旗舰示例（18cm 垂耳小兔）
+            </button>
+          </header>
+
+          <form id="new-order-form" class="card form-card">
+            <div class="form-section">
+              <h2 class="form-section-title">1. 定制主题与客户需求</h2>
+              <div class="form-group">
+                <label for="input-title">定制单标题 <span class="required">*</span></label>
+                <input
+                  type="text"
+                  id="input-title"
+                  name="title"
+                  required
+                  maxlength="120"
+                  placeholder="例如：18cm 戴可拆卸毛线帽和背带裤的垂耳小兔"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="input-desc">客户需求详细描述 <span class="required">*</span></label>
+                <textarea
+                  id="input-desc"
+                  name="raw_description"
+                  rows="4"
+                  required
+                  placeholder="请描述造型特征、表情细节、配色方案、服饰配件、坐姿/站姿要求及可穿脱期望..."
+                ></textarea>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="form-section-title">2. 成品尺寸与线材密度配置</h2>
+              <div class="form-grid-3">
+                <div class="form-group">
+                  <label for="input-height">目标成品高度 (cm) <span class="required">*</span></label>
+                  <input
+                    type="number"
+                    id="input-height"
+                    name="target_height_cm"
+                    step="0.5"
+                    min="4"
+                    max="95"
+                    value="18"
+                    required
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="input-yarn-preset">线材预设</label>
+                  <select id="input-yarn-preset" name="yarn_preset">
+                    <option value="4ply_milk_cotton">四股牛奶棉 (2.0mm)</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="input-notation">默认图解制式</label>
+                  <select id="input-notation" name="notation">
+                    <option value="CN_LETTER">中文短字母制式 (X / V / A)</option>
+                    <option value="US_TERM">美式英文术语 (sc / inc / dec)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-grid-4 gauge-tune-box">
+                <div class="form-group">
+                  <label for="input-yarn-name">线材名称</label>
+                  <input type="text" id="input-yarn-name" name="yarn_name" placeholder="四股牛奶棉" />
+                </div>
+                <div class="form-group">
+                  <label for="input-hook-mm">钩针型号 (mm)</label>
+                  <input type="number" id="input-hook-mm" name="hook_size_mm" step="0.25" min="0.5" max="12" />
+                </div>
+                <div class="form-group">
+                  <label for="input-spc">横向密度 (针/cm)</label>
+                  <input type="number" id="input-spc" name="stitches_per_cm" step="0.1" min="0.6" max="9" />
+                </div>
+                <div class="form-group">
+                  <label for="input-rpc">纵向密度 (行/cm)</label>
+                  <input type="number" id="input-rpc" name="rows_per_cm" step="0.1" min="0.6" max="9" />
+                </div>
+              </div>
+            </div>
+
+            <div class="form-section">
+              <h2 class="form-section-title">3. 可拆卸部件与穿脱要求</h2>
+              <p class="field-hint">勾选或自定义输入需要支持穿脱的服饰配件，系统将在 Step 5–6 自动校验穿脱周长与开口间隙。</p>
+              <div class="chip-selector" id="removable-presets">
+                <button type="button" class="chip-toggle" data-value="毛线帽">毛线帽</button>
+                <button type="button" class="chip-toggle" data-value="背带裤">背带裤</button>
+                <button type="button" class="chip-toggle" data-value="围巾">围巾</button>
+                <button type="button" class="chip-toggle" data-value="小披风">小披风</button>
+                <button type="button" class="chip-toggle" data-value="斜挎包">斜挎包</button>
+                <button type="button" class="chip-toggle" data-value="连衣裙">连衣裙</button>
+                <button type="button" class="chip-toggle" data-value="小鞋子">小鞋子</button>
+              </div>
+              <div class="custom-chip-row">
+                <input
+                  type="text"
+                  id="input-custom-removable"
+                  placeholder="输入其他可拆卸部件后按回车或点击添加（如：蝴蝶结领结）"
+                />
+                <button type="button" class="btn btn-secondary" id="btn-add-removable">添加</button>
+              </div>
+              <div class="selected-tags" id="selected-removable-tags"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="reset" class="btn btn-ghost" id="btn-reset-order-form">清空表单</button>
+              <button type="submit" class="btn btn-primary btn-lg" id="btn-submit-order">
+                启动 Step 1–2：解析需求与规划部件 →
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- View 2: Order Detail Workspace -->
+      <section class="workspace-view hidden" id="view-order-detail">
+        <div class="order-topbar">
+          <div class="order-topbar-left">
+            <div class="order-title-row">
+              <h1 id="order-title">--</h1>
+              <span class="badge badge-version" id="order-version-badge">v1</span>
+              <span class="badge badge-stage" id="order-stage-badge">--</span>
+            </div>
+            <div class="order-meta-pills" id="order-meta-pills"></div>
+          </div>
+          <div class="order-topbar-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-blueprint" title="复制蓝图 JSON 发给 Agent 大脑继续优化">
+              ⧉ 复制蓝图 JSON
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-refresh-order" title="刷新当前工单">
+              ↻ 刷新
+            </button>
+            <button type="button" class="btn btn-danger-ghost btn-sm" id="btn-delete-order" title="删除当前工单">
+              删除工单
+            </button>
+          </div>
+        </div>
+
+        <!-- 7-Step Horizontal Pipeline Stepper -->
+        <div class="stepper-card">
+          <div class="pipeline-stepper" id="pipeline-stepper"></div>
+        </div>
+
+        <!-- Contextual Gate Action Banner -->
+        <div class="gate-banner hidden" id="gate-banner"></div>
+
+        <!-- Reference Image Upload Strip -->
+        <div class="ref-image-bar" id="ref-image-bar">
+          <div class="ref-image-bar-label">
+            <strong>参考图板</strong>
+            <span id="ref-image-count">0 张</span>
+          </div>
+          <div class="ref-image-thumbs" id="ref-image-thumbs"></div>
+          <div class="ref-image-upload">
+            <input type="file" id="input-ref-image" accept="image/*" class="hidden" />
+            <button type="button" class="btn btn-secondary btn-sm" id="btn-upload-image">
+              + 上传参考图
+            </button>
+          </div>
+        </div>
+
+        <!-- Order Sub-tabs -->
+        <nav class="subtabs-nav" id="order-tabs" role="tablist">
+          <button type="button" class="subtab-btn active" data-tab="plan" role="tab">
+            <span class="tab-index">01</span> 需求与规划 (Gate 1)
+          </button>
+          <button type="button" class="subtab-btn" data-tab="craft" role="tab">
+            <span class="tab-index">02</span> 工艺依据与假设
+            <span class="tab-badge hidden" id="tab-badge-assumptions">0</span>
+          </button>
+          <button type="button" class="subtab-btn" data-tab="pattern" role="tab">
+            <span class="tab-index">03</span> 逐圈图解与 3D 预览 (Gate 2)
+            <span class="tab-badge hidden" id="tab-badge-lint"></span>
+          </button>
+          <button type="button" class="subtab-btn" data-tab="feedback" role="tab">
+            <span class="tab-index">04</span> 试钩反馈与版本 Diff (Step 7)
+            <span class="tab-badge hidden" id="tab-badge-feedback">0</span>
+          </button>
+        </nav>
+
+        <!-- Tab 1: Plan & Gate 1 -->
+        <div class="subtab-panel active" id="panel-plan">
+          <div id="plan-content"></div>
+        </div>
+
+        <!-- Tab 2: Craft References & Assumptions -->
+        <div class="subtab-panel hidden" id="panel-craft">
+          <div id="craft-content"></div>
+        </div>
+
+        <!-- Tab 3: Pattern & 3D Preview (Gate 2) -->
+        <div class="subtab-panel hidden" id="panel-pattern">
+          <div id="pattern-lint-header"></div>
+          <div class="pattern-split-layout">
+            <div class="pattern-main-col">
+              <div id="tab-pattern-content" class="pattern-view-host"></div>
+            </div>
+            <aside class="pattern-preview-col">
+              <div class="card preview3d-card">
+                <div class="preview3d-header">
+                  <div>
+                    <h3>3D 旋转轮廓与装配预览</h3>
+                    <div class="preview3d-sub" id="preview3d-meta">实时旋转与部件拆解</div>
+                  </div>
+                  <button type="button" class="btn btn-ghost btn-xs" id="btn-reload-3d">↻ 重绘</button>
+                </div>
+                <div id="preview3d-container" class="preview3d-stage"></div>
+              </div>
+            </aside>
+          </div>
+          <div id="gate2-action-section"></div>
+        </div>
+
+        <!-- Tab 4: Test Crochet Feedback & Version Diff (Step 7) -->
+        <div class="subtab-panel hidden" id="panel-feedback">
+          <div id="feedback-content"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Knowledge Base Modal -->
+  <div class="modal-backdrop hidden" id="kb-modal" role="dialog" aria-modal="true" aria-labelledby="kb-modal-title">
+    <div class="modal-panel modal-xl">
+      <div class="modal-header">
+        <div>
+          <div class="eyebrow">Craft Primitive Library</div>
+          <h2 id="kb-modal-title">钩织工艺经验库</h2>
+        </div>
+        <button type="button" class="btn-icon-close" id="btn-close-kb" aria-label="关闭">✕</button>
+      </div>
+      <div class="kb-toolbar">
+        <div class="kb-search-box">
+          <input type="text" id="kb-search-input" placeholder="搜索工艺原语（如：垂耳、毛线帽、背带裤、错位加针、BLO...）" />
+          <button type="button" class="btn btn-primary btn-sm" id="btn-kb-search">检索</button>
+        </div>
+        <div class="kb-filters">
+          <select id="kb-filter-category">
+            <option value="">全部部位/类别</option>
+            <option value="head">头部 (head)</option>
+            <option value="body">身体 (body)</option>
+            <option value="limb">四肢 (limb)</option>
+            <option value="ear">耳朵 (ear)</option>
+            <option value="tail">尾巴 (tail)</option>
+            <option value="clothes">服饰 (clothes)</option>
+            <option value="accessory">配饰 (accessory)</option>
+            <option value="feature">五官/细节 (feature)</option>
+            <option value="technique">通用技法 (technique)</option>
+          </select>
+          <select id="kb-filter-removable">
+            <option value="">全部装配类型</option>
+            <option value="true">仅可拆卸工艺</option>
+            <option value="false">固定结构工艺</option>
+          </select>
+        </div>
+      </div>
+      <div class="kb-summary-line" id="kb-summary-line">正在加载工艺原语...</div>
+      <div class="modal-body kb-grid" id="kb-list"></div>
+    </div>
+  </div>
+
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop hidden" id="lightbox-modal" role="dialog" aria-modal="true">
+    <div class="lightbox-content">
+      <button type="button" class="btn-icon-close lightbox-close" id="btn-close-lightbox" aria-label="关闭">✕</button>
+      <img id="lightbox-img" src="" alt="参考图预览" />
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Global Loading Overlay -->
+  <div class="loading-overlay hidden" id="loading-overlay" aria-live="polite">
+    <div class="loading-box">
+      <div class="spinner"></div>
+      <div class="loading-title" id="loading-title">正在处理工作流...</div>
+      <div class="loading-desc" id="loading-desc">请稍候，确定性针法与校验引擎正在运算</div>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <!-- Exact Script Load Order (Integration Contract with Worker-F) -->
+  <script src="/js/api.js?v=15"></script>
+  <script src="/js/preview3d.js?v=15"></script>
+  <script type="module" src="/js/preview3d_yarn.js?v=16"></script>
+  <script src="/js/pattern_view.js?v=15"></script>
+  <script src="/js/app.js?v=15"></script>
+</body>
+</html>

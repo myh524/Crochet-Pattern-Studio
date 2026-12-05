@@ -1,0 +1,40 @@
+{
+  "primitive_id": "clothes_sailor_peterpan_collar",
+  "title": "娃衣水手领与彼得潘娃娃领独立起针贴合工艺",
+  "category": "accessory",
+  "shapes": [
+    "garment_flat",
+    "pleated_skirt"
+  ],
+  "tags": [
+    "水手领",
+    "彼得潘领",
+    "娃娃领",
+    "假领子",
+    "海军领",
+    "独立起针",
+    "翻领",
+    "系带领饰",
+    "娃衣配饰"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.172 / 娃衣水手领与彼得潘娃娃领贴合规范 #24",
+  "applicable_conditions": "适用于作为独立可拆卸假领子叠搭娃衣，或直接挑针缝合于棉花娃娃水手服、洛丽塔连衣裙、衬衫领口的翻领配件。",
+  "recommended_params": {
+    "neck_chain_ease_ratio": 1.15,
+    "peterpan_increase_ratio": 1.65,
+    "peterpan_rounds": [2, 4],
+    "sailor_back_width_ratio": 0.78,
+    "sailor_front_v_decrease_per_row": 1,
+    "sailor_stripe_method": "surface_slip_stitch_2_lines",
+    "tie_chain_length_per_side": [18, 26],
+    "recommended_hook_down_mm": 0.25
+  },
+  "craft_notes": "娃衣领饰是提升精致度与角色辨识度的点睛部件，优先推荐“独立锁针起针可拆卸假领子法”（穿脱免缝合且一领多搭），也可在衣身领口首圈预留外半针（FLO）直接挑钩。1) 彼得潘娃娃领（圆角双瓣领）：按娃颈围 × 1.15 起锁针，前中分成左右对称两瓣，首行按 `(X, V)` 或 `(T, TV)` 约 1.5~1.8 倍均匀放量展开使领片平贴双肩，前中交界处以 `SL` 引拔过渡并收出圆润双弧角，末圈换细蕾丝线钩狗牙滚边或扇贝花边。2) 水手领（方背 + 前 V 领）：后背段不加不减往返片钩直角矩形（宽度取肩宽约 75%~80%，深度覆盖背脊上半部），前胸左右两片每行在领口内侧各减 1 针收出利落斜 V 领，再用撞色细棉线在距边缘 1~2 行处以表面引拔针（Surface Slip Stitch）勾勒标志性双杠海军条纹。3) 领口系带：在起针锁链两端各续钩 18~26CH 细带并在前胸/后颈打蝴蝶结固定。",
+  "pitfalls": [
+    "彼得潘领外圈加针放量不足，翻领会向内紧缩翘起变成直立荷叶碗，无法平顺贴合娃肩。",
+    "领片用线过粗或针号过大，会让小巧娃领显得笨重僵硬、把玩偶下巴顶起。",
+    "水手领后背方片未在四角补加 `(X, CH, X)` 转角针，方领容易变成圆钝椭圆失去制服利落感。"
+  ],
+  "verified_count": 10
+}

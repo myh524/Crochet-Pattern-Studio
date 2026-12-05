@@ -1,0 +1,41 @@
+{
+  "primitive_id": "clothes_pleated_lolita_skirt",
+  "title": "娃衣高腰放量百褶裙与洛丽塔荷叶边裙摆工艺",
+  "category": "clothes",
+  "shapes": [
+    "pleated_skirt"
+  ],
+  "tags": [
+    "棉花娃娃百褶裙",
+    "百褶裙",
+    "洛丽塔裙",
+    "荷叶边裙摆",
+    "高腰娃裙",
+    "放量加针",
+    "水草花边",
+    "可拆卸娃衣",
+    "蓬蓬裙"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.166 / 娃衣高腰放量百褶裙与洛丽塔裙摆工艺 #23",
+  "applicable_conditions": "适用于 10cm/15cm/20cm 棉花娃娃及动漫 Q 版人物的 JK 制服百褶裙、洛丽塔蓬蓬裙、蛋糕裙及连衣裙下半裙摆。",
+  "recommended_params": {
+    "waist_ease_ratio": 1.12,
+    "open_back": true,
+    "pleat_multiplier": 2.2,
+    "pleat_multiplier_range": [2.0, 2.8],
+    "first_pleat_row_stitch": "FV_or_FW_alt",
+    "skirt_body_stitch": "F_or_T",
+    "skirt_rounds": [5, 10],
+    "add_ruffle_edge": true,
+    "hem_trim_pattern": "shell_3F_CH_3F_or_3CH_picot",
+    "tiered_skirt_flo_layer": true
+  },
+  "craft_notes": "娃衣裙摆想要呈现轻盈蓬松的二次元少女感，关键在于“紧致高腰头 + 首行集中高倍放量 + 垂坠长针裙身 + 精致蕾丝荷叶边”。1) 腰头结构：按娃腰围 × 1.12 起锁针，片钩 1~2 行紧实短针腰带（保留后背开襟并设微型扣眼或延长丝带系结，确保胖胖体圆肚也能轻松穿上）；若与插肩上衣连织，则在腰线处直接转入裙摆放量行。2) 放量百褶首行：按 2.0~2.8 倍率爆发扩针——JK 百褶裙推荐整行 `FV`（2.0x 均匀细褶）或每隔 3 针穿插内外钩长针（FPDC/BPDC）压出立体刀褶；洛丽塔蓬蓬裙推荐 `(FV, FW)` 交替（2.5x 高蓬度），自然撑出饱满钟形裙廓。3) 裙身与双层花边：裙身改用中长针（T）或长针（F）织 5~10 行兼顾垂坠与速度；末行换细 5# 蕾丝线或撞色棉线钩水草花荷叶边（同针 `3F+CH+3F`、隔 2 针引拔）或 `3CH` 狗牙拉针边；如需两层蛋糕裙，可在放量首行钩 BLO 暴露外半针（FLO）加织上层短裙荷叶边。",
+  "pitfalls": [
+    "裙摆放量倍率过低（<1.5x）会做成贴身筒裙，完全没有百褶裙的蓬松折痕与飘逸感。",
+    "放量行与裙身全部使用厚重紧实的短针（X），会使裙摆僵硬如塑料杯且耗线极多。",
+    "未留后开口或松紧腰量直接圈织腰头，穿脱时极易卡在棉花娃娃饱满的臀部无法拉上腰际。"
+  ],
+  "verified_count": 12
+}

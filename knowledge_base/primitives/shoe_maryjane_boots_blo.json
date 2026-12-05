@@ -1,0 +1,48 @@
+{
+  "primitive_id": "shoe_maryjane_boots_blo",
+  "title": "娃用玛丽珍鞋与高筒靴椭圆底+BLO折角立边+鞋头集中减针法",
+  "category": "accessory",
+  "shapes": [
+    "shoe_boot",
+    "oval_flat"
+  ],
+  "tags": [
+    "玛丽珍鞋",
+    "玛丽珍鞋靴",
+    "娃鞋",
+    "高筒靴",
+    "短靴",
+    "椭圆底",
+    "BLO折角立边",
+    "鞋头集中减针",
+    "搭扣鞋带",
+    "可穿脱娃鞋"
+  ],
+  "removable_applicable": true,
+  "source_ref": "内置工艺手册 P.184 / 娃用玛丽珍鞋与高筒靴立体鞋楦工艺 #26",
+  "applicable_conditions": "适用于 10cm/15cm/20cm 棉花娃娃与动漫 Q 版人偶的可穿脱玛丽珍小皮鞋、洛丽塔圆头鞋、马丁短靴及学院风高筒靴。",
+  "recommended_params": {
+    "sole_chain_by_size": {
+      "10cm": 5,
+      "15cm": 7,
+      "20cm": 8
+    },
+    "sole_rounds": [2, 3],
+    "sole_length_ease_cm": 0.4,
+    "wall_transition_loop_mode": "BLO",
+    "wall_straight_rounds": [1, 2],
+    "toe_decrease_rounds": 2,
+    "toe_decrease_stitch": "TA_or_FA",
+    "toe_decrease_clusters": [4, 6],
+    "maryjane_strap_chains": [8, 12],
+    "boot_cuff_rounds": [5, 10],
+    "insole_stiffener_optional": "1mm_pp_sheet_or_felt"
+  },
+  "craft_notes": "娃用玛丽珍鞋与高筒靴采用标准三段式鞋楦工艺，兼顾饱满二次元圆鞋头与稳固平底站立：1) 椭圆鞋底与加固：锁针起针（10cm 约 5CH、15cm 约 6~7CH、20cm 约 7~9CH）绕钩 2~3 圈平整椭圆底片，成品鞋底需比素体脚长多 0.3~0.5cm；高端站立款可钩双层鞋底并内夹 1mm 透明 PP 板或不织布鞋垫。2) BLO 折角立边：鞋帮首圈整圈钩内半针（BLO）不加不减短针，使鞋墙与鞋底呈 90° 利落折角，同时外露一圈外半针（FLO）用于换色引拔鞋底防滑沿条，再向上直钩 1~2 圈鞋帮高度。3) 鞋头集中减针与鞋带/靴筒：以鞋后跟正中为起点对齐椭圆中轴，在鞋头前端居中连续 1~2 圈钩 4~6 组中长针减针（TA）或长针减针（FA），迅速收出挺括饱满的圆弧鞋面；玛丽珍鞋在单侧鞋帮起 8~12CH 锁针跨脚背并在对侧缝 3~4mm 微型珍珠扣；高筒靴则在脚背收弧后沿踝口直钩 5~10 圈靴筒，后侧留小开叉或鞋口改用 BLO 弹性罗纹确保胖脚顺滑穿脱。",
+  "pitfalls": [
+    "鞋头集中减针未以椭圆长轴对称居中，会导致左右鞋头歪向一侧呈“顺拐鞋”。",
+    "玛丽珍鞋脚背搭扣直接死缝不留扣眼/弹性余量，穿鞋时脚跟根本塞不进鞋腔。",
+    "高筒靴靴筒减针过狠导致踝口围度小于棉花娃娃脚掌斜对角周长，强行硬套会拉坏鞋面。"
+  ],
+  "verified_count": 11
+}

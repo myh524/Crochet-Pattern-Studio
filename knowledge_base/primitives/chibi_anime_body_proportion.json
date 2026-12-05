@@ -1,0 +1,40 @@
+{
+  "primitive_id": "chibi_anime_body_proportion",
+  "title": "动漫 Q 版人物 1:1.2–1:1.5 头身比连体素体与防歪头颈部加固",
+  "category": "body",
+  "shapes": [
+    "joined_tubes",
+    "pear"
+  ],
+  "tags": [
+    "动漫Q版",
+    "Q版人物",
+    "头身比",
+    "连体素体",
+    "双腿连体",
+    "锁针桥",
+    "防歪头",
+    "颈部加固",
+    "人偶素体"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.136 / 动漫 Q 版人物连体素体与颈部支撑规范 #18",
+  "applicable_conditions": "适用于 12cm~24cm 二次元动漫 Q 版钩织人偶（1:1.2 至 1:1.5 头身比），要求双腿无缝连体躯干、自然微站姿且头部装假发后不歪头低头。",
+  "recommended_params": {
+    "head_to_body_height_ratio": [0.42, 0.48],
+    "leg_end_stitches_range": [12, 18],
+    "bridge_chains_range": [2, 4],
+    "torso_upper_rounds_range": [8, 14],
+    "neck_stitches_range": [12, 16],
+    "neck_straight_rounds": 3,
+    "neck_reinforcement": "7mm_glue_stick_or_double_1.5mm_wire_or_crochet_inner_tube",
+    "neck_insert_depth_cm": [3.5, 5.0]
+  },
+  "craft_notes": "动漫 Q 版人物视觉萌点来自 1:1.2~1:1.5 的大头小身比例，但叠加厚重毛线假发与配饰后，头部重量常占整偶 60% 以上。躯干强烈推荐“双腿锁针桥连体钩法（joined_tubes）”：先分别钩织左右腿至大腿根（通常 12~18X），以 2~4CH 锁针桥连接两腿（合并首圈总针数 = 左腿 + 右腿 + 2×锁针桥），既减少缝合接缝又能自然形成平稳裆部与略带外八的站立支撑面；腹部与臀部可适度微加 4~6 针呈现柔和梨形重心，向上收窄至肩颈 12~16X 后直钩 2~3 圈紧实短针颈柱。防歪头加固采用两种标准方案：1) 无缝一体头身法——颈部不断线直接扩针起头，并在颈腔居中置入 7mm 热熔胶棒或双股 1.5mm 包胶定型铁丝（向上伸入头心 55%、向下探入胸腔 65%）；2) 分体缝合防晃法——在颈口内侧多钩 1 圈 BLO 形成内折定位边，内置加硬棉柱并双线回针密缝两周。",
+  "pitfalls": [
+    "双腿连接锁针桥过长（≥6CH）会导致裆部过宽呈明显罗圈腿，破坏 Q 版动漫人物修长秀气感。",
+    "躯干未在颈部多织 2~3 圈支撑颈柱就直接接大头，装上毛线假发后头部立刻向后仰倒或左右歪斜。",
+    "仅靠普通柔软珍珠棉填充颈部而不加内置支撑柱，把玩数次后颈口纤维松弛必然产生“点头”现象。"
+  ],
+  "verified_count": 10
+}

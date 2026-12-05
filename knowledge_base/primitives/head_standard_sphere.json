@@ -1,0 +1,39 @@
+{
+  "primitive_id": "head_standard_sphere",
+  "title": "标准圆润玩偶球形头与错开加针防六边形工艺",
+  "category": "head",
+  "shapes": [
+    "sphere"
+  ],
+  "tags": [
+    "球形头",
+    "玩偶头",
+    "标准圆头",
+    "错开加针",
+    "防六边形",
+    "环形起针",
+    "螺旋钩织",
+    "6的倍数"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.12 / 通用玩偶结构规范 #01",
+  "applicable_conditions": "适用于常规 Q 版或标准比例毛线玩偶圆头，长宽比接近 1:1，采用螺旋钩织且最大针数为 6 的倍数（常见 36X~66X）。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 6,
+    "stitch_multiple": 6,
+    "stagger_even_rounds": true,
+    "flat_rounds_ratio": 0.34,
+    "head_to_total_height_ratio": 0.42,
+    "neck_opening_stitches_range": [12, 18],
+    "stuffing_density": "high_firm"
+  },
+  "craft_notes": "采用 6X 环形起针并按每圈 +6 针递增至最大围度。所有偶数间隔加针圈（如 2X+V、4X+V、6X+V）必须采用错开加针写法，例如将 (4X, V)*6 改为 (2X, V, 2X)*6，使加针点在圆周上呈螺旋交错，彻底消除顶部和底部明显的六边形棱角。不加不减圈数通常占球体总圈数的 30%~38%，以补偿短针本身“宽略大于高”的扁平趋势。收口端若需与身体缝合，通常减至 12X~18X 留口，便于填入饱满珍珠棉并保证颈部支撑面积；收尾减针优先使用外半针隐形减针（FLO 隐形 A）减少孔洞露棉。",
+  "pitfalls": [
+    "连续多圈在同一起点位置堆叠 V 加针会导致头顶呈明显六边形，侧面看棱线突出。",
+    "不加不减圈数过少会使球体偏扁像汤圆，过多则会拉长成圆柱体。",
+    "颈部留口小于 12 针时极易产生摇头晃动，需额外增加支撑棒或扩大缝合圈径。",
+    "塞棉不均匀会造成面部凹凸不平，应在剩余 18X~24X 时分批向四周压实。"
+  ],
+  "verified_count": 12
+}

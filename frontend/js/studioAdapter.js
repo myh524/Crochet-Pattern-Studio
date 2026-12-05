@@ -1,0 +1,755 @@
+/**
+ * StudioToXPBDAdapter:
+ * Translates Crochet Pattern Studio's `/api/orders/{id}/preview3d` payload (Crochet DSL v2)
+ * into the exact `project` schema consumed by crochet-3d-preview's Web Worker (`simWorker.js`),
+ * `Viewport3D.js` volumetric 3D yarn renderer, and standard `.cro3d` v1.0.0 export.
+ *
+ * Key capability: compiles `previewData.anchors` (PatternSpec.assembly[]) into real 3D spatial
+ * `attachTo` (`top_to_bottom` / `ring_to_ring` / `ring_to_surface`) and layered `garmentConfig`
+ * so multi-part dolls & removable garments assemble seamlessly with visible sewing anchors!
+ */
+
+const COLOR_NAME_HEX = {
+  奶白色: '#f7f1e3',
+  米白色: '#f5efe6',
+  米白: '#f5efe6',
+  白色: '#fafafa',
+  纯白: '#ffffff',
+  浅肤色: '#fde8d7',
+  肉色: '#fbdcc4',
+  燕麦卡其: '#d8c3a5',
+  卡其色: '#cbb292',
+  雾霾牛仔蓝: '#6d8ea0',
+  牛仔蓝: '#5b7d95',
+  雾霾蓝: '#7e9bae',
+  浅蓝: '#a8c6dc',
+  藏青: '#34495e',
+  焦糖棕: '#a46b48',
+  深棕: '#6b442a',
+  浅棕: '#b98b68',
+  棕色: '#8c5b3c',
+  樱花粉: '#f2c6ce',
+  豆沙粉: '#d89a9e',
+  浅粉: '#f4ced6',
+  粉色: '#eeb7c2',
+  腮红粉: '#ea9fa8',
+  珊瑚红: '#d96b52',
+  暖姜黄: '#dda448',
+  姜黄: '#d69c3a',
+  姜黄色: '#d69c3a',
+  鹅黄: '#f2dc8d',
+  森林绿: '#4a6e52',
+  鼠尾草绿: '#7f9c84',
+  炭黑: '#383431',
+  黑色: '#2e2b29',
+  浅灰: '#c9c4bc',
+};
+
+function buildColorLookup(previewData) {
+  const map = Object.assign({}, COLOR_NAME_HEX);
+  for (const sw of previewData.color_palette || []) {
+    if (sw && sw.name && sw.hex) map[sw.name] = sw.hex;
+  }
+  for (const p of previewData.parts || []) {
+    if (p.primary_color && p.primary_hex) map[p.primary_color] = p.primary_hex;
+  }
+  return map;
+}
+
+function resolveHex(colorName, fallbackHex, colorMap) {
+  if (!colorName) return fallbackHex || '#f5efe6';
+  const trimmed = String(colorName).trim();
+  if (/^#[0-9a-fA-F]{3,6}$/.test(trimmed)) return trimmed;
+  if (colorMap[trimmed]) return colorMap[trimmed];
+  for (const key of Object.keys(colorMap)) {
+    if (trimmed.includes(key)) return colorMap[key];
+  }
+  return fallbackHex || '#f5efe6';
+}
+
+function mapOpCode(rawOp) {
+  const op = String(rawOp || 'X').trim().toUpperCase();
+  if (op === 'SKIP') return 'K';
+  const allowed = new Set([
+    'X', 'V', 'A', 'W', 'M',
+    'T', 'TV', 'TA', 'TW', 'TM',
+    'F', 'FV', 'FA', 'FW', 'FM',
+    'E', 'EV', 'EW', 'SL', 'CH', 'K',
+    'BO', 'PC', 'PUFF',
+  ]);
+  return allowed.has(op) ? op : 'X';
+}
+
+function getEffectiveRounds(part) {
+  const rounds = Array.isArray(part.rounds) ? part.rounds : [];
+  if (
+    part.shape === 'hair_wig' &&
+    rounds.length >= 4 &&
+    rounds[rounds.length - 1].operations &&
+    rounds[rounds.length - 1].operations.length === 1 &&
+    String(rounds[rounds.length - 1].operations[0].op).toUpperCase() === 'SL'
+  ) {
+    return rounds.slice(0, -1);
+  }
+  return rounds;
+}
+
+function buildParserPattern(part, colorMap) {
+  const effectiveRounds = getEffectiveRounds(part);
+  if (effectiveRounds.length === 0) {
+    return 'R1: MR 6X\nR2: 6V\nR3: 12X';
+  }
+
+  const lines = [];
+  const primaryHex = resolveHex(part.primary_color, part.primary_hex, colorMap);
+  let lastHex = primaryHex;
+
+  for (let i = 0; i < effectiveRounds.length; i++) {
+    const r = effectiveRounds[i];
+    const rNum = i + 1;
+    const rHex = resolveHex(r.color, primaryHex, colorMap);
+    const colorPrefix = rHex.toLowerCase() !== lastHex.toLowerCase() ? `[${rHex}] ` : '';
+    lastHex = rHex;
+
+    const loopMode = String(r.loop_mode || 'BOTH').toUpperCase();
+    const loopPrefix = loopMode === 'BLO' || loopMode === 'FLO' ? `${loopMode} ` : '';
+
+    const ops = Array.isArray(r.operations) ? r.operations : [];
+    const repeat = Math.max(1, Number(r.repeat_count) || 1);
+
+    if (i === 0) {
+      const startSt = Math.max(4, Number(r.stitches_out) || 6);
+      const isChain =
+        String(part.start_method || 'MR').toUpperCase() === 'CH' ||
+        (ops.length === 1 && mapOpCode(ops[0].op) === 'CH') ||
+        part.shape === 'raglan_top' ||
+        part.shape === 'pleated_skirt' ||
+        part.shape === 'joined_tubes' ||
+        part.shape === 'shoe_boot' ||
+        part.shape === 'garment_tube' ||
+        part.shape === 'garment_flat' ||
+        part.shape === 'strap';
+
+      lines.push(isChain ? `R1: ${colorPrefix}${startSt}CH` : `R1: ${colorPrefix}MR ${startSt}X`);
+      continue;
+    }
+
+    let body = '';
+    if (ops.length > 0) {
+      const segs = [];
+      let hasInlineColor = false;
+      let lastInlineHex = rHex;
+      for (const item of ops) {
+        const code = mapOpCode(item.op);
+        const cnt = Math.max(1, Number(item.count) || 1);
+        const itemLoop = String(item.loop_mode || 'BOTH').toUpperCase();
+        const lp = itemLoop !== 'BOTH' && itemLoop !== loopMode ? `${itemLoop} ` : '';
+        let cp = '';
+        if (item.color) {
+          const itemHex = resolveHex(item.color, rHex, colorMap);
+          cp = `[${itemHex}] `;
+          hasInlineColor = true;
+          lastInlineHex = itemHex;
+        }
+        segs.push(cnt === 1 ? `${cp}${lp}${code}` : `${cp}${lp}${cnt}${code}`);
+      }
+      if (hasInlineColor) {
+        // parser.js retains the last inline color across round boundaries; track it so the next round resets properly
+        lastHex = lastInlineHex;
+      }
+      if (repeat > 1) {
+        if (segs.length === 1 && !segs[0].includes(' ') && !hasInlineColor) {
+          const singleOp = mapOpCode(ops[0].op);
+          const totalCount = (Number(ops[0].count) || 1) * repeat;
+          body = `${totalCount}${singleOp}`;
+        } else {
+          body = `(${segs.join(', ')})*${repeat}`;
+        }
+      } else {
+        body = segs.join(', ');
+      }
+    } else {
+      body = `${Math.max(4, Number(r.stitches_out) || 6)}X`;
+    }
+
+    lines.push(`R${rNum}: ${colorPrefix}${loopPrefix}${body}`);
+  }
+
+  return lines.join('\n');
+}
+
+// Semantic zone fractions on a round of N stitches (0..N-1)
+const HORIZ_ZONE_FRAC = {
+  right: 0.0,
+  shoulder_right: 0.0,
+  top_right: 0.14,
+  ear_right: 0.14,
+  top_center: 0.25,
+  spine: 0.25,
+  top_left: 0.36,
+  ear_left: 0.36,
+  left: 0.5,
+  shoulder_left: 0.5,
+  belly_left: 0.64,
+  leg_left: 0.64,
+  belly_center: 0.75,
+  rump_bottom: 0.75,
+  belly_right: 0.86,
+  leg_right: 0.86,
+  rump_center: 0.0,
+  back_center: 0.0,
+};
+
+const VERT_ZONE_FRAC = {
+  right: 0.0,
+  shoulder_right: 0.0,
+  top_right: 0.0,
+  ear_right: 0.0,
+  front_right: 0.12,
+  front_center: 0.25,
+  front_left: 0.38,
+  left: 0.5,
+  shoulder_left: 0.5,
+  top_left: 0.5,
+  ear_left: 0.5,
+  back_left: 0.62,
+  back_center: 0.75,
+  rump_bottom: 0.75,
+  rump_center: 0.75,
+  back_right: 0.88,
+  belly_left: 0.42,
+  leg_left: 0.42,
+  belly_right: 0.08,
+  leg_right: 0.08,
+  belly_center: 0.25,
+  top_center: 0.25,
+  spine: 0.75,
+};
+
+function resolveSemanticZoneToStitchRange(zoneName, targetPart, roundNum) {
+  if (!zoneName) return null;
+  const key = String(zoneName).trim().toLowerCase();
+  const rot = Array.isArray(targetPart?.rotation_3d) ? targetPart.rotation_3d : [0, 0, 0];
+  const isHoriz = Math.abs(Number(rot[0]) || 0) > 1.0;
+  const table = isHoriz ? HORIZ_ZONE_FRAC : VERT_ZONE_FRAC;
+  if (!(key in table)) return null;
+
+  const n = getRoundStitchCount(targetPart, roundNum, 24);
+  if (key === 'rump_center' || (isHoriz && key === 'back_center')) {
+    return [0, Math.max(2, n - 1)];
+  }
+  const span = Math.max(2, Math.min(4, Math.round(n / 10)));
+  const center = Math.round(table[key] * n) % n;
+  const s0 = ((center - Math.floor(span / 2)) % n + n) % n;
+  return [s0, s0 + span];
+}
+
+function parseAnchorRef(anchorStr) {
+  const s = String(anchorStr || '');
+  let roundRange = null;
+  const rMatch = s.match(/R(\d+)(?:\s*(?:\.\.|-|~)\s*R?(\d+))?/i);
+  if (rMatch) {
+    const r0 = parseInt(rMatch[1], 10);
+    const r1 = rMatch[2] ? parseInt(rMatch[2], 10) : r0;
+    roundRange = [Math.min(r0, r1), Math.max(r0, r1)];
+  }
+  let stitchRange = null;
+  let semanticZone = null;
+  const stMatch = s.match(/st\s*\[?\s*(\d+)(?:\s*(?:\.\.|-|~)\s*(\d+))?\s*\]?/i);
+  if (stMatch) {
+    const s0 = parseInt(stMatch[1], 10);
+    const s1 = stMatch[2] ? parseInt(stMatch[2], 10) : s0 + 2;
+    stitchRange = [Math.min(s0, s1), Math.max(s0, s1)];
+  } else {
+    const zoneMatch = s.match(/\[([a-z_]+)\]/i);
+    if (zoneMatch) {
+      semanticZone = zoneMatch[1].toLowerCase();
+    }
+  }
+  return { roundRange, stitchRange, semanticZone };
+}
+
+function isShoePart(part) {
+  const id = String(part.part_id || '').toLowerCase();
+  const name = String(part.name || '');
+  return part.shape === 'shoe_boot' || name.includes('鞋') || name.includes('靴') || id.includes('shoe') || id.includes('boot');
+}
+
+function isHatPart(part) {
+  const id = String(part.part_id || '').toLowerCase();
+  const name = String(part.name || '');
+  return name.includes('帽') || id.includes('hat') || id.includes('beanie') || id.includes('beret');
+}
+
+function isLowerGarment(part) {
+  const id = String(part.part_id || '').toLowerCase();
+  const name = String(part.name || '');
+  return (
+    part.shape === 'pleated_skirt' ||
+    name.includes('裙') ||
+    name.includes('裤') ||
+    id.includes('skirt') ||
+    id.includes('pants') ||
+    id.includes('overalls')
+  );
+}
+
+function mapRole(part) {
+  if (isShoePart(part)) return 'accessory'; // Shoes attach via ring_to_ring to feet, not top-of-body garment mount
+  if (part.removable || part.category === 'clothes') return 'garment';
+  if (part.category === 'head' || part.category === 'body') return 'body';
+  if (part.category === 'limb' || part.category === 'ear' || part.category === 'tail') return 'limb';
+  return 'accessory';
+}
+
+function mapStuffing(part) {
+  if (part.removable || part.category === 'clothes' || part.shape === 'hair_wig') return 0.14;
+  if (part.category === 'head') return 0.90;
+  if (part.category === 'body') return 0.85;
+  if (part.category === 'ear') return 0.22;
+  if (part.category === 'limb') return 0.50;
+  if (part.category === 'tail') return 0.72;
+  return 0.35;
+}
+
+function getRoundStitchCount(part, roundNum, fallback = 24) {
+  if (!part || !Array.isArray(part.rounds) || part.rounds.length === 0) return fallback;
+  const idx = Math.max(0, Math.min(part.rounds.length - 1, (roundNum || 1) - 1));
+  return Math.max(6, Number(part.rounds[idx].stitches_out) || fallback);
+}
+
+function inferSymmetricStitchRange(part, targetPart, roundNum) {
+  const n = getRoundStitchCount(targetPart, roundNum, 24);
+  const id = String(part.part_id || '').toLowerCase();
+  const name = String(part.name || '');
+  const span = Math.max(2, Math.min(4, Math.round(n / 8)));
+  const isLeft = id.includes('left') || id.endsWith('_l') || name.includes('左');
+  const isRight = id.includes('right') || id.endsWith('_r') || name.includes('右');
+  const isBack = part.category === 'tail' || id.includes('tail') || name.includes('尾');
+
+  if (isLeft) {
+    const start = Math.round(n * 0.22);
+    return [start, start + span];
+  }
+  if (isRight) {
+    const start = Math.round(n * 0.72);
+    return [start, start + span];
+  }
+  if (isBack) {
+    const start = Math.round(n * 0.48);
+    return [start, start + Math.max(1, span - 1)];
+  }
+  return [0, span];
+}
+
+/**
+ * Compile DSL assembly step + part semantics into exact assembler.js `attachTo` or `garmentConfig`.
+ */
+function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = '') {
+  const role = mapRole(part);
+  const effRounds = getEffectiveRounds(part);
+  const childLastRound = Math.max(1, effRounds.length);
+  const bodyPart = partsById.get('body') || Array.from(partsById.values()).find((p) => p.category === 'body');
+  const headPart = partsById.get('head') || Array.from(partsById.values()).find((p) => p.category === 'head');
+
+  const rawTargetId = anchor?.target_part_id || (part.category === 'head' ? bodyPart?.part_id : null);
+  const targetPart = rawTargetId ? partsById.get(rawTargetId) : null;
+  const parsedTarget = parseAnchorRef(anchor?.target_anchor);
+  const parsedSource = parseAnchorRef(anchor?.source_anchor);
+
+  // 1. Shoes (single or paired _L / _R): attach via ring_to_ring directly under feet!
+  if (isShoePart(part)) {
+    const leftLeg = partsById.get('left_leg');
+    const rightLeg = partsById.get('right_leg');
+    const isLeftShoe = sideSuffix === '_L' || part.part_id.includes('left') || part.name.includes('左');
+    const isRightShoe = sideSuffix === '_R' || part.part_id.includes('right') || part.name.includes('右');
+
+    if (isLeftShoe && leftLeg) {
+      return {
+        attachTo: {
+          targetPart: leftLeg.part_id,
+          anchorMode: 'ring_to_ring',
+          targetRound: 1,
+          attachRound: 1,
+          flipChild: false,
+          offsetCm: anchor?.offset_cm ?? -0.18,
+          conformStrength: 0.35,
+        },
+      };
+    }
+    if (isRightShoe && rightLeg) {
+      return {
+        attachTo: {
+          targetPart: rightLeg.part_id,
+          anchorMode: 'ring_to_ring',
+          targetRound: 1,
+          attachRound: 1,
+          flipChild: false,
+          offsetCm: anchor?.offset_cm ?? -0.18,
+          conformStrength: 0.35,
+        },
+      };
+    }
+    if (bodyPart && bodyPart.crotch_join) {
+      return {
+        attachTo: {
+          targetPart: bodyPart.part_id,
+          anchorMode: 'ring_to_ring',
+          targetRound: 1,
+          attachRound: childLastRound,
+          flipChild: true,
+          legSlot: isLeftShoe ? 'left' : 'right',
+          offsetCm: anchor?.offset_cm ?? -0.1,
+          conformStrength: 0.55,
+        },
+      };
+    }
+    return {};
+  }
+
+  // 2. Removable Garments & Hats -> layered garmentConfig
+  if (role === 'garment') {
+    const isHat = isHatPart(part);
+    const mountTarget = isHat ? (headPart || targetPart) : (bodyPart || targetPart);
+    if (!mountTarget) return {};
+
+    const targetTotalR = Math.max(1, getEffectiveRounds(mountTarget).length);
+    const targetHeightCm = Math.max(2.0, targetTotalR / Math.max(1.0, rowsPerCm));
+
+    let wearOffsetY = anchor?.wear_offset_y;
+    if (wearOffsetY == null) {
+      if (isHat) {
+        wearOffsetY = 0.35;
+      } else if (isLowerGarment(part)) {
+        // Compute waist height below top of body from target_anchor round (default ~45% from bottom)
+        const anchorR = parsedTarget.roundRange ? parsedTarget.roundRange[0] : Math.round(targetTotalR * 0.45);
+        const ratioFromTop = Math.max(0.25, Math.min(0.75, 1.0 - anchorR / targetTotalR));
+        wearOffsetY = Number((-ratioFromTop * targetHeightCm).toFixed(2));
+      } else {
+        // Upper garment / raglan top sits right at shoulders/neck
+        wearOffsetY = -0.15;
+      }
+    }
+
+    const topDown = true;
+    return {
+      garmentConfig: {
+        wearOnPart: mountTarget.part_id,
+        topDown,
+        wearOffsetY,
+        passOverParts: isHat ? [mountTarget.part_id] : [headPart?.part_id || mountTarget.part_id],
+        openingEnd: isHat ? 'last' : 'first',
+        maxStretchFactor: Number(part.stretch_allowance) || 1.2,
+        openBack: Boolean(part.open_back),
+      },
+    };
+  }
+
+  // 3. Hair Wig -> crown cap snapped onto head via ring_to_ring (flipped so crown domes over top of head!)
+  if (part.shape === 'hair_wig' && headPart) {
+    const headRounds = Math.max(1, getEffectiveRounds(headPart).length);
+    const targetR = parsedTarget.roundRange && parsedTarget.roundRange[0] > 1
+      ? parsedTarget.roundRange[0]
+      : Math.max(2, Math.round(headRounds * 0.56));
+    return {
+      attachTo: {
+        targetPart: headPart.part_id,
+        anchorMode: anchor?.anchor_mode || 'ring_to_ring',
+        targetRound: targetR,
+        attachRound: childLastRound,
+        flipChild: anchor?.flip_child !== undefined && anchor?.flip_child !== null ? Boolean(anchor.flip_child) : true,
+        offsetCm: anchor?.offset_cm ?? 0.25,
+        conformStrength: 0.42,
+      },
+    };
+  }
+
+  // 4. Head -> Body via top_to_bottom (creates clean neck seam anchor ring!)
+  if (part.category === 'head' && bodyPart) {
+    return {
+      attachTo: {
+        targetPart: bodyPart.part_id,
+        anchorMode: anchor?.anchor_mode || 'top_to_bottom',
+        offsetCm: anchor?.offset_cm ?? -0.35,
+      },
+    };
+  }
+
+  // 5. Legs -> Body (crotchJoin legSlot ring_to_ring OR lower-body ring_to_surface)
+  const idLower = String(part.part_id || '').toLowerCase();
+  const isLeg = part.category === 'limb' && (idLower.includes('leg') || String(part.name || '').includes('腿'));
+  if (isLeg && (targetPart || bodyPart)) {
+    const parent = targetPart || bodyPart;
+    const legSlot = anchor?.leg_slot || (idLower.includes('left') || part.name.includes('左') ? 'left' : 'right');
+    if (parent.crotch_join || anchor?.anchor_mode === 'ring_to_ring') {
+      const attachR = parsedSource.roundRange ? parsedSource.roundRange[1] : childLastRound;
+      const defaultFlip = attachR <= Math.max(1, Math.floor(childLastRound / 2));
+      return {
+        attachTo: {
+          targetPart: parent.part_id,
+          anchorMode: 'ring_to_ring',
+          targetRound: parsedTarget.roundRange ? parsedTarget.roundRange[0] : 1,
+          attachRound: attachR,
+          flipChild: anchor?.flip_child !== undefined && anchor?.flip_child !== null ? Boolean(anchor.flip_child) : defaultFlip,
+          legSlot,
+          offsetCm: anchor?.offset_cm ?? 0.08,
+          conformStrength: 0.75,
+        },
+      };
+    }
+    const pRounds = Math.max(1, getEffectiveRounds(parent).length);
+    const rr = parsedTarget.roundRange || [2, Math.min(4, pRounds)];
+    const clampedRR = [
+      Math.max(1, Math.min(pRounds, rr[0])),
+      Math.max(1, Math.min(pRounds, rr[1])),
+    ];
+    const sr =
+      parsedTarget.stitchRange ||
+      resolveSemanticZoneToStitchRange(parsedTarget.semanticZone, parent, clampedRR[0]) ||
+      inferSymmetricStitchRange(part, parent, clampedRR[0]);
+    const pRot = Array.isArray(parent.rotation_3d) ? parent.rotation_3d : [0, 0, 0];
+    const isHorizParent = Math.abs(Number(pRot[0]) || 0) > 1.0;
+    const isBellyLeg =
+      isHorizParent &&
+      (!parsedTarget.semanticZone ||
+        parsedTarget.semanticZone.includes('belly') ||
+        parsedTarget.semanticZone.includes('leg'));
+    return {
+      attachTo: {
+        targetPart: parent.part_id,
+        anchorMode: 'ring_to_surface',
+        roundRange: clampedRR,
+        stitchRange: sr,
+        semanticZone: parsedTarget.semanticZone || undefined,
+        alignWorldDown: isBellyLeg,
+        attachEnd: 'last',
+        tiltDeg: anchor?.tilt_deg ?? (isBellyLeg ? 0 : -52),
+        rollDeg: anchor?.roll_deg ?? 0,
+        offsetCm: anchor?.offset_cm ?? -0.22,
+      },
+    };
+  }
+
+  // 6. Arms / Ears / Tail / Other attached parts -> ring_to_surface on parent with explicit or symmetric anchors!
+  if (targetPart) {
+    if (anchor?.anchor_mode === 'ring_to_ring') {
+      return {
+        attachTo: {
+          targetPart: targetPart.part_id,
+          anchorMode: 'ring_to_ring',
+          targetRound: parsedTarget.roundRange ? parsedTarget.roundRange[0] : Math.max(1, getEffectiveRounds(targetPart).length),
+          attachRound: parsedSource.roundRange ? parsedSource.roundRange[0] : childLastRound,
+          flipChild: Boolean(anchor.flip_child),
+          legSlot: anchor.leg_slot || undefined,
+          offsetCm: anchor.offset_cm ?? 0,
+          conformStrength: 0.65,
+        },
+      };
+    }
+    if (anchor?.anchor_mode === 'top_to_bottom') {
+      return {
+        attachTo: {
+          targetPart: targetPart.part_id,
+          anchorMode: 'top_to_bottom',
+          offsetCm: anchor.offset_cm ?? -0.25,
+        },
+      };
+    }
+
+    const pRounds = Math.max(1, getEffectiveRounds(targetPart).length);
+    let defaultRR = [Math.max(1, pRounds - 3), Math.max(1, pRounds - 2)];
+    let defaultTilt = -36;
+    if (part.category === 'ear') {
+      const isDroopy = String(part.name || '').includes('垂');
+      defaultRR = [Math.max(2, Math.round(pRounds * 0.68)), Math.max(3, Math.round(pRounds * 0.78))];
+      defaultTilt = isDroopy ? -58 : 16;
+    } else if (part.category === 'tail') {
+      defaultRR = [3, Math.min(5, pRounds)];
+      defaultTilt = -8;
+    }
+
+    const rr = parsedTarget.roundRange || defaultRR;
+    const clampedRR = [
+      Math.max(1, Math.min(pRounds, rr[0])),
+      Math.max(1, Math.min(pRounds, rr[1])),
+    ];
+    const sr =
+      parsedTarget.stitchRange ||
+      resolveSemanticZoneToStitchRange(parsedTarget.semanticZone, targetPart, clampedRR[0]) ||
+      inferSymmetricStitchRange(part, targetPart, clampedRR[0]);
+    const attachEnd =
+      parsedSource.roundRange && parsedSource.roundRange[0] === 1 && parsedSource.roundRange[1] === 1
+        ? 'first'
+        : 'last';
+
+    return {
+      attachTo: {
+        targetPart: targetPart.part_id,
+        anchorMode: 'ring_to_surface',
+        roundRange: clampedRR,
+        stitchRange: sr,
+        semanticZone: parsedTarget.semanticZone || undefined,
+        attachEnd,
+        tiltDeg: anchor?.tilt_deg ?? defaultTilt,
+        rollDeg: anchor?.roll_deg ?? 0,
+        offsetCm: anchor?.offset_cm ?? -0.20,
+      },
+    };
+  }
+
+  return {};
+}
+
+/**
+ * Convert Studio preview3d JSON payload into a crochet-3d-preview XPBD simulation project.
+ */
+export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
+  const showRemovable = options.showRemovable !== false;
+  const colorMap = buildColorLookup(previewData);
+
+  const g = previewData.gauge || {};
+  const cal = Number(g.calibration_factor ?? previewData.calibration_factor ?? 1.0) || 1.0;
+  const stitchesPerCm = Math.max(1.0, Math.min(5.0, (Number(g.stitches_per_cm) || 2.4) * cal));
+  const rowsPerCm = Math.max(1.0, Math.min(5.5, (Number(g.rows_per_cm) || 2.6) * cal));
+
+  const rawParts = previewData.parts || [];
+  const partsById = new Map(rawParts.map((p) => [p.part_id, p]));
+  const anchorBySourceId = new Map();
+  for (const a of previewData.anchors || []) {
+    if (a && a.source_part_id && !anchorBySourceId.has(a.source_part_id)) {
+      anchorBySourceId.set(a.source_part_id, a);
+    }
+  }
+
+  const xpbdParts = [];
+
+  for (const part of rawParts) {
+    const primaryHex = resolveHex(part.primary_color, part.primary_hex, colorMap);
+    const patternText = buildParserPattern(part, colorMap);
+    const role = mapRole(part);
+    const stuffing = mapStuffing(part);
+    const mode = part.joined_rounds ? 'joined' : 'spiral';
+    const anchor = anchorBySourceId.get(part.part_id) || null;
+
+    const pos = Array.isArray(part.position_3d) && part.position_3d.length === 3
+      ? part.position_3d.map((n) => Number(n) || 0)
+      : [0, 0, 0];
+    const rot = Array.isArray(part.rotation_3d) && part.rotation_3d.length === 3
+      ? part.rotation_3d.map((n) => Number(n) || 0)
+      : [0, 0, 0];
+
+    const isVisible = part.removable ? showRemovable : true;
+    const qty = Math.max(1, Number(part.quantity) || 1);
+
+    const buildEntry = (id, name, sideSuffix, fallbackOffset) => {
+      const compiled = compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix);
+      const entry = {
+        id,
+        sourcePartId: part.part_id,
+        name,
+        role,
+        removable: Boolean(part.removable),
+        color: primaryHex,
+        stuffing,
+        mode,
+        visible: isVisible,
+        pattern: patternText,
+      };
+      if (part.crotch_join && typeof part.crotch_join === 'object') {
+        entry.crotchJoin = {
+          legStitches: Number(part.crotch_join.legStitches) || 12,
+          bridgeStitches: Number(part.crotch_join.bridgeStitches) || 3,
+        };
+      }
+      if (part.shape === 'hair_wig') {
+        entry.wrapOverParent = true;
+        entry.sphericalWrap = true;
+        entry.stuffing = 0.52; // Keeps wig cap nicely domed like a spherical head cap instead of collapsing flat
+      }
+      // Detect hybrid cap-to-horseshoe open-arc shells (round cap followed by is_row open rows, e.g. hedgehog quill shell / hood)
+      const effR = getEffectiveRounds(part);
+      const firstOpenRowIdx = effR.findIndex((rnd, idx) => idx > 1 && Boolean(rnd.is_row));
+      if (firstOpenRowIdx > 1 && !effR[0].is_row) {
+        const capSt = Math.max(12, Number(effR[firstOpenRowIdx - 1].stitches_out) || 36);
+        const rowSt = Math.max(6, Number(effR[firstOpenRowIdx].stitches_out) || 24);
+        const frac = Math.max(0.55, Math.min(0.82, rowSt / capSt));
+        entry.openArcStartRound = firstOpenRowIdx;
+        entry.openArcSpanRad = Number((frac * Math.PI * 2).toFixed(4));
+        entry.wrapOverParent = true;
+      }
+      if (compiled.attachTo) {
+        entry.attachTo = compiled.attachTo;
+      } else if (compiled.garmentConfig) {
+        entry.garmentConfig = compiled.garmentConfig;
+      } else {
+        if (Math.abs(rot[0]) > 1e-4 || Math.abs(rot[1]) > 1e-4 || Math.abs(rot[2]) > 1e-4) {
+          entry.baseRotation = [rot[0], rot[1], rot[2]];
+        }
+        if (part.category !== 'body') {
+          entry.alignBottomToY = true;
+          entry.baseOffset = fallbackOffset;
+        }
+      }
+      if (part.notes) {
+        entry.notes = String(part.notes);
+      }
+      return entry;
+    };
+
+    if (qty === 2 && Math.abs(pos[0]) < 0.25) {
+      const spreadX = Math.max(1.1, (Number(part.max_diameter_cm) || 2.2) * 0.58);
+      for (const side of [-1, 1]) {
+        const suffix = side < 0 ? '_L' : '_R';
+        xpbdParts.push(
+          buildEntry(
+            `${part.part_id}${suffix}`,
+            `${part.name}${side < 0 ? '(左)' : '(右)'}`,
+            suffix,
+            [pos[0] + side * spreadX, pos[1], pos[2]]
+          )
+        );
+      }
+    } else {
+      xpbdParts.push(buildEntry(part.part_id, part.name, '', pos));
+    }
+  }
+
+  const versionTag = previewData.version ? `v${previewData.version}` : 'v1';
+  const yarnBrand = previewData.yarn_name || '';
+  const initialPalette = (previewData.color_palette || []).map((sw, idx) => ({
+    key: `yarn_${idx + 1}`,
+    name: sw.name || `色号 ${idx + 1}`,
+    hex: String(sw.hex || '#F5EFE6').toUpperCase(),
+    brand: yarnBrand,
+    code: sw.yarn_code || '',
+  }));
+
+  return {
+    id: previewData.order_id || 'studio_order',
+    name: previewData.title || '定制图解 3D 预览',
+    ...(previewData.face_landmarks ? { faceLandmarks: previewData.face_landmarks } : {}),
+    meta: {
+      id: previewData.order_id || 'studio_order',
+      name: previewData.title || '定制图解 3D 预览',
+      author: 'Crochet Pattern Studio',
+      description: previewData.description || '',
+      tags: ['crochet3d', versionTag, previewData.stage || 'draft'].filter(Boolean),
+      createdAt: previewData.created_at || new Date().toISOString(),
+      updatedAt: previewData.updated_at || new Date().toISOString(),
+    },
+    yarnPalette: initialPalette,
+    gauge: {
+      stitchesPerCm: Number(stitchesPerCm.toFixed(3)),
+      rowsPerCm: Number(rowsPerCm.toFixed(3)),
+      stretchFactor: 1.2,
+    },
+    simSettings: {
+      spiralMode: true,
+      spiralShift: 0.45,
+      globalInflation: 1.0,
+      bendingStiffness: 0.35,
+      iterations: 130,
+    },
+    parts: xpbdParts,
+  };
+}

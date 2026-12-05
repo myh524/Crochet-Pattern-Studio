@@ -1,0 +1,39 @@
+{
+  "primitive_id": "head_oval_chubby_cheeks",
+  "title": "萌系微扁头型与腮部局部加针塑形",
+  "category": "head",
+  "shapes": [
+    "ellipsoid",
+    "sphere"
+  ],
+  "tags": [
+    "微扁头",
+    "椭球头",
+    "萌系头型",
+    "嘟嘟脸",
+    "腮部加针",
+    "脸颊塑形",
+    "局部加针",
+    "包子脸"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.18 / 萌系动物头型塑形规范 #02",
+  "applicable_conditions": "适用于兔子、小熊、柴犬、仓鼠等需要明显圆润双颊或微扁椭球脸型的日韩系萌偶，宽高比约 1.15~1.28。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 6,
+    "width_to_height_ratio": 1.2,
+    "cheek_zone_start_ratio": 0.52,
+    "cheek_local_increase_per_side": 3,
+    "cheek_symmetric_gap_stitches": 8,
+    "eye_row_above_cheek_rounds": 2,
+    "stuffing_density": "medium_firm_shaped"
+  },
+  "craft_notes": "上半头采用 6X 或 8X 起针快速扩径形成略平缓的额头弧度，在眼睛所在圈以下 1~2 圈处进入脸颊塑形区。通过在脸部左右对称区域各集中加入 3~4 个短针加针（如先钩前中 6~8X，再在左侧钩 (X, V)*3，中间脸部钩 8~10X，右侧对称钩 (V, X)*3），并配合后续 2~3 圈不加不减形成鼓起的嘟嘟脸颊。下颌收口时优先在腮部下方对应位置集中减针，使下巴自然收窄而不显得臃肿。塞棉时用镊子将棉花重点顶入左右腮囊，再用同色线轻拉眼角内陷，可显著强化脸颊立体感。",
+  "pitfalls": [
+    "由于螺旋钩织存在自然向右偏移（每圈偏移约 0.3~0.5 针），腮部加针必须提前校准中轴线，否则左右脸不对称。",
+    "局部加针过于集中（连续 4V 以上）容易产生明显荷叶边鼓包，建议中间穿插 1X 过渡。",
+    "若后脑勺未同步微调减针，头部重心容易向前倾倒。"
+  ],
+  "verified_count": 8
+}

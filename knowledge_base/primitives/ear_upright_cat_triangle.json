@@ -1,0 +1,37 @@
+{
+  "primitive_id": "ear_upright_cat_triangle",
+  "title": "立耳圆锥塑形与对称跨圈缝合工艺",
+  "category": "ear",
+  "shapes": [
+    "cone"
+  ],
+  "tags": [
+    "立耳",
+    "猫耳",
+    "狐狸耳",
+    "三角耳",
+    "圆锥耳朵",
+    "对称缝合",
+    "跨圈定位",
+    "立体耳廓"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.61 / 立体三角耳廓规范 #08",
+  "applicable_conditions": "适用于猫咪、柴犬、狐狸、立耳兔等需要挺括直立耳廓的玩偶，依据圆锥渐扩原理成双制作。",
+  "recommended_params": {
+    "start_method": "MR",
+    "start_stitches": 4,
+    "increase_per_round_step": 2,
+    "base_stitches_range": [14, 24],
+    "stuffing": "none_or_light_base",
+    "sew_span_rounds": 4,
+    "arc_curve_sewing": true
+  },
+  "craft_notes": "尖耳起针采用 4X 或 5X 环形起针以获得利落耳尖（避免 6X 起针导致耳尖过圆钝），随后按每圈 +2 或隔圈 +3/+4 针的渐进规律扩展成稳定圆锥体；若希望耳廓扁平利落，最后不塞棉直接压扁即可，若需要微厚质感仅在耳底轻填少量棉。缝合至头部时切忌沿同一水平圈缝成一条直线，应采用“微弧跨圈缝合法”：将耳底自然弯曲成浅 C 字弧形，跨头部 R4~R8（约 4~5 圈）呈前低后微高或外低内高定位，并用珠针从正面、顶面、侧面三向校准对称度后再下针固定，耳朵才能挺立不软塌。",
+  "pitfalls": [
+    "圆锥耳起针 4X 时第一圈针目极紧，需适度放缓手劲以免拉断线或漏针。",
+    "沿单条直线直接平缝在头顶会导致立耳缺乏前倾包裹感，且容易向前或向后倒伏。",
+    "两侧立耳未以鼻眼中心线为对称基准，极易出现高低耳或大小眼视觉错觉。"
+  ],
+  "verified_count": 7
+}

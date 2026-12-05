@@ -1,0 +1,38 @@
+{
+  "primitive_id": "technique_eye_embroidery_anchor",
+  "title": "安全眼与刺绣表情跨圈定位及内陷塑形",
+  "category": "technique",
+  "shapes": [
+    "sphere",
+    "ellipsoid"
+  ],
+  "tags": [
+    "安全眼",
+    "刺绣表情",
+    "表情定位",
+    "跨圈定位",
+    "眼窝内陷",
+    "眼间距",
+    "鼻嘴刺绣",
+    "五官",
+    "面部塑形"
+  ],
+  "removable_applicable": false,
+  "source_ref": "内置工艺手册 P.114 / 玩偶五官定位与面部塑形规范 #15",
+  "applicable_conditions": "适用于所有带安全眼（插针豆豆眼）、手工刺绣眼、Y 字鼻嘴及眼眶内陷立体塑形的玩偶头部。",
+  "recommended_params": {
+    "eye_vertical_position_ratio": 0.54,
+    "eye_spacing_stitches_range": [6, 10],
+    "eye_diameter_mm_for_18cm_doll": [8, 10],
+    "nose_below_eyes_rounds": 1,
+    "eye_indentation_pull_recommended": true,
+    "child_safe_alternative": "embroidered_eyes_under_3yo"
+  },
+  "craft_notes": "萌系玩偶五官遵循“低重心、宽眼距”黄金法则：安全眼通常安装在头部中线略偏下位置（约头高自顶向下 52%~58% 圈位），两眼可见间距为 6~10 针（视头围而定，通常占前脸宽度的 1/3），鼻子位于两眼连线正中下方 0.5~1 圈处形成紧凑倒三角，最具幼态可爱感。安全眼必须在头部收口前、塞棉至半满前提前装入并压紧背扣（可用热熔微烫柱尾防脱落，3 岁以下婴童玩偶严禁使用塑料安全眼，须改用纯棉线刺绣眼）。头部塞满棉封口后，使用与头部同色的强韧毛线进行“拉眼窝内陷”：从下颌颈口进针，分别绕过左、右眼外侧与内侧紧贴眼底的针目回穿至颈口对称抽紧打结，可瞬间赋予扁平球体灵动的立体眼眶与饱满腮帮。",
+  "pitfalls": [
+    "安全眼安装位置偏高（超过头高 50% 以上）会让玩偶显得呆板老气，丧失萌态。",
+    "拉眼窝内陷用力不均会导致两只眼睛一深一浅、大小不一或歪斜。",
+    "头部已完全封口塞实后才想起没装安全眼，只能返工拆线或改用刺绣/胶粘眼。"
+  ],
+  "verified_count": 11
+}
