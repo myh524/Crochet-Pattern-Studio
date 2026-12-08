@@ -39,6 +39,7 @@ from backend.app.schemas.dsl import (
 
 # Exact stitch input/output consumption table: op -> (stitches_in_consumed, stitches_out)
 STITCH_IO: dict[str, tuple[int, int]] = {
+    "FOLD": (2, 1),
     "X": (1, 1),
     "T": (1, 1),
     "F": (1, 1),
@@ -880,6 +881,9 @@ def format_round_instruction(
 ) -> str:
     """Format a RoundSpec into canonical CN_LETTER or US_TERM crochet notation."""
     ops = round_spec.operations
+    if len(ops) == 1 and ops[0].op.upper() == "FOLD":
+        count = ops[0].count * round_spec.repeat_count
+        return f"对折 {count}X ({count})" if notation == NotationSystem.CN_LETTER else f"FOLD {count}X ({count})"
     out_cnt = round_spec.stitches_out
     loop_mode = round_spec.loop_mode
 
@@ -1242,6 +1246,17 @@ def _finalize_part_rounds(
     gauge: GaugeConfig,
     extra_stitches: int = 0,
 ) -> PartPattern:
+    cfg = part.flatten_top
+    if cfg is not None and not isinstance(cfg, bool) and cfg.enabled and cfg.seam_closed and rounds:
+        n = rounds[-1].stitches_out
+        if n % 2:
+            raise ValueError("对折平收需要偶数针口，请调整末圈针数")
+        fold = RoundSpec(round_num=len(rounds)+1, is_row=True,
+            color=rounds[-1].color, operations=[StitchOperation(op="FOLD", count=n//2)],
+            stitches_in_consumed=n, stitches_out=n//2, note="顶端压扁，穿过前后两层对应针并钩，不塞棉")
+        fold.instruction_cn = format_round_instruction(fold, NotationSystem.CN_LETTER)
+        fold.instruction_us = format_round_instruction(fold, NotationSystem.US_TERM)
+        rounds = [*rounds, fold]
     total_stitches = sum(r.stitches_out for r in rounds) + max(0, extra_stitches)
     estimated_grams = round(
         total_stitches * part.quantity * gauge.grams_per_100_stitches / 100.0,
@@ -3194,6 +3209,14 @@ def parse_stitch_expression(
         raise ValueError(f"Unsupported loop_mode: {default_loop_mode!r}")
 
     text = expr.strip()
+    fold_match = re.fullmatch(r"(?:FOLD|FLAT|对折钩|对折|平收)\s*(\d+)X", text, re.I)
+    if fold_match:
+        count = int(fold_match.group(1))
+        if count < 1 or count * 2 != prev_stitches:
+            raise ValueError("对折行必须消耗上一圈两层全部针数")
+        rnd = _make_round_spec(round_num=2, operations=[StitchOperation(op="FOLD",count=count)], repeat_count=1, stitches_in_consumed=prev_stitches, stitches_out=count, color=default_color, is_row=True)
+        return {"operations": rnd.operations, "repeat_count": 1, "stitches_in_consumed": prev_stitches, "stitches_out": count, "loop_mode": default_loop_mode, "instruction_cn": rnd.instruction_cn, "instruction_us": rnd.instruction_us}
+
     # Strip optional trailing total count like "(24)" when it is not the entire expression
     candidate = _TRAILING_COUNT_RE.sub("", text).strip()
     if candidate:
@@ -3587,6 +3610,33 @@ def generate_part_rounds(
 
     return _finalize_part_rounds(part, rounds, gauge)
 
+
+
+def crochet_in_round_plan(spec) -> list[dict]:
+    """Deterministic assembly overlay; body rounds keep their own stitch accounting.
+
+    The SDK merges sleeve graphs after parsing each independent part, so the
+    extra outer-arm stitches must not be added to the exported body twice.
+    """
+    from backend.app.engines.exporter import _cro3d_parse_anchor, crochet_in_instruction
+    parts = {p.part_id: p for p in spec.parts}
+    result = []
+    for step in sorted(spec.assembly, key=lambda s: s.step_num):
+        if step.anchor_mode != "crochet_in" and step.method != "crochet_in":
+            continue
+        arm = parts.get(step.source_part_id)
+        if not arm or not arm.rounds:
+            continue
+        rr, _, _ = _cro3d_parse_anchor(step.target_anchor)
+        n = arm.rounds[0 if step.attach_end == "first" else -1].stitches_out
+        k = step.join_stitches or 0
+        sleeve = step.join_style == "sleeve_wrap"
+        result.append({"source_part_id": arm.part_id, "target_part_id": step.target_part_id,
+            "target_round": step.target_round or (rr[0] if rr else None),
+            "join_stitches": k, "outer_arm_stitches": n-k if sleeve else 0,
+            "next_round_delta": (n-2*k)*arm.quantity if sleeve else 0,
+            "instruction": crochet_in_instruction(step)})
+    return result
 
 
 def _round_height_multiplier(rnd: RoundSpec) -> float:

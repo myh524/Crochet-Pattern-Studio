@@ -314,6 +314,7 @@ def _make_valid_pattern() -> PatternSpec:
 
 def test_stitch_op_math_table_and_compute_ops_totals():
     assert STITCH_OP_MATH == {
+        "FOLD": (2, 1),
         "X": (1, 1),
         "T": (1, 1),
         "F": (1, 1),

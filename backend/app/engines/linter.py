@@ -30,6 +30,7 @@ from backend.app.schemas.dsl import (
 
 # Exact stitch operator math table: op -> (stitches_consumed, stitches_produced)
 STITCH_OP_MATH: dict[str, tuple[int, int]] = {
+    "FOLD": (2, 1),
     "X": (1, 1),
     "T": (1, 1),
     "F": (1, 1),
@@ -870,12 +871,57 @@ def validate_part_aspect_ratio(spec: PatternSpec) -> list[ValidationIssue]:
     return issues
 
 
+def validate_crochet_in(spec: PatternSpec) -> list[ValidationIssue]:
+    from backend.app.engines.exporter import _cro3d_parse_anchor
+    parts = {p.part_id: p for p in spec.parts}
+    issues = []
+    for step in spec.assembly:
+        if step.anchor_mode != "crochet_in" and step.method != "crochet_in":
+            continue
+        source, target = parts.get(step.source_part_id), parts.get(step.target_part_id)
+        if not source or not target or not source.rounds:
+            continue
+        def issue(code, message, error=False):
+            issues.append(ValidationIssue(code=code, severity=Severity.ERROR if error else Severity.WARNING,
+                part_id=source.part_id, assembly_step=step.step_num, message=message,
+                suggestion="请对齐身体织入圈、织入跨度与手臂口针数，并用记号扣标注肩部。"))
+        rr, sr, _ = _cro3d_parse_anchor(step.target_anchor)
+        r = step.target_round or (rr[0] if rr else 0)
+        target_row = next((row for row in target.rounds if row.round_num == r), None)
+        if target_row is None:
+            issue("CROCHET_IN_TARGET", f"目标织入圈 R{r} 不存在", True)
+            continue
+        k = step.join_stitches
+        if not k or k > target_row.stitches_out:
+            issue("CROCHET_IN_COUNT", "join_stitches 必须为有效的身体并钩针数", True)
+            continue
+        rim = source.rounds[0] if step.attach_end == "first" else source.rounds[-1]
+        folded = any(op.op.upper() == "FOLD" for op in rim.operations)
+        n = rim.stitches_out
+        if step.join_style == "flat_double" and (n != k if folded else n != 2*k):
+            issue("CROCHET_IN_SPAN", f"手臂口 {n} 针与并钩 {k} 针不匹配；留扁口应为 2k，已平收应为 k")
+        if step.join_style == "sleeve_wrap":
+            if source.flatten_top:
+                issue("CROCHET_IN_FLATTEN", "绕臂袖笼应保留圆口，建议关闭 flattenTop")
+            if folded or k >= n:
+                issue("CROCHET_IN_SLEEVE", "绕臂袖笼需要未平收圆口，且内侧 k 小于圆口 N", True)
+            if not any(row.round_num == r+1 for row in target.rounds):
+                issue("CROCHET_IN_TARGET", "袖笼需要目标圈的下一圈绕外臂", True)
+        span = step.stitch_range or sr
+        if span and (span[0] >= target_row.stitches_out or span[1] >= target_row.stitches_out + k):
+            issue("CROCHET_IN_SPAN", "织入针位超出身体圈有效范围，请检查跨圈针位")
+        if span and (span[0] < 0 or span[1] < span[0] or span[1]-span[0]+1 != k):
+            issue("CROCHET_IN_SPAN", "起止针位按 0 起始、含两端计算，跨度应等于 join_stitches")
+    return issues
+
+
 def validate_pattern(spec: PatternSpec) -> ValidationReport:
     """Run all part-level and assembly-level deterministic checks and build a ValidationReport."""
     issues: list[ValidationIssue] = []
     for part in spec.parts:
         issues.extend(validate_part_rounds(part))
     issues.extend(validate_assembly(spec))
+    issues.extend(validate_crochet_in(spec))
     issues.extend(validate_part_aspect_ratio(spec))
 
     error_count = sum(1 for issue in issues if issue.severity == Severity.ERROR)

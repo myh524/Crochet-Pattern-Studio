@@ -116,6 +116,10 @@ function buildParserPattern(part, colorMap) {
 
     const ops = Array.isArray(r.operations) ? r.operations : [];
     const repeat = Math.max(1, Number(r.repeat_count) || 1);
+    if (ops.some((op) => String(op.op).toUpperCase() === 'FOLD')) {
+      lines.push(`R${rNum}: ${colorPrefix}FOLD ${r.stitches_out}X`);
+      continue;
+    }
 
     if (i === 0) {
       const startSt = Math.max(4, Number(r.stitches_out) || 6);
@@ -357,6 +361,15 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
   const parsedTarget = parseAnchorRef(anchor?.target_anchor);
   const parsedSource = parseAnchorRef(anchor?.source_anchor);
 
+  if (anchor && (anchor.anchor_mode === 'crochet_in' || anchor.method === 'crochet_in')) {
+    const attachTo = {targetPart: rawTargetId, anchorMode: 'crochet_in', joinStyle: anchor.join_style || 'flat_double', attachEnd: anchor.attach_end || 'last'};
+    const fields = {targetRound: anchor.target_round ?? parsedTarget.roundRange?.[0], stitchRange: anchor.stitch_range ?? parsedTarget.stitchRange,
+      semanticZone: anchor.semantic_zone ?? parsedTarget.semanticZone, joinStitches: anchor.join_stitches,
+      tiltDeg: anchor.tilt_deg, rollDeg: anchor.roll_deg, conformStrength: anchor.conform_strength,
+      clearanceCm: anchor.clearance_cm, offsetCm: anchor.offset_cm};
+    for (const [key, value] of Object.entries(fields)) if (value != null) attachTo[key] = value;
+    return {attachTo};
+  }
   // 1. Shoes (single or paired _L / _R): attach via ring_to_ring directly under feet!
   if (isShoePart(part)) {
     const leftLeg = partsById.get('left_leg');
@@ -655,6 +668,7 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
         visible: isVisible,
         pattern: patternText,
       };
+      if (part.flattenTop != null || part.flatten_top != null) entry.flattenTop = part.flattenTop ?? part.flatten_top;
       if (part.crotch_join && typeof part.crotch_join === 'object') {
         entry.crotchJoin = {
           legStitches: Number(part.crotch_join.legStitches) || 12,
@@ -668,7 +682,7 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
       }
       // Detect hybrid cap-to-horseshoe open-arc shells (round cap followed by is_row open rows, e.g. hedgehog quill shell / hood)
       const effR = getEffectiveRounds(part);
-      const firstOpenRowIdx = effR.findIndex((rnd, idx) => idx > 1 && Boolean(rnd.is_row));
+      const firstOpenRowIdx = effR.findIndex((rnd, idx) => idx > 1 && Boolean(rnd.is_row) && !(rnd.operations || []).some((op) => String(op.op).toUpperCase() === 'FOLD'));
       if (firstOpenRowIdx > 1 && !effR[0].is_row) {
         const capSt = Math.max(12, Number(effR[firstOpenRowIdx - 1].stitches_out) || 36);
         const rowSt = Math.max(6, Number(effR[firstOpenRowIdx].stitches_out) || 24);

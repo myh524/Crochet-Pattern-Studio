@@ -3,9 +3,9 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Optional
+from typing import Optional, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict, AliasChoices
 
 
 def utc_now_iso() -> str:
@@ -429,7 +429,17 @@ class RoundSpec(BaseModel):
     note: str = ""
 
 
+class FlattenTopConfig(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+    enabled: bool = True
+    transition_rounds: int = Field(default=3, ge=1, le=8, alias="transitionRounds")
+    seam_closed: bool = Field(default=True, alias="seamClosed")
+    fold_axis: Literal["x", "z"] = Field(default="x", alias="foldAxis")
+    thickness_ratio: float = Field(default=0.34, ge=0.2, le=0.6, alias="thicknessRatio")
+
+
 class PartPattern(BaseModel):
+    flatten_top: bool | FlattenTopConfig | None = Field(default=None, validation_alias=AliasChoices("flatten_top", "flattenTop"), serialization_alias="flattenTop")
     part_id: str
     name: str
     category: PartCategory
@@ -459,6 +469,14 @@ class ClearanceRule(BaseModel):
 
 
 class AssemblyStep(BaseModel):
+    join_style: Literal["flat_double", "sleeve_wrap"] = "flat_double"
+    target_round: Optional[int] = Field(default=None, ge=1)
+    stitch_range: Optional[tuple[int, int]] = None
+    semantic_zone: Optional[str] = None
+    join_stitches: Optional[int] = Field(default=None, ge=1, le=24)
+    conform_strength: Optional[float] = Field(default=None, ge=0, le=1)
+    clearance_cm: Optional[float] = Field(default=None, ge=0, le=2)
+    attach_end: Literal["first", "last"] = "last"
     step_num: int = Field(ge=1)
     source_part_id: str
     target_part_id: str

@@ -908,6 +908,7 @@ class CrochetPipeline:
                     "open_back": open_back,
                     "crotch_join": crotch_join,
                     "notes": "；".join(n for n in notes_parts if n),
+                    "flattenTop": part.flatten_top if isinstance(part.flatten_top, (bool, type(None))) else part.flatten_top.model_dump(by_alias=True),
                     "position_3d": list(part.profile.position_3d),
                     "rotation_3d": list(part.profile.rotation_3d),
                     "target_height_cm": part.profile.target_height_cm,
@@ -919,6 +920,7 @@ class CrochetPipeline:
 
         anchors = [
             {
+                **a.model_dump(),
                 "step_num": a.step_num,
                 "source_part_id": a.source_part_id,
                 "target_part_id": a.target_part_id,
@@ -990,6 +992,7 @@ class CrochetPipeline:
             "reference_images": ref_images,
             "parts": parts_3d,
             "anchors": anchors,
+            "crochet_in_round_plan": stitch_math.crochet_in_round_plan(spec),
         }
 
     def compute_version_diff(self, order_id: str, from_snapshot_id: int, to_snapshot_id: int) -> dict[str, Any]:

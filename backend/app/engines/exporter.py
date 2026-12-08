@@ -368,6 +368,8 @@ def export_markdown(spec: PatternSpec, edition: str = "delivery") -> str:
             lines.append("")
             lines.append(f"- **精准锚点**：`{step.source_anchor}` 对齐 `{step.target_anchor}`")
             lines.append(f"- **操作指引**：{step.instruction}")
+            if crochet_in_instruction(step):
+                lines.append(f"- {crochet_in_instruction(step)}")
             if step.removable_action:
                 lines.append(f"- **穿脱方法**：{step.removable_action}")
             if step.clearance_rule:
@@ -1075,6 +1077,8 @@ def export_html(spec: PatternSpec, edition: str = "delivery") -> str:
                 f'<span class="mono">{_esc(step.target_anchor)}</span></div>'
             )
             chunks.append(f"<div>{_esc(step.instruction)}</div>")
+            if crochet_in_instruction(step):
+                chunks.append(f"<div>{_esc(crochet_in_instruction(step))}</div>")
             if step.removable_action:
                 chunks.append(f'<div class="wear-tip"><strong>穿脱指引：</strong>{_esc(step.removable_action)}</div>')
             chunks.append("</div>")
@@ -1199,6 +1203,9 @@ def _cro3d_part_pattern(part: PartPattern, color_hex_map: dict[str, str]) -> str
             lines.append(f"R1: {color_prefix}{start_st}CH" if is_chain else f"R1: {color_prefix}MR {start_st}X")
             continue
 
+        if any(op.op.upper() == "FOLD" for op in rnd.operations):
+            lines.append(f"R{rnum}: {color_prefix}FOLD {rnd.stitches_out}X")
+            continue
         ops = rnd.operations or []
         repeat = max(1, rnd.repeat_count or 1)
         if ops:
@@ -1372,6 +1379,20 @@ def _cro3d_eff_round_count(part: PartPattern) -> int:
     return max(1, len(rounds))
 
 
+def crochet_in_instruction(step) -> str:
+    if step.anchor_mode != "crochet_in" and step.method != "crochet_in":
+        return ""
+    label = "绕臂连体袖笼" if step.join_style == "sleeve_wrap" else "对折压扁并钩"
+    rr, sr, zone = _cro3d_parse_anchor(step.target_anchor)
+    target = step.target_round or (rr[0] if rr else "待指定")
+    span = step.stitch_range or sr
+    location = f"针位 {span[0]}–{span[1]}（0 起始，含两端）" if span else (step.semantic_zone or zone or "肩部，先用记号扣定位")
+    if span and (step.semantic_zone or zone):
+        location += f"，方位 {step.semantic_zone or zone}"
+    action = ("保持手臂圆口，内侧 k 针与身体腋下并钩；下一圈跳过腋下 k 针，绕手臂外侧 N−k 针继续身体，合圈总针数增加 N−2k。" if step.join_style == "sleeve_wrap" else "手臂顶端少塞棉，对折压扁；留扁口时穿过前后两层与身体并钩，已对折平收时沿扁脊逐针并钩，身体针数不变。")
+    return f"免缝合织入手臂（{label}）：身体 R{target}，{location}，并钩 {step.join_stitches or '待指定'} 针（k）。先钩手臂，再钩身体至织入圈。{action}"
+
+
 def _cro3d_compile_assembly(
     part: PartPattern,
     anchor,
@@ -1386,6 +1407,18 @@ def _cro3d_compile_assembly(
     t_rr, t_sr, t_zone = _cro3d_parse_anchor(anchor.target_anchor if anchor else "")
     s_rr, _, _ = _cro3d_parse_anchor(anchor.source_anchor if anchor else "")
     child_last = _cro3d_eff_round_count(part)
+
+    if anchor and (anchor.anchor_mode == "crochet_in" or anchor.method == "crochet_in"):
+        attach = {"targetPart": anchor.target_part_id, "anchorMode": "crochet_in",
+                  "joinStyle": anchor.join_style, "attachEnd": anchor.attach_end}
+        values = {"targetRound": anchor.target_round or (t_rr[0] if t_rr else None),
+                  "stitchRange": list(anchor.stitch_range) if anchor.stitch_range else t_sr,
+                  "semanticZone": anchor.semantic_zone or t_zone,
+                  "joinStitches": anchor.join_stitches, "tiltDeg": anchor.tilt_deg,
+                  "rollDeg": anchor.roll_deg, "conformStrength": anchor.conform_strength,
+                  "clearanceCm": anchor.clearance_cm, "offsetCm": anchor.offset_cm}
+        attach.update({k: v for k, v in values.items() if v is not None})
+        return {"attachTo": attach}
 
     # 1. Shoes attach via ring_to_ring to left_leg / right_leg (or body crotch legSlot)
     if _cro3d_is_shoe(part):
@@ -1675,6 +1708,8 @@ def export_cro3d(spec: PatternSpec) -> dict:
                 "visible": True,
                 "pattern": pattern_txt,
             }
+            if part.flatten_top is not None:
+                entry["flattenTop"] = part.flatten_top if isinstance(part.flatten_top, bool) else part.flatten_top.model_dump(by_alias=True)
             if part.profile.joined_tubes:
                 entry["crotchJoin"] = {
                     "legStitches": part.profile.joined_tubes.leg_end_stitches,
@@ -1683,7 +1718,7 @@ def export_cro3d(spec: PatternSpec) -> dict:
             if part.profile.shape.value == "hair_wig":
                 entry["wrapOverParent"] = True
                 entry["sphericalWrap"] = True
-            first_open_idx = next((idx for idx, rnd in enumerate(part.rounds) if idx > 1 and rnd.is_row), -1)
+            first_open_idx = next((idx for idx, rnd in enumerate(part.rounds) if idx > 1 and rnd.is_row and not any(op.op.upper() == "FOLD" for op in rnd.operations)), -1)
             if first_open_idx > 1 and part.rounds and not part.rounds[0].is_row:
                 cap_st = max(12, part.rounds[first_open_idx - 1].stitches_out)
                 row_st = max(6, part.rounds[first_open_idx].stitches_out)
