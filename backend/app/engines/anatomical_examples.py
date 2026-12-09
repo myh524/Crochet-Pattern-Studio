@@ -39,4 +39,5 @@ def build_anatomical_example(preset_id: str) -> BlueprintImportRequest:
             appearance_summary=f"目标 {meta['target_height_cm']}cm，头身设计比例 {meta['head_body_ratio']}；实际成品尺寸受线材和试钩密度影响。"),
         parts=parts, assembly=assembly, regenerate_rounds=False, auto_fix_lint=False,
         actor='builtin_example', summary=f"加载内置解剖素体：{meta['label']}",
+        base_preset_id=preset_id,
     )

@@ -7,6 +7,8 @@ from typing import Any, Optional, Literal
 
 from pydantic import BaseModel, Field, ConfigDict, AliasChoices
 
+from backend.app.schemas.doll_metrics import AnchorMap, BodyMetrics
+
 
 def utc_now_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
@@ -569,6 +571,9 @@ class PatternSpec(BaseModel):
     test_feedbacks: list[TestCrochetFeedback] = Field(default_factory=list)
     verified_at: Optional[str] = None
     exported_files: list[str] = Field(default_factory=list)
+    base_preset_id: Optional[str] = None
+    body_metrics: Optional[BodyMetrics] = None
+    anchor_map: Optional[AnchorMap] = None
 
 
 # --- API Request / Response Payloads ---
@@ -630,6 +635,7 @@ class BlueprintImportRequest(BaseModel):
     target_stage: WorkflowStage = Field(default=WorkflowStage.CHECKED_AWAITING_GATE2)
     actor: str = Field(default="agent_brain")
     summary: str = Field(default="通过 Agent 大脑直连导入定制打版蓝图")
+    base_preset_id: Optional[str] = Field(default=None, description="可选素体预设 ID（用于 BodyMetrics/AnchorMap 与 body_hash 追踪）")
 
 
 class UpdateRoundRequest(BaseModel):

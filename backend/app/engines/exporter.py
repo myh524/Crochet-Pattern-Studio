@@ -1773,8 +1773,11 @@ def export_cro3d(spec: PatternSpec) -> dict:
             cro3d_parts.append(_make_entry(part.part_id, part.name, "", [float(v) for v in part.profile.position_3d]))
 
     max_width = max((p.profile.max_diameter_cm for p in spec.parts), default=6.0)
+    from backend.app.engines.doll_metrics import build_studio_fit_extension
 
-    return {
+    studio_fit = build_studio_fit_extension(spec)
+
+    doc = {
         "$format": "crochet3d",
         "version": "1.0.0",
         "meta": {
@@ -1822,3 +1825,6 @@ def export_cro3d(spec: PatternSpec) -> dict:
             },
         },
     }
+    if studio_fit is not None:
+        doc["extensions"] = {"studioFit": studio_fit}
+    return doc

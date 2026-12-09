@@ -1,0 +1,1141 @@
+{
+  "schema_version": "1.0",
+  "sdk_commit": "3200225",
+  "studio_baseline_commit": "d9ab3a3",
+  "presets": {
+    "q_chubby_16cm": {
+      "label": "16cm 铃兰 · 萌系连体素体",
+      "target_height_cm": 16.0,
+      "body_hash": "40b0a9f848205b89",
+      "parts": {
+        "head": {
+          "total_rounds": 21,
+          "total_stitches": 682
+        },
+        "body": {
+          "total_rounds": 20,
+          "total_stitches": 481
+        },
+        "left_leg": {
+          "total_rounds": 14,
+          "total_stitches": 166
+        },
+        "right_leg": {
+          "total_rounds": 14,
+          "total_stitches": 166
+        },
+        "left_arm": {
+          "total_rounds": 13,
+          "total_stitches": 105
+        },
+        "right_arm": {
+          "total_rounds": 13,
+          "total_stitches": 105
+        }
+      },
+      "body_metrics": {
+        "schema_version": "1.0",
+        "body_hash": "40b0a9f848205b89",
+        "base_preset_id": "q_chubby_16cm",
+        "gauge": {
+          "yarn_name": "四股牛奶棉",
+          "hook_size_mm": 2.0,
+          "stitches_per_cm": 3.105,
+          "rows_per_cm": 3.375,
+          "calibration_factor": 1.0,
+          "stuffing_inflate_factor": 1.06,
+          "effective_unstuffed_stitches_per_cm": 3.105,
+          "effective_unstuffed_rows_per_cm": 3.375,
+          "effective_stuffed_stitches_per_cm": 2.9292,
+          "effective_stuffed_rows_per_cm": 3.184,
+          "stitch_width_cm": 0.3221,
+          "row_height_cm": 0.2963
+        },
+        "total_height": {
+          "value": 13.53,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "inflated_length(left_leg=3.9) + inflated_length(body=5.59) + inflated_length(head=4.39) - neck_embed(0.35)"
+        },
+        "head_circ": {
+          "value": 16.39,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "head_max_st (48 sts) / effective_stuffed_spc (2.9292 sts/cm)"
+        },
+        "neck_circ": {
+          "value": 4.1,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "neck_base_st (12 sts) / effective_stuffed_spc (2.9292 sts/cm)"
+        },
+        "shoulder_span": {
+          "value": 3.2,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "shoulder_diam(2.39) + 0.75*arm_diam(1.09) [join_style=flat_double]"
+        },
+        "chest_circ": {
+          "value": 9.56,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "chest_line_st (28 sts) / effective_stuffed_spc (2.9292 sts/cm)"
+        },
+        "waist_circ": {
+          "value": 8.19,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "waist_line_st (24 sts) / effective_stuffed_spc (2.9292 sts/cm)"
+        },
+        "hip_circ": {
+          "value": 10.92,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "hip_line_st (32 sts) / effective_stuffed_spc (2.9292 sts/cm)"
+        },
+        "arm_max_circ": {
+          "value": 3.41,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "arm_max_st (10 sts) / effective_stuffed_spc (2.9292 sts/cm)"
+        },
+        "wrist_circ": {
+          "value": 2.73,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "wrist_min_st (8 sts) / effective_stuffed_spc (2.9292 sts/cm)"
+        },
+        "foot_length": {
+          "value": 2.13,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ellipse_major_axis(sole_R3=16sts, circ=5.46cm, aspect=1.65)"
+        },
+        "foot_width": {
+          "value": 1.29,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ellipse_minor_axis(sole_R3=16sts, circ=5.46cm, aspect=1.65)"
+        },
+        "heel_instep_diag_circ": {
+          "value": 5.29,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ramanujan_ellipse(a=0.5*hypot(0.85*foot_len, ankle_diam=1.09), b=0.25*(foot_wid+ankle_diam))"
+        }
+      },
+      "anchor_map": {
+        "schema_version": "1.0",
+        "body_hash": "40b0a9f848205b89",
+        "base_preset_id": "q_chubby_16cm",
+        "logical_part_aliases": {
+          "head": [
+            "head"
+          ],
+          "body": [
+            "body"
+          ],
+          "left_leg": [
+            "left_leg",
+            "body"
+          ],
+          "right_leg": [
+            "right_leg",
+            "body"
+          ],
+          "left_arm": [
+            "left_arm"
+          ],
+          "right_arm": [
+            "right_arm"
+          ]
+        },
+        "anchors": {
+          "crown": {
+            "logical_part_id": "head",
+            "round_index": 1,
+            "stitch_count": 6,
+            "y_ratio_hint": 1.0,
+            "part_aliases": [
+              "head"
+            ],
+            "semantic_zone": null,
+            "note": "头顶起针中心（MR/R1）"
+          },
+          "hairline": {
+            "logical_part_id": "head",
+            "round_index": 8,
+            "stitch_count": 42,
+            "y_ratio_hint": 0.65,
+            "part_aliases": [
+              "head"
+            ],
+            "semantic_zone": null,
+            "note": "颅顶至额头过渡圈（上半部首次达到 ≥85% 上颅最大针数 48）"
+          },
+          "crotch": {
+            "logical_part_id": "body",
+            "round_index": 1,
+            "stitch_count": 28,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "双腿连钩裆桥合圈起点"
+          },
+          "neck_base": {
+            "logical_part_id": "body",
+            "round_index": 20,
+            "stitch_count": 12,
+            "y_ratio_hint": 1.0,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "颈根顶圈（与头部下颌对接）"
+          },
+          "hip_line": {
+            "logical_part_id": "body",
+            "round_index": 4,
+            "stitch_count": 32,
+            "y_ratio_hint": 0.158,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "下躯干最大围度中点（臀围线）"
+          },
+          "waist_line": {
+            "logical_part_id": "body",
+            "round_index": 10,
+            "stitch_count": 24,
+            "y_ratio_hint": 0.474,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "中躯干最细收腰中点（腰围线）"
+          },
+          "chest_line": {
+            "logical_part_id": "body",
+            "round_index": 13,
+            "stitch_count": 28,
+            "y_ratio_hint": 0.632,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "腰线上方最大围度中点（胸围线）"
+          },
+          "shoulder_left": {
+            "logical_part_id": "body",
+            "round_index": 15,
+            "stitch_count": 22,
+            "y_ratio_hint": 0.737,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": "shoulder_left",
+            "note": "左肩织入/衔接位（直接派生自装配步或肩部收针圈）"
+          },
+          "shoulder_right": {
+            "logical_part_id": "body",
+            "round_index": 15,
+            "stitch_count": 22,
+            "y_ratio_hint": 0.737,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": "shoulder_right",
+            "note": "右肩织入/衔接位（直接派生自装配步或肩部收针圈）"
+          },
+          "sole_center_left": {
+            "logical_part_id": "left_leg",
+            "round_index": 1,
+            "stitch_count": 10,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "left_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "椭圆足底起针中心（R1）"
+          },
+          "ankle_left": {
+            "logical_part_id": "left_leg",
+            "round_index": 6,
+            "stitch_count": 10,
+            "y_ratio_hint": 0.385,
+            "part_aliases": [
+              "left_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "足底折角上方最细脚踝中点"
+          },
+          "sole_center_right": {
+            "logical_part_id": "right_leg",
+            "round_index": 1,
+            "stitch_count": 10,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "right_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "椭圆足底起针中心（R1）"
+          },
+          "ankle_right": {
+            "logical_part_id": "right_leg",
+            "round_index": 6,
+            "stitch_count": 10,
+            "y_ratio_hint": 0.385,
+            "part_aliases": [
+              "right_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "足底折角上方最细脚踝中点"
+          }
+        }
+      },
+      "measured_3d_snapshot": {
+        "ankle_circ": {
+          "value": 3.18,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "arm_max_circ": {
+          "value": 3.88,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "chest_circ": {
+          "value": 8.74,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "foot_length": {
+          "value": 1.83,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "foot_width": {
+          "value": 1.56,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "head_circ": {
+          "value": 15.78,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "heel_instep_diag_circ": {
+          "value": 5.34,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "hip_circ": {
+          "value": 10.01,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "neck_circ": {
+          "value": 3.76,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "shoulder_span": {
+          "value": 5.92,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "total_height": {
+          "value": 13.29,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "waist_circ": {
+          "value": 7.8,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "wrist_circ": {
+          "value": 2.43,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        }
+      }
+    },
+    "anime_slim_18cm": {
+      "label": "18cm 晨露 · 修长动漫素体",
+      "target_height_cm": 18.0,
+      "body_hash": "62c01b3acdd3f536",
+      "parts": {
+        "head": {
+          "total_rounds": 21,
+          "total_stitches": 687
+        },
+        "body": {
+          "total_rounds": 24,
+          "total_stitches": 708
+        },
+        "left_leg": {
+          "total_rounds": 26,
+          "total_stitches": 345
+        },
+        "right_leg": {
+          "total_rounds": 26,
+          "total_stitches": 345
+        },
+        "left_arm": {
+          "total_rounds": 19,
+          "total_stitches": 174
+        },
+        "right_arm": {
+          "total_rounds": 19,
+          "total_stitches": 174
+        }
+      },
+      "body_metrics": {
+        "schema_version": "1.0",
+        "body_hash": "62c01b3acdd3f536",
+        "base_preset_id": "anime_slim_18cm",
+        "gauge": {
+          "yarn_name": "四股牛奶棉",
+          "hook_size_mm": 2.0,
+          "stitches_per_cm": 3.578,
+          "rows_per_cm": 3.889,
+          "calibration_factor": 1.0,
+          "stuffing_inflate_factor": 1.06,
+          "effective_unstuffed_stitches_per_cm": 3.578,
+          "effective_unstuffed_rows_per_cm": 3.889,
+          "effective_stuffed_stitches_per_cm": 3.3755,
+          "effective_stuffed_rows_per_cm": 3.6689,
+          "stitch_width_cm": 0.2795,
+          "row_height_cm": 0.2571
+        },
+        "total_height": {
+          "value": 15.59,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "inflated_length(left_leg=6.59) + inflated_length(body=5.61) + inflated_length(head=3.74) - neck_embed(0.35)"
+        },
+        "head_circ": {
+          "value": 14.22,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "head_max_st (48 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+        },
+        "neck_circ": {
+          "value": 3.56,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "neck_base_st (12 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+        },
+        "shoulder_span": {
+          "value": 3.77,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "shoulder_diam(2.83) + 1.0*arm_diam(0.94) [join_style=sleeve_wrap]"
+        },
+        "chest_circ": {
+          "value": 10.07,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "chest_line_st (34 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+        },
+        "waist_circ": {
+          "value": 8.3,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "waist_line_st (28 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+        },
+        "hip_circ": {
+          "value": 11.85,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "hip_line_st (40 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+        },
+        "arm_max_circ": {
+          "value": 2.96,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "arm_max_st (10 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+        },
+        "wrist_circ": {
+          "value": 2.37,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "wrist_min_st (8 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+        },
+        "foot_length": {
+          "value": 2.08,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ellipse_major_axis(sole_R3=18sts, circ=5.33cm, aspect=1.65)"
+        },
+        "foot_width": {
+          "value": 1.26,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ellipse_minor_axis(sole_R3=18sts, circ=5.33cm, aspect=1.65)"
+        },
+        "heel_instep_diag_circ": {
+          "value": 4.99,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ramanujan_ellipse(a=0.5*hypot(0.85*foot_len, ankle_diam=0.94), b=0.25*(foot_wid+ankle_diam))"
+        }
+      },
+      "anchor_map": {
+        "schema_version": "1.0",
+        "body_hash": "62c01b3acdd3f536",
+        "base_preset_id": "anime_slim_18cm",
+        "logical_part_aliases": {
+          "head": [
+            "head"
+          ],
+          "body": [
+            "body"
+          ],
+          "left_leg": [
+            "left_leg",
+            "body"
+          ],
+          "right_leg": [
+            "right_leg",
+            "body"
+          ],
+          "left_arm": [
+            "left_arm"
+          ],
+          "right_arm": [
+            "right_arm"
+          ]
+        },
+        "anchors": {
+          "crown": {
+            "logical_part_id": "head",
+            "round_index": 1,
+            "stitch_count": 6,
+            "y_ratio_hint": 1.0,
+            "part_aliases": [
+              "head"
+            ],
+            "semantic_zone": null,
+            "note": "头顶起针中心（MR/R1）"
+          },
+          "hairline": {
+            "logical_part_id": "head",
+            "round_index": 8,
+            "stitch_count": 42,
+            "y_ratio_hint": 0.65,
+            "part_aliases": [
+              "head"
+            ],
+            "semantic_zone": null,
+            "note": "颅顶至额头过渡圈（上半部首次达到 ≥85% 上颅最大针数 48）"
+          },
+          "crotch": {
+            "logical_part_id": "body",
+            "round_index": 1,
+            "stitch_count": 34,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "双腿连钩裆桥合圈起点"
+          },
+          "neck_base": {
+            "logical_part_id": "body",
+            "round_index": 24,
+            "stitch_count": 12,
+            "y_ratio_hint": 1.0,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "颈根顶圈（与头部下颌对接）"
+          },
+          "hip_line": {
+            "logical_part_id": "body",
+            "round_index": 4,
+            "stitch_count": 40,
+            "y_ratio_hint": 0.13,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "下躯干最大围度中点（臀围线）"
+          },
+          "waist_line": {
+            "logical_part_id": "body",
+            "round_index": 12,
+            "stitch_count": 28,
+            "y_ratio_hint": 0.478,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "中躯干最细收腰中点（腰围线）"
+          },
+          "chest_line": {
+            "logical_part_id": "body",
+            "round_index": 16,
+            "stitch_count": 34,
+            "y_ratio_hint": 0.652,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "腰线上方最大围度中点（胸围线）"
+          },
+          "shoulder_left": {
+            "logical_part_id": "body",
+            "round_index": 18,
+            "stitch_count": 30,
+            "y_ratio_hint": 0.739,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": "shoulder_left",
+            "note": "左肩织入/衔接位（直接派生自装配步或肩部收针圈）"
+          },
+          "shoulder_right": {
+            "logical_part_id": "body",
+            "round_index": 18,
+            "stitch_count": 30,
+            "y_ratio_hint": 0.739,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": "shoulder_right",
+            "note": "右肩织入/衔接位（直接派生自装配步或肩部收针圈）"
+          },
+          "sole_center_left": {
+            "logical_part_id": "left_leg",
+            "round_index": 1,
+            "stitch_count": 12,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "left_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "椭圆足底起针中心（R1）"
+          },
+          "ankle_left": {
+            "logical_part_id": "left_leg",
+            "round_index": 8,
+            "stitch_count": 10,
+            "y_ratio_hint": 0.28,
+            "part_aliases": [
+              "left_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "足底折角上方最细脚踝中点"
+          },
+          "sole_center_right": {
+            "logical_part_id": "right_leg",
+            "round_index": 1,
+            "stitch_count": 12,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "right_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "椭圆足底起针中心（R1）"
+          },
+          "ankle_right": {
+            "logical_part_id": "right_leg",
+            "round_index": 8,
+            "stitch_count": 10,
+            "y_ratio_hint": 0.28,
+            "part_aliases": [
+              "right_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "足底折角上方最细脚踝中点"
+          }
+        }
+      },
+      "measured_3d_snapshot": {
+        "ankle_circ": {
+          "value": 2.74,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "arm_max_circ": {
+          "value": 2.79,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "chest_circ": {
+          "value": 9.32,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "foot_length": {
+          "value": 1.86,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "foot_width": {
+          "value": 1.4,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "head_circ": {
+          "value": 13.77,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "heel_instep_diag_circ": {
+          "value": 5.62,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "hip_circ": {
+          "value": 10.93,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "neck_circ": {
+          "value": 3.26,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "shoulder_span": {
+          "value": 4.44,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "total_height": {
+          "value": 15.74,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "waist_circ": {
+          "value": 7.99,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "wrist_circ": {
+          "value": 2.12,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        }
+      }
+    },
+    "bjd_realistic_25cm": {
+      "label": "25cm 白桦 · 高比例精致素体",
+      "target_height_cm": 25.0,
+      "body_hash": "ef32959011db1a21",
+      "parts": {
+        "head": {
+          "total_rounds": 23,
+          "total_stitches": 820
+        },
+        "body": {
+          "total_rounds": 33,
+          "total_stitches": 1150
+        },
+        "left_leg": {
+          "total_rounds": 37,
+          "total_stitches": 566
+        },
+        "right_leg": {
+          "total_rounds": 37,
+          "total_stitches": 566
+        },
+        "left_arm": {
+          "total_rounds": 28,
+          "total_stitches": 297
+        },
+        "right_arm": {
+          "total_rounds": 28,
+          "total_stitches": 297
+        }
+      },
+      "body_metrics": {
+        "schema_version": "1.0",
+        "body_hash": "ef32959011db1a21",
+        "base_preset_id": "bjd_realistic_25cm",
+        "gauge": {
+          "yarn_name": "四股牛奶棉",
+          "hook_size_mm": 2.0,
+          "stitches_per_cm": 3.386,
+          "rows_per_cm": 3.68,
+          "calibration_factor": 1.0,
+          "stuffing_inflate_factor": 1.06,
+          "effective_unstuffed_stitches_per_cm": 3.386,
+          "effective_unstuffed_rows_per_cm": 3.68,
+          "effective_stuffed_stitches_per_cm": 3.1943,
+          "effective_stuffed_rows_per_cm": 3.4717,
+          "stitch_width_cm": 0.2953,
+          "row_height_cm": 0.2717
+        },
+        "total_height": {
+          "value": 22.81,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "inflated_length(left_leg=10.15) + inflated_length(body=8.53) + inflated_length(head=4.48) - neck_embed(0.35)"
+        },
+        "head_circ": {
+          "value": 16.28,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "head_max_st (52 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+        },
+        "neck_circ": {
+          "value": 5.01,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "neck_base_st (16 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+        },
+        "shoulder_span": {
+          "value": 4.78,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "shoulder_diam(3.59) + 1.0*arm_diam(1.20) [join_style=sleeve_wrap]"
+        },
+        "chest_circ": {
+          "value": 12.52,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "chest_line_st (40 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+        },
+        "waist_circ": {
+          "value": 10.02,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "waist_line_st (32 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+        },
+        "hip_circ": {
+          "value": 14.4,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "hip_line_st (46 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+        },
+        "arm_max_circ": {
+          "value": 3.76,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "arm_max_st (12 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+        },
+        "wrist_circ": {
+          "value": 3.13,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "wrist_min_st (10 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+        },
+        "foot_length": {
+          "value": 2.44,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ellipse_major_axis(sole_R3=20sts, circ=6.26cm, aspect=1.65)"
+        },
+        "foot_width": {
+          "value": 1.48,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ellipse_minor_axis(sole_R3=20sts, circ=6.26cm, aspect=1.65)"
+        },
+        "heel_instep_diag_circ": {
+          "value": 5.99,
+          "unit": "cm",
+          "method": "estimated",
+          "source_formula": "ramanujan_ellipse(a=0.5*hypot(0.85*foot_len, ankle_diam=1.20), b=0.25*(foot_wid+ankle_diam))"
+        }
+      },
+      "anchor_map": {
+        "schema_version": "1.0",
+        "body_hash": "ef32959011db1a21",
+        "base_preset_id": "bjd_realistic_25cm",
+        "logical_part_aliases": {
+          "head": [
+            "head"
+          ],
+          "body": [
+            "body"
+          ],
+          "left_leg": [
+            "left_leg",
+            "body"
+          ],
+          "right_leg": [
+            "right_leg",
+            "body"
+          ],
+          "left_arm": [
+            "left_arm"
+          ],
+          "right_arm": [
+            "right_arm"
+          ]
+        },
+        "anchors": {
+          "crown": {
+            "logical_part_id": "head",
+            "round_index": 1,
+            "stitch_count": 6,
+            "y_ratio_hint": 1.0,
+            "part_aliases": [
+              "head"
+            ],
+            "semantic_zone": null,
+            "note": "头顶起针中心（MR/R1）"
+          },
+          "hairline": {
+            "logical_part_id": "head",
+            "round_index": 8,
+            "stitch_count": 42,
+            "y_ratio_hint": 0.682,
+            "part_aliases": [
+              "head"
+            ],
+            "semantic_zone": null,
+            "note": "颅顶至额头过渡圈（上半部首次达到 ≥85% 上颅最大针数 48）"
+          },
+          "crotch": {
+            "logical_part_id": "body",
+            "round_index": 1,
+            "stitch_count": 42,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "双腿连钩裆桥合圈起点"
+          },
+          "neck_base": {
+            "logical_part_id": "body",
+            "round_index": 33,
+            "stitch_count": 16,
+            "y_ratio_hint": 1.0,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "颈根顶圈（与头部下颌对接）"
+          },
+          "hip_line": {
+            "logical_part_id": "body",
+            "round_index": 6,
+            "stitch_count": 46,
+            "y_ratio_hint": 0.156,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "下躯干最大围度中点（臀围线）"
+          },
+          "waist_line": {
+            "logical_part_id": "body",
+            "round_index": 16,
+            "stitch_count": 32,
+            "y_ratio_hint": 0.469,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "中躯干最细收腰中点（腰围线）"
+          },
+          "chest_line": {
+            "logical_part_id": "body",
+            "round_index": 22,
+            "stitch_count": 40,
+            "y_ratio_hint": 0.656,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "腰线上方最大围度中点（胸围线）"
+          },
+          "shoulder_left": {
+            "logical_part_id": "body",
+            "round_index": 25,
+            "stitch_count": 36,
+            "y_ratio_hint": 0.75,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": "shoulder_left",
+            "note": "左肩织入/衔接位（直接派生自装配步或肩部收针圈）"
+          },
+          "shoulder_right": {
+            "logical_part_id": "body",
+            "round_index": 25,
+            "stitch_count": 36,
+            "y_ratio_hint": 0.75,
+            "part_aliases": [
+              "body"
+            ],
+            "semantic_zone": "shoulder_right",
+            "note": "右肩织入/衔接位（直接派生自装配步或肩部收针圈）"
+          },
+          "sole_center_left": {
+            "logical_part_id": "left_leg",
+            "round_index": 1,
+            "stitch_count": 14,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "left_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "椭圆足底起针中心（R1）"
+          },
+          "ankle_left": {
+            "logical_part_id": "left_leg",
+            "round_index": 8,
+            "stitch_count": 12,
+            "y_ratio_hint": 0.194,
+            "part_aliases": [
+              "left_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "足底折角上方最细脚踝中点"
+          },
+          "sole_center_right": {
+            "logical_part_id": "right_leg",
+            "round_index": 1,
+            "stitch_count": 14,
+            "y_ratio_hint": 0.0,
+            "part_aliases": [
+              "right_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "椭圆足底起针中心（R1）"
+          },
+          "ankle_right": {
+            "logical_part_id": "right_leg",
+            "round_index": 8,
+            "stitch_count": 12,
+            "y_ratio_hint": 0.194,
+            "part_aliases": [
+              "right_leg",
+              "body"
+            ],
+            "semantic_zone": null,
+            "note": "足底折角上方最细脚踝中点"
+          }
+        }
+      },
+      "measured_3d_snapshot": {
+        "ankle_circ": {
+          "value": 3.51,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "arm_max_circ": {
+          "value": 3.52,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "chest_circ": {
+          "value": 11.76,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "foot_length": {
+          "value": 2.27,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "foot_width": {
+          "value": 1.37,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "head_circ": {
+          "value": 15.03,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "heel_instep_diag_circ": {
+          "value": 6.36,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "hip_circ": {
+          "value": 13.58,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "neck_circ": {
+          "value": 4.66,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "shoulder_span": {
+          "value": 5.9,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "total_height": {
+          "value": 23.03,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "waist_circ": {
+          "value": 9.71,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        },
+        "wrist_circ": {
+          "value": 2.83,
+          "unit": "cm",
+          "method": "measured_3d",
+          "source_formula": "crochet-3d-preview@3200225 XPBD simWorker"
+        }
+      }
+    }
+  }
+}

@@ -736,6 +736,7 @@ class CrochetPipeline:
             revisions=list(existing.revisions) if existing else [],
             test_feedbacks=list(existing.test_feedbacks) if existing else [],
             exported_files=list(existing.exported_files) if existing else [],
+            base_preset_id=req.base_preset_id or (existing.base_preset_id if existing else None),
         )
 
         # Deterministic Linter + optional safe auto-fix
@@ -752,6 +753,17 @@ class CrochetPipeline:
                 report = linter.validate_pattern(spec)
 
         spec.validation = report
+        from backend.app.engines.doll_metrics import (
+            extract_body_metrics_and_anchors,
+            has_doll_body_structure,
+        )
+
+        if has_doll_body_structure(spec.parts):
+            bm, am = extract_body_metrics_and_anchors(spec)
+            spec.body_metrics = bm
+            spec.anchor_map = am
+            if not spec.base_preset_id and bm.base_preset_id:
+                spec.base_preset_id = bm.base_preset_id
         total_rounds = sum(len(p.rounds) for p in spec.parts)
         total_grams = round(sum(p.estimated_yarn_grams for p in spec.parts), 1)
         changes = [
@@ -845,6 +857,16 @@ class CrochetPipeline:
         report = linter.validate_pattern(spec)
         report.ai_review_notes = prev_ai_notes
         spec.validation = report
+
+        from backend.app.engines.doll_metrics import (
+            extract_body_metrics_and_anchors,
+            has_doll_body_structure,
+        )
+
+        if has_doll_body_structure(spec.parts):
+            bm, am = extract_body_metrics_and_anchors(spec)
+            spec.body_metrics = bm
+            spec.anchor_map = am
 
         self._append_revision(
             spec,
@@ -973,8 +995,10 @@ class CrochetPipeline:
                         ref_images.append({"name": fp.name, "url": url})
 
         from backend.app.engines.anatomical_presets import compute_body_proportion_report
+        from backend.app.engines.doll_metrics import build_studio_fit_extension
 
         proportion_report = compute_body_proportion_report(spec.parts, spec.gauge)
+        studio_fit = build_studio_fit_extension(spec)
         return {
             "order_id": spec.order_id,
             "version": spec.version,
@@ -994,6 +1018,7 @@ class CrochetPipeline:
             "color_palette": [c.model_dump() for c in spec.brief.color_palette],
             "face_landmarks": spec.brief.face_landmarks.model_dump() if spec.brief.face_landmarks else None,
             "proportion_report": proportion_report,
+            "studio_fit": studio_fit,
             "reference_images": ref_images,
             "parts": parts_3d,
             "anchors": anchors,

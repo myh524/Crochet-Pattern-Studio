@@ -203,7 +203,19 @@ def create_app(
 
     @app.get("/api/examples/anatomical-dolls")
     async def list_anatomical_examples() -> dict[str, Any]:
-        return {"examples": list_anatomical_doll_presets()}
+        from backend.app.engines.anatomical_examples import build_anatomical_example
+        from backend.app.engines.doll_metrics import extract_body_metrics_and_anchors
+
+        enriched = []
+        for meta in list_anatomical_doll_presets():
+            item = dict(meta)
+            bp = build_anatomical_example(meta["id"])
+            bm, am = extract_body_metrics_and_anchors(bp, preset_meta=meta)
+            item["body_hash"] = bm.body_hash
+            item["body_metrics"] = bm.model_dump()
+            item["anchor_map"] = am.model_dump()
+            enriched.append(item)
+        return {"examples": enriched}
 
     @app.post("/api/examples/anatomical-dolls/{preset_id}/load")
     async def load_anatomical_example(preset_id: str) -> dict[str, Any]:
@@ -238,6 +250,7 @@ def create_app(
             "regenerate_rounds": False,
             "auto_fix_lint": True,
             "target_stage": spec.stage.value,
+            "base_preset_id": spec.base_preset_id,
         }
 
     @app.patch("/api/orders/{order_id}/parts/{part_id}/rounds/{round_num}")
