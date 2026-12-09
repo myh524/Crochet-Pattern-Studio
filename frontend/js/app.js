@@ -199,7 +199,7 @@
   async function init() {
     bindStaticEvents();
     try {
-      await Promise.all([loadHealth(), loadOrders()]);
+      await Promise.all([loadHealth(), loadOrders(), loadAnatomicalExamples()]);
       if (state.orders.length > 0) {
         await openOrder(state.orders[0].order_id);
       } else {
@@ -209,6 +209,33 @@
       showToast(err.message || "初始化失败", "error");
       showNewOrderView();
     }
+  }
+
+  async function loadAnatomicalExamples() {
+    const response = await fetch('/api/examples/anatomical-dolls');
+    if (!response.ok) throw new Error('内置实例加载失败');
+    const data = await response.json();
+    const container = $('anatomical-examples');
+    data.examples.forEach(function (meta) {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn btn-secondary btn-block';
+      button.dataset.exampleId = meta.id;
+      button.textContent = meta.label + ' · ' + meta.head_body_ratio;
+      button.title = meta.highlights;
+      button.addEventListener('click', async function () {
+        button.disabled = true;
+        try {
+          const response = await fetch('/api/examples/anatomical-dolls/' + meta.id + '/load', { method: 'POST' });
+          if (!response.ok) throw new Error('实例创建失败');
+          const spec = await response.json();
+          await loadOrders();
+          await loadOrderSpecIntoState(spec, 'pattern');
+        } catch (err) { showToast(err.message, 'error'); }
+        finally { button.disabled = false; }
+      });
+      container.appendChild(button);
+    });
   }
 
   async function loadHealth() {

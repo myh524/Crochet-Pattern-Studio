@@ -669,6 +669,8 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
         pattern: patternText,
       };
       if (part.flattenTop != null || part.flatten_top != null) entry.flattenTop = part.flattenTop ?? part.flatten_top;
+      if (part.ovalBase) entry.ovalBase = {...part.ovalBase};
+      if (part.branchJoin) entry.branchJoin = {...part.branchJoin, branches: [...part.branchJoin.branches]};
       if (part.crotch_join && typeof part.crotch_join === 'object') {
         entry.crotchJoin = {
           legStitches: Number(part.crotch_join.legStitches) || 12,

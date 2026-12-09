@@ -201,6 +201,19 @@ def create_app(
         spec = await pipeline.create_order_and_plan(req)
         return spec.model_dump()
 
+    @app.get("/api/examples/anatomical-dolls")
+    async def list_anatomical_examples() -> dict[str, Any]:
+        return {"examples": list_anatomical_doll_presets()}
+
+    @app.post("/api/examples/anatomical-dolls/{preset_id}/load")
+    async def load_anatomical_example(preset_id: str) -> dict[str, Any]:
+        from backend.app.engines.anatomical_examples import build_anatomical_example
+        try:
+            blueprint = build_anatomical_example(preset_id)
+        except KeyError as exc:
+            raise HTTPException(status_code=404, detail="Unknown anatomical example") from exc
+        return (await pipeline.import_blueprint(blueprint)).model_dump()
+
     @app.post("/api/orders/import-blueprint")
     async def import_blueprint(req: BlueprintImportRequest) -> dict[str, Any]:
         try:
@@ -221,7 +234,8 @@ def create_app(
             "decisions": [d.model_dump() for d in spec.decisions],
             "parts": [p.model_dump() for p in spec.parts],
             "assembly": [a.model_dump() for a in spec.assembly],
-            "regenerate_rounds": True,
+            # Preserve compiled mirrored/manual shaping on a blueprint round trip.
+            "regenerate_rounds": False,
             "auto_fix_lint": True,
             "target_stage": spec.stage.value,
         }

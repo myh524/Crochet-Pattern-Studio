@@ -907,6 +907,8 @@ class CrochetPipeline:
                     "stretch_allowance": part.profile.stretch_allowance,
                     "open_back": open_back,
                     "crotch_join": crotch_join,
+                    "ovalBase": part.profile.oval_base,
+                    "branchJoin": part.profile.branch_join,
                     "notes": "；".join(n for n in notes_parts if n),
                     "flattenTop": part.flatten_top if isinstance(part.flatten_top, (bool, type(None))) else part.flatten_top.model_dump(by_alias=True),
                     "position_3d": list(part.profile.position_3d),

@@ -1715,6 +1715,10 @@ def export_cro3d(spec: PatternSpec) -> dict:
                     "legStitches": part.profile.joined_tubes.leg_end_stitches,
                     "bridgeStitches": part.profile.joined_tubes.bridge_chains,
                 }
+            if part.profile.oval_base:
+                entry["ovalBase"] = dict(part.profile.oval_base)
+            if part.profile.branch_join:
+                entry["branchJoin"] = dict(part.profile.branch_join)
             if part.profile.shape.value == "hair_wig":
                 entry["wrapOverParent"] = True
                 entry["sphericalWrap"] = True

@@ -1,0 +1,22 @@
+内置精细解剖素体验证（2026-12-08）
+
+入口：工作台左侧“内置精细解剖素体”，点击直接创建独立工单并切到逐圈图解与 3D 预览。
+16cm Q版肉感精细素体：头身设计比例 1 : 1.4，81 圈，圆润小肉腿、轻度收腰。
+18cm 动漫修长精细素体：头身设计比例 1 : 2.1，97 圈，细踝、小腿肚、对冲膝弯、收腰翘臀。
+25cm 高比例 BJD 写实娃体：头身设计比例 1 : 3.2，123 圈，高针数腿围、双圈膝盖、微弯手肘与腰臀胸廓。
+全部包含头、躯干、左右腿、左右臂及五条装配步骤；针法直接复用 anatomical_presets 的完整配方。
+尺寸与比例为原始配方的设计目标，实际成品受线材、填充和试钩密度影响。
+
+接口：GET /api/examples/anatomical-dolls；POST /api/examples/anatomical-dolls/{preset_id}/load。
+加载复用 import_blueprint，不需要 LLM，不修改数据库结构；未知实例返回 404。
+蓝图导出保留编译后的圈数，防止重新编译破坏右侧镜像针法。
+
+全量测试：使用主仓库 .venv，PYTHONPATH=.，CROCHET_3D_PREVIEW_DIR 指向独立预览仓库。
+pytest -q：188 passed，0 failed，1 warning，10.13s，包含 test_crochet3d_sdk_mount.py。
+警告为既有 Starlette/httpx 弃用提示。各实例 Linter 0 Error，保留原配方 BLO 折棱未使用 FLO 的提示。
+专项覆盖列表、三套加载、新工单隔离、确定性针法、原配方一致性、解剖比例、导出及蓝图导出再导入。
+
+真实浏览器：Orca 内置 Chromium，临时端口 49950，依次实际点击三套实例并检查毛线 3D 截图。
+Q版 1403 针，动漫 1619 针，BJD 2167 针；均完成 XPBD，显示完整毛线模型和逐圈图解。
+Console entries=[]；捕获网络 42 个 HTTP 200 请求及 1 个 Worker 请求记录，0 个 404。
+临时服务验收后关闭；没有修改独立 crochet-3d-preview 仓库，没有提交、合并或 push。

@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from enum import Enum
-from typing import Optional, Literal
+from typing import Any, Optional, Literal
 
 from pydantic import BaseModel, Field, ConfigDict, AliasChoices
 
@@ -353,6 +353,8 @@ class RolledRibbonSpec(BaseModel):
 
 
 class PartProfile(BaseModel):
+    oval_base: Optional[dict[str, Any]] = None
+    branch_join: Optional[dict[str, Any]] = None
     shape: ShapePrimitive
     target_height_cm: float = Field(gt=0.5)
     max_diameter_cm: float = Field(gt=0.4)
