@@ -3,6 +3,7 @@ import pytest
 from backend.app.engines import mesh_slicer
 from scripts.generate_crochet_mesh_cases import CASES, OPEN_CASES, build_obj
 from backend.app.engines import exporter, linter
+from backend.app.engines.mesh_examples import EXAMPLES, example_path
 from backend.app.schemas.dsl import PatternSpec, DesignBrief, GaugeConfig
 from fastapi.testclient import TestClient
 from backend.app.main import create_app
@@ -32,7 +33,7 @@ def test_flat_caps_do_not_force_wall_to_six_stitches(name):
     assert result['fit_report']['max_radius_error_mm'] < 8
 
 
-@pytest.mark.parametrize('path',sorted(Path('workspace/mesh_cases').glob('*.obj'))+sorted(Path('workspace/demo_output').glob('*')))
+@pytest.mark.parametrize('path',[example_path(name) for name,_,_ in EXAMPLES])
 def test_mesh_corpus_pipeline(path):
     result=mesh_slicer.slice_mesh_to_crochet_part(path.read_bytes(),path.name,target_height_cm=10)
     part=result['part']

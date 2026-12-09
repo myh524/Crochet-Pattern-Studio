@@ -1,0 +1,2 @@
+# Mesh fixtures are byte-reproducible outputs of the standard-library generator.
+workspace/mesh_cases/*.obj text eol=lf
