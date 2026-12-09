@@ -18,6 +18,7 @@ from typing import Any, Optional
 
 from backend.app.config import lookup_yarn_stuffing_inflate
 from backend.app.engines import linter, stitch_math
+from backend.app.engines.mesh_boundaries import classify_boundaries, open_section_metrics
 from backend.app.schemas.dsl import (
     DesignBrief,
     FreeformSculptSpec,
@@ -344,6 +345,7 @@ def _slice_plane_metrics(
 ) -> Optional[dict[str, float]]:
     """Intersect triangles with plane `coord[axis_idx] == s_val` and compute outer-envelope perimeter & centroid."""
     pts_2d: list[tuple[float, float]] = []
+    segments_2d = []
     verts = mesh.vertices
     tris = mesh.triangles
 
@@ -373,6 +375,7 @@ def _slice_plane_metrics(
                     v = p[a][v_idx] + t * (p[b][v_idx] - p[a][v_idx])
                     hit_pts.append((u, v))
         if len(hit_pts) >= 2:
+            segments_2d.append((hit_pts[0],hit_pts[1]))
             pts_2d.append(hit_pts[0])
             pts_2d.append(hit_pts[1])
             # Also midpoint for denser angular sampling on large triangles
@@ -436,6 +439,9 @@ def _slice_plane_metrics(
         sum_v += y0
 
     avg_r = sum(sector_r) / n_sectors
+    open_metrics = open_section_metrics(segments_2d)
+    if open_metrics:
+        perim = open_metrics['perimeter_cm']
     # Directional radii (+u right, -u left, +v front/top, -v back/belly)
     r_pos_u = max(sector_r[0], sector_r[n_sectors - 1])
     r_neg_u = sector_r[n_sectors // 2]
@@ -443,6 +449,7 @@ def _slice_plane_metrics(
     r_neg_v = sector_r[(3 * n_sectors) // 4]
 
     return {
+        "open_arc_span_rad": open_metrics['open_arc_span_rad'] if open_metrics else None,
         "s": s_val,
         "perimeter_cm": perim,
         "avg_radius_cm": avg_r,
@@ -535,6 +542,87 @@ def _angle_label(frac: float, axis: str) -> str:
     return f"{names[int(round(frac * 8.0)) % 8]}({frac * 360.0:.0f}°)"
 
 
+def preflight_mesh(data: bytes, filename: str, gauge: Optional[GaugeConfig] = None,
+                   *, target_height_cm: float = 16.0, slice_axis: str = 'Y') -> dict[str, Any]:
+    """Conservative geometric screening, not a fabric mechanics simulation.
+
+    Edge incidence is evaluated after coordinate welding (OBJ seams are common).
+    Physical metrics exclude terminal 10% reserved for foundation/closure.
+    """
+    if slice_axis not in ('X', 'Y', 'Z'):
+        raise ValueError('slice_axis must be X, Y or Z')
+    if not math.isfinite(target_height_cm) or not 0.5 < target_height_cm <= 90:
+        raise ValueError('target_height_cm must be >0.5 and <=90')
+    g = gauge or GaugeConfig()
+    mesh, bounds = normalize_mesh_cm(parse_mesh_bytes(data, filename), target_height_cm=target_height_cm)
+    if not all(math.isfinite(v) for p in mesh.vertices for v in p):
+        raise ValueError('Mesh contains non-finite coordinates')
+    axis = 'XYZ'.index(slice_axis)
+    boundary = classify_boundaries(mesh,axis)
+    u,v = ((1,2),(0,2),(0,1))[axis]
+    welded = [tuple(round(x,6) for x in p) for p in mesh.vertices]
+    edges = {}
+    graph = {}
+    degenerate = 0
+    normals = []
+    for face in mesh.triangles:
+        points = [welded[i] for i in face]
+        a,b,c = points
+        ab = [b[k]-a[k] for k in range(3)]; ac = [c[k]-a[k] for k in range(3)]
+        normal = (ab[1]*ac[2]-ab[2]*ac[1], ab[2]*ac[0]-ab[0]*ac[2], ab[0]*ac[1]-ab[1]*ac[0])
+        length = math.sqrt(sum(x*x for x in normal))
+        degenerate += length < 1e-10
+        normals.append(tuple(x/max(length,1e-20) for x in normal))
+        for a,b in zip(points, points[1:]+points[:1]):
+            key = tuple(sorted((a,b)))
+            edges.setdefault(key,[]).append((a,b,len(normals)-1))
+            graph.setdefault(a,set()).add(b); graph.setdefault(b,set()).add(a)
+    remaining=set(graph); components=0
+    while remaining:
+        components+=1; stack=[remaining.pop()]
+        while stack:
+            for point in graph[stack.pop()]:
+                if point in remaining:
+                    remaining.remove(point); stack.append(point)
+    bad_edges=sum(len(e)!=2 for e in edges.values())
+    inconsistent=sum(len(e)==2 and e[0][:2]==e[1][:2] for e in edges.values())
+    sharp_edges = [e for e in edges.values() if len(e)==2 and sum(a*b for a,b in zip(normals[e[0][2]],normals[e[1][2]])) < math.cos(math.radians(70))]
+    sharp=len(sharp_edges)/max(1,len(edges))
+    lo=min(p[axis] for p in mesh.vertices); hi=max(p[axis] for p in mesh.vertices)
+    spans=[(min(mesh.vertices[j][axis] for j in f),max(mesh.vertices[j][axis] for j in f),i) for i,f in enumerate(mesh.triangles)]
+    samples=[_slice_plane_metrics(mesh,spans,axis,u,v,lo+(hi-lo)*(k+.5)/36,None) for k in range(36)]
+    samples=[s for s in samples if s]
+    if len(samples)<4:
+        raise ValueError('Insufficient non-degenerate cross sections')
+    mid=samples[4:-4] or samples
+    inflate=1.0 if boundary['kind'] in ('cup','open_bottom','tube','open_arc') else lookup_yarn_stuffing_inflate(g.yarn_name)
+    w=inflate/(g.stitches_per_cm*g.calibration_factor)
+    h=inflate/(g.rows_per_cm*g.calibration_factor)
+    minimum=min(s['perimeter_cm']/w for s in mid)
+    flat=min(min(s['width_u_cm'],s['depth_v_cm'])/max(s['width_u_cm'],s['depth_v_cm'],1e-9) for s in mid)
+    rates=[]; bends=[]; slopes=[]
+    for a,b in zip(mid,mid[1:]):
+        dy=max(1e-9,b['s']-a['s'])
+        rates.append(abs(b['perimeter_cm']-a['perimeter_cm'])/a['perimeter_cm']*h/dy)
+        bends.append(math.hypot(b['bcu']-a['bcu'],b['bcv']-a['bcv'])/dy)
+        slopes.append(abs(b['avg_radius_cm']-a['avg_radius_cm'])/dy)
+    checks=[]
+    def add(name,weight,status,value,suggestion):
+        checks.append(dict(name=name,weight=weight,status=status,value=value,suggestion=suggestion if status!='PASS' else ''))
+    add('topology',25,'FAIL' if boundary['kind']=='broken' or inconsistent or components!=1 or degenerate else 'WARN' if boundary['kind']=='open_arc' else 'PASS',dict(boundary_or_nonmanifold_edges=bad_edges,boundary_class=boundary['kind'],boundary_loops=boundary['boundary_loops'],closed_start=boundary['closed_start'],closed_end=boundary['closed_end'],inconsistent_edges=inconsistent,components=components,degenerate_faces=degenerate),'侧壁随机破洞、断裂或非法边界需补面/拆件；规范纵向开襟须往返钩织并保留开口。')
+    add('scale',20,'FAIL' if minimum<6 else 'WARN' if minimum<10 else 'PASS',round(minimum,3),'放大模型或换细线，使中段最细周长至少为 6w，推荐 10w。')
+    rate=max(rates,default=0); slope=max(slopes,default=0)
+    add('slope',20,'FAIL' if rate>.6 or slope>math.tan(math.radians(75)) else 'WARN' if rate>.3 or slope>1 else 'PASS',dict(max_rate=rate,max_overhang_deg=math.degrees(math.atan(slope))),'延长收放过渡至数行；悬挑超过 75° 应拆件，45°以上建议试钩。')
+    horizontal_folds = sharp_edges and all(abs(e[0][0][axis]-e[0][1][axis]) < 1e-6 for e in sharp_edges)
+    add('curvature',15,'FAIL' if sharp>.2 and not horizontal_folds else 'WARN' if sharp>.05 else 'PASS',round(sharp,4),'倒圆锐边至至少 1.5w；水平折角使用 BLO 并加内衬。')
+    add('flatness',10,'FAIL' if flat<.25 else 'WARN' if flat<.45 else 'PASS',round(flat,4),'薄片改用 FLAT_CONTOUR 片钩；立体截面短长轴比至少 0.25。')
+    bend=max(bends,default=0)
+    add('bend',10,'FAIL' if bend>1 else 'WARN' if bend>.26 else 'PASS',round(bend,4),'展开急弯姿态后切片；缓弯可用同圈 V+A 或引返行，深凹需拉线。')
+    status='FAIL' if any(c['status']=='FAIL' for c in checks) else 'WARN' if any(c['status']=='WARN' for c in checks) else 'PASS'
+    score=sum(c['weight']*(1 if c['status']=='PASS' else .5 if c['status']=='WARN' else 0) for c in checks)
+    return dict(status=status,score=score,checks=checks,stitch_width_cm=w,row_height_cm=h,sample_count=len(samples),limitations='几何筛查不验证自交、织物张力、塞棉平衡或实际成品偏移；必须试钩。')
+
+
 def slice_mesh_to_crochet_part(
     data: bytes,
     filename: str,
@@ -551,8 +639,8 @@ def slice_mesh_to_crochet_part(
     roi_z: tuple[float, float] = (0.0, 1.0),
     primary_color: str = "奶白色",
     primary_hex: str = "#F5EFE6",
-    closed_start: bool = True,
-    closed_end: bool = True,
+    closed_start: Optional[bool] = None,
+    closed_end: Optional[bool] = None,
     enforce_readability: bool = True,
 ) -> dict[str, Any]:
     """Slice a .glb/.obj mesh along Y/Z/X and compile an exact FREEFORM_SCULPT PartPattern + fit report."""
@@ -563,6 +651,9 @@ def slice_mesh_to_crochet_part(
     axis = (slice_axis or "Y").strip().upper()
     if axis not in ("X", "Y", "Z"):
         axis = "Y"
+    boundary = classify_boundaries(norm_mesh,'XYZ'.index(axis))
+    closed_start = boundary['closed_start'] if closed_start is None else closed_start
+    closed_end = boundary['closed_end'] if closed_end is None else closed_end
     # Map (axis_idx, u_idx, v_idx) matching Crochet3D topology conventions:
     # Y (upright doll/limb): u = X (right/left), v = Z (front/back)
     # Z (horizontal animal): u = X (right/left), v = Y (top spine / bottom belly)
@@ -616,7 +707,9 @@ def slice_mesh_to_crochet_part(
     coarse_n = 36
     coarse_slices: list[dict[str, float]] = []
     for k in range(coarse_n):
-        frac = (k + 0.5) / coarse_n
+        low_margin = .5/coarse_n if closed_start else 1e-5
+        high_margin = 1-.5/coarse_n if closed_end else 1-1e-5
+        frac = low_margin + (high_margin-low_margin)*k/(coarse_n-1)
         s_val = s_lo + frac * axial_len_cm
         m = _slice_plane_metrics(norm_mesh, tri_spans, axis_idx, u_idx, v_idx, s_val, roi_bounds)
         if m is not None:
@@ -624,21 +717,36 @@ def slice_mesh_to_crochet_part(
 
     if len(coarse_slices) < 3:
         raise ValueError("无法沿指定轴提取足够的有效横截面，请检查模型是否为封闭网格或调整切片轴向")
+    open_span = None
+    if boundary['kind']=='open_arc':
+        spans=[s['open_arc_span_rad'] for s in coarse_slices if s['open_arc_span_rad']]
+        if spans:
+            open_span=max(math.pi*.9,min(math.pi*1.85,sum(spans)/len(spans)))
 
     # Compute cumulative meridional arc-length along the mesh surface!
     eff_spc = g.stitches_per_cm * g.calibration_factor
     eff_rpc = g.rows_per_cm * g.calibration_factor
-    stuffing_inflate = lookup_yarn_stuffing_inflate(g.yarn_name)
+    stuffing_inflate = 1.0 if boundary['kind'] in ('cup','open_bottom','tube','open_arc') else lookup_yarn_stuffing_inflate(g.yarn_name)
     row_h = (1.0 / eff_rpc) * stuffing_inflate
 
     arc_cum: list[float] = [0.0]
     for k in range(1, len(coarse_slices)):
         ds = coarse_slices[k]["s"] - coarse_slices[k - 1]["s"]
-        dr = coarse_slices[k]["avg_radius_cm"] - coarse_slices[k - 1]["avg_radius_cm"]
-        arc_cum.append(arc_cum[-1] + math.hypot(ds, dr))
+        # A drifting/elliptical section has different meridians on its near and
+        # far sides. Mean radius alone underestimates the fabric needed for a toe.
+        angular_dr = _angular_surface_delta(coarse_slices[k-1], coarse_slices[k])
+        arc_cum.append(arc_cum[-1] + sum(math.hypot(ds,dr) for dr in angular_dr)/len(angular_dr))
 
     total_meridional_cm = max(row_h * 4.0, arc_cum[-1])
     target_rounds = max(5, min(64, int(round(total_meridional_cm / row_h)) + 1))
+    # Transporting a long oval around a curved centreline uses more fabric on
+    # the long-axis meridians than the angular mean. Reserve actual rows for
+    # this anisotropy; a straight oval and any circular section get zero reserve.
+    coarse_base = coarse_slices[:3]
+    coarse_aspect = sum(max(s['width_u_cm'],s['depth_v_cm'])/max(1e-6,min(s['width_u_cm'],s['depth_v_cm'])) for s in coarse_base)/len(coarse_base)
+    center_path = sum(math.hypot(b['bcu']-a['bcu'],b['bcv']-a['bcv']) for a,b in zip(coarse_slices,coarse_slices[1:]))
+    transport_reserve = min(6, math.ceil(center_path*(coarse_aspect-1)/row_h)) if coarse_aspect>1.35 and center_path>.1 and closed_start else 0
+    target_rounds = min(64,target_rounds+transport_reserve)
 
     # Stage B: Sample exact crochet round slices at equal meridional intervals!
     sampled: list[dict[str, float]] = []
@@ -646,9 +754,9 @@ def slice_mesh_to_crochet_part(
         target_arc = (r_i / max(1, target_rounds - 1)) * arc_cum[-1]
         # Avoid exact degenerate pole tips (keep slight inset 2%..98%)
         if r_i == 0:
-            s_val = s_lo + axial_len_cm * 0.025
+            s_val = s_lo + axial_len_cm * (0.025 if closed_start else 1e-5)
         elif r_i == target_rounds - 1:
-            s_val = s_hi - axial_len_cm * 0.025
+            s_val = s_hi - axial_len_cm * (0.025 if closed_end else 1e-5)
         else:
             # Interpolate s from arc_cum
             seg_idx = 0
@@ -668,6 +776,48 @@ def slice_mesh_to_crochet_part(
     if len(sampled) < 4:
         sampled = coarse_slices
 
+    # A broad planar cap requires concentric surface rounds before the wall,
+    # rather than forcing its full perimeter straight into MR 6 / a 6-stitch tip.
+    def cap_contours(sl: dict[str, Any], at_start: bool) -> list[dict[str, Any]]:
+        minor = min(sl['width_u_cm'], sl['depth_v_cm']) / 2
+        major = max(sl['width_u_cm'], sl['depth_v_cm']) / 2
+        straight = major - minor if at_start and major / minor > 1.35 else 0.0
+        count = oval_plan['round_count'] if at_start and oval_plan else max(1, math.ceil(minor / row_h))
+        contours = []
+        for k in range(1, count):
+            b = minor * k / count
+            a = b + straight
+            perimeter = math.pi * (3*(a+b)-math.sqrt((3*a+b)*(a+3*b)))
+            factor = perimeter / sl['perimeter_cm']
+            contour = dict(sl)
+            if at_start and oval_plan:
+                # Fixed chain: A_r-B_r is constant, NOT homothetic shrinkage.
+                u, v = (a,b) if sl['width_u_cm'] >= sl['depth_v_cm'] else (b,a)
+                contour.update(width_u_cm=2*u, depth_v_cm=2*v,
+                               sector_r=[1/math.sqrt((math.cos(j*2*math.pi/len(sl['sector_r']))/u)**2+(math.sin(j*2*math.pi/len(sl['sector_r']))/v)**2) for j in range(len(sl['sector_r']))])
+            else:
+                contour.update(width_u_cm=sl['width_u_cm']*factor, depth_v_cm=sl['depth_v_cm']*factor,
+                               sector_r=[r*factor for r in sl['sector_r']])
+            contour.update(perimeter_cm=perimeter, avg_radius_cm=perimeter/(2*math.pi))
+            contours.append(contour)
+        return contours
+
+    wall_samples = sampled
+    max_width = max(min(s['width_u_cm'],s['depth_v_cm']) for s in sampled)
+    flat_bottom = min(sampled[0]['width_u_cm'],sampled[0]['depth_v_cm']) > .65 * max_width
+    flat_top = min(sampled[-1]['width_u_cm'],sampled[-1]['depth_v_cm']) > .65 * max_width
+    base = coarse_slices[:3]
+    base_aspect = sum(max(s['width_u_cm'],s['depth_v_cm']) / max(1e-6,min(s['width_u_cm'],s['depth_v_cm'])) for s in base)/len(base)
+    oval_plan = stitch_math.plan_oval_foundation(
+        max(sampled[0]['width_u_cm'],sampled[0]['depth_v_cm'])/2,
+        min(sampled[0]['width_u_cm'],sampled[0]['depth_v_cm'])/2,
+        stuffing_inflate/eff_spc, row_h,
+    ) if closed_start and flat_bottom and base_aspect>1.35 else None
+    bottom_caps = cap_contours(sampled[0], True) if closed_start and flat_bottom else []
+    top_caps = list(reversed(cap_contours(sampled[-1], False))) if closed_end and flat_top else []
+    sampled = bottom_caps + sampled + top_caps
+    wall_start = len(bottom_caps)
+
     # Convert perimeters -> raw stitch counts + gentle 3-tap median/average smoothing to remove mesh jitter
     raw_st: list[int] = []
     for sl in sampled:
@@ -680,8 +830,65 @@ def slice_mesh_to_crochet_part(
 
     if closed_start:
         smooth_st[0] = 6
+    # Foundation classification must not change when the final row budget changes.
+    base = coarse_slices[:3]
+    base_aspect = sum(max(s['width_u_cm'], s['depth_v_cm']) / max(1e-6, min(s['width_u_cm'], s['depth_v_cm'])) for s in base) / len(base)
+    oval_chain = None
+    oval_start_geometry = None
+    if closed_start and base_aspect > 1.35:
+        # Stadium approximation: straight length = major diameter - minor diameter.
+        base_reference = max(base,key=lambda s:abs(s['width_u_cm']-s['depth_v_cm']))
+        straight = abs(base_reference['width_u_cm']-base_reference['depth_v_cm'])
+        oval_chain = oval_plan['chain_count'] if oval_plan else max(2, min(59, round(straight * eff_spc / stuffing_inflate) + 1))
+        oval_start_geometry = dict(
+            major_semiaxis_cm=oval_plan['major_semiaxis_cm'] if oval_plan else max(base_reference['width_u_cm'],base_reference['depth_v_cm'])/2,
+            minor_semiaxis_cm=oval_plan['minor_semiaxis_cm'] if oval_plan else min(base_reference['width_u_cm'],base_reference['depth_v_cm'])/2,
+            stitch_width_cm=stuffing_inflate/eff_spc, row_height_cm=row_h, planar=bool(oval_plan),
+        )
+        smooth_st[0] = 2 * oval_chain + 2
+        if oval_plan:
+            # Do not let generic three-tap wall smoothing change the foundation.
+            smooth_st[:oval_plan['round_count']] = oval_plan['stitches']
+            base_aspect = oval_plan['major_semiaxis_cm']/oval_plan['minor_semiaxis_cm']
+        else:
+            # Rounded toes retain their measured meridian (not a fabricated
+            # planar sole), but a shorter corrected CH must not jump +8 at R2.
+            # Spend growth over existing samples instead of inserting height.
+            end_count = min(len(smooth_st), max(2, round(oval_start_geometry['minor_semiaxis_cm']/row_h)))
+            flat_step = max(1, round(2*math.pi*row_h/(stuffing_inflate/eff_spc)))
+            for i in range(1,end_count):
+                smooth_st[i] = min(smooth_st[i],smooth_st[i-1]+flat_step)
+    oval_turn = bool(oval_chain and base[0]['depth_v_cm'] > base[0]['width_u_cm'])
+    if oval_turn and axis == 'Y':
+        # SDK ovalBase major axis is local X. Positive rotation maps it to -Z.
+        rot_3d = (0.0, math.pi / 2, 0.0)
     if closed_end:
         smooth_st[-1] = 6
+
+    # The SDK's fabric has finite bending thickness: even a radial cap row has
+    # a minimum axial rise. Reserve that rise inside the side-wall row budget,
+    # rather than adding cap contours on top of a full-height wall schedule.
+    # This changes real stitches/rows, never vertex coordinates or display scale.
+    axial_budget_removed = 0
+    if bottom_caps or top_caps:
+        fabric_h = 1.0 / eff_rpc
+        radius = smooth_st[0] / eff_spc / (2 * math.pi)
+        predicted_rise = 0.0
+        for count in smooth_st[1:]:
+            dr = max(-fabric_h*.92, min(fabric_h*.92, count/eff_spc/(2*math.pi)-radius))
+            predicted_rise += math.sqrt(fabric_h**2-min(dr*dr, fabric_h**2*.78))
+            radius += dr
+        # 3% reserve for pressure relaxation; not an empirical per-model scale.
+        pressure_reserve = 1.0 if boundary['kind'] in ('cup','open_bottom','tube','open_arc') else .97
+        excess = max(0, round((predicted_rise-axial_len_cm*pressure_reserve)/fabric_h))
+        axial_budget_removed = min(excess, max(0, len(wall_samples)-5))
+        if axial_budget_removed:
+            count = len(wall_samples)-axial_budget_removed
+            keep_wall = [round(k*(len(wall_samples)-1)/(count-1)) for k in range(count)]
+            keep = list(range(wall_start)) + [wall_start+k for k in keep_wall] + list(range(wall_start+len(wall_samples), len(sampled)))
+            sampled = [sampled[k] for k in keep]
+            smooth_st = [smooth_st[k] for k in keep]
+            wall_samples = [wall_samples[k] for k in keep_wall]
 
     # ---- Per-round 48-sector angular analysis: is this round's growth uniform or directional? ----
     n_sl = len(sampled)
@@ -689,6 +896,8 @@ def slice_mesh_to_crochet_part(
     for i in range(1, n_sl):
         ds = _angular_surface_delta(sampled[i - 1], sampled[i])
         round_info.append(_analyze_round_asymmetry(ds, row_h))
+        if oval_plan and i<oval_plan['round_count']:
+            round_info[-1] = {'asym':0.0}
 
     # ---- Symmetric-span step quantization: merge consecutive ±1 rounding steps into clean ±2 steps
     # (and drop +1/-1 jitter) ONLY on rounds whose real growth is uniform. Asymmetric rounds keep exact counts.
@@ -698,7 +907,7 @@ def slice_mesh_to_crochet_part(
         t = smooth_st[i]
         p = quant_st[-1]
         info = round_info[i]
-        if 0 < i < n_sl - 1 and info is not None and info["asym"] < 0.5 and abs(t - p) == 1:
+        if 0 < i < n_sl - 1 and not (oval_plan and i<oval_plan['round_count']) and info is not None and info["asym"] < 0.5 and abs(t - p) == 1:
             nxt = smooth_st[i + 1]
             if (nxt - t) * (t - p) > 0 or nxt == p:
                 quant_st.append(p)
@@ -712,6 +921,14 @@ def slice_mesh_to_crochet_part(
     short_row_count = 0
     eccentric_count = 0
     symmetric_shaping_count = 0
+    drift_compensated_count = 0
+    residual_u = residual_v = 0.0
+    fold_indices = {wall_start + 1} if flat_bottom and closed_start else set()
+    for i in range(2, n_sl - 1):
+        def tangent(a: dict[str, Any], b: dict[str, Any]) -> float:
+            return math.atan2(b['avg_radius_cm'] - a['avg_radius_cm'], b['s'] - a['s'])
+        if abs(tangent(sampled[i - 1], sampled[i]) - tangent(sampled[i - 2], sampled[i - 1])) > math.radians(45):
+            fold_indices.add(i)
 
     for i, sl in enumerate(sampled):
         r_num = i + 1
@@ -781,22 +998,52 @@ def slice_mesh_to_crochet_part(
                 bend_count += 1
                 note_parts.append(f"检测到弯曲/关节({bend_dir}偏移 {shift:.2f}cm)，自动排同圈 V+A")
 
+            # Perimeter alone cannot encode centroid translation. Accumulate the
+            # part of measured drift not accounted for by unilateral radius growth,
+            # then spend a discrete, zero-net V/A pair without adding an axial row.
+            # This is centroid transport, not a short-row joint or forced mesh shift.
+            if is_asym and shift > .025 and st_target >= 12 and not is_true_bend:
+                radial_change = abs(sl['perimeter_cm']-prev_sl['perimeter_cm'])/(2*math.pi)
+                fraction = max(0.0, shift-.6*radial_change)/shift
+                residual_u += du*fraction
+                residual_v += dv*fraction
+                residual = math.hypot(residual_u,residual_v)
+                # Oval shape memory resists lobe expansion; a circular body
+                # transports its centre more per pair and needs fewer pairs.
+                quantum = stuffing_inflate/eff_spc*(.15 if oval_chain else .4)
+                if residual >= quantum and drift_frac is not None:
+                    bend_pairs = 1
+                    bend_angle = math.atan2(residual_v,residual_u)/(2*math.pi)%1
+                    # Paired transport uses bend_angle, not a single shaping lobe.
+                    angle_frac = None
+                    residual_u *= (residual-quantum)/residual
+                    residual_v *= (residual-quantum)/residual
+                    drift_compensated_count += 1
+                    note_parts.append('按中心漂移残差加入同圈守恒 V+A，不增加引返行')
+
         if i == 0:
             note_parts.append(f"切片拟合起针(原始周长 {sl['perimeter_cm']:.1f}cm)")
         elif i == len(sampled) - 1:
             note_parts.append(f"切片拟合收尾(原始周长 {sl['perimeter_cm']:.1f}cm)")
 
+        if oval_plan and 0<i<oval_plan['round_count']:
+            # Two symmetric end caps in the SDK's local X plane, not a rotating
+            # six-point spiral or a single asymmetric lobe on one end.
+            zone, angle_frac, bend_pairs, sr_cnt = 'sides', None, 0, 0
+            note_parts.append('椭圆平底：保持中心链，两端对称加针展开')
+
         stations.append(
             ProfileStation(
                 round_index=r_num,
                 target_stitches=st_target,
+                loop_mode='BLO' if i in fold_indices else 'BOTH',
                 arch_bias=0.0,
                 shaping_zone=zone,
-                shaping_angle_frac=(round(angle_frac, 4) % 1.0) if angle_frac is not None else None,
+                shaping_angle_frac=(round(angle_frac + (.25 if oval_turn and axis == 'Y' else 0), 4) % 1.0) if angle_frac is not None else None,
                 shaping_spread=spread,
                 bend_pairs=bend_pairs,
                 bend_dir=bend_dir,
-                bend_angle_frac=(round(bend_angle, 4) % 1.0) if bend_angle is not None else None,
+                bend_angle_frac=(round(bend_angle + (.25 if oval_turn and axis == 'Y' else 0), 4) % 1.0) if bend_angle is not None else None,
                 short_rows=sr_cnt,
                 short_row_frac=0.50,
                 note="；".join(note_parts),
@@ -813,13 +1060,18 @@ def slice_mesh_to_crochet_part(
             f"由 3D 参考模型「{filename}」沿 {axis} 轴自动切片拟合生成（共采样 {len(sampled)} 层截面，"
             f"轴向长度 {axial_len_cm:.1f}cm × 最大径 {max_diam_cm:.1f}cm）"
         ),
-        stuffing_note="按 3D 参考壳饱满度均匀塞棉；局部收细处略减 10% 棉花以突出轮廓曲线。",
-        finish_off="留长线头封口/缝合。" if closed_end else "留开口端与其他部件缝合。",
+        stuffing_note=("不塞棉；空心容器可用底垫/边缘定型，衣壳穿在素体上支撑，保留设计开口。" if boundary['kind'] in ('cup','open_bottom','tube','open_arc') else "按 3D 参考壳饱满度均匀塞棉；局部收细处略减 10% 棉花以突出轮廓曲线。"),
+        finish_off=("保留后开襟与上下口，往返钩织后收线藏头。" if open_span else "留长线头封口/缝合。" if closed_end else "保留设计顶口，收线藏头；仅按装配需要缝合。"),
         profile=PartProfile(
             shape=ShapePrimitive.FREEFORM_SCULPT,
             target_height_cm=round(axial_len_cm, 2),
             max_diameter_cm=max(0.8, max_diam_cm),
-            start_method="MR" if closed_start else "CH",
+            start_method="CH" if oval_chain or not closed_start else "MR",
+            closed_start=closed_start,
+            mesh_shell_mode=boundary['kind'],
+            open_arc_span_rad=open_span,
+            oval_chain=oval_chain,
+            oval_aspect_ratio=min(10.0, base_aspect) if oval_chain else 1.0,
             start_stitches=stations[0].target_stitches,
             closed_end=closed_end,
             joined_rounds=True,
@@ -898,6 +1150,16 @@ def slice_mesh_to_crochet_part(
             "max_diameter_cm": max_diam_cm,
         },
         "fit_report": {
+            "boundary": boundary,
+            "oval_foundation": oval_plan,
+            "oval_start_geometry": oval_start_geometry,
+            "effective_stuffing_inflate": stuffing_inflate,
+            "axial_budget_removed_rows": axial_budget_removed,
+            "centroid_transport_rounds": drift_compensated_count,
+            "meridional_surface_length_cm": total_meridional_cm,
+            "anisotropic_transport_reserve_rows": transport_reserve,
+            "reference_center_drift_x_cm": max(s['bcu'] for s in wall_samples)-min(s['bcu'] for s in wall_samples),
+            "reference_center_drift_z_cm": max(s['bcv'] for s in wall_samples)-min(s['bcv'] for s in wall_samples),
             "slice_count": len(sampled),
             "compiled_rounds": len(fitted_part.rounds),
             "mean_radius_error_mm": mean_err_mm,

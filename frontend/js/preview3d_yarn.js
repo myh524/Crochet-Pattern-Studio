@@ -6,7 +6,7 @@
 
 // Direct single-source-of-truth imports from standalone `crochet-3d-preview/src` mounted at /crochet3d-sdk/
 import { Viewport3D } from '/crochet3d-sdk/viewport/Viewport3D.js';
-import { convertStudioPreviewToXPBDProject } from '/js/studioAdapter.js?v=18';
+import { convertStudioPreviewToXPBDProject } from '/js/studioAdapter.js?v=23';
 import {
   serializeProjectToCro3d,
   parseAndValidateCro3d,
@@ -350,6 +350,18 @@ class VolumetricYarnController {
         const buf = await file.arrayBuffer();
         const targetH = Number(this.previewData?.target_height_cm) || 16.0;
         const info = this.viewport.loadReferenceModelBuffer(buf, file.name, targetH);
+        const boundaryForm = new FormData();
+        boundaryForm.append('file',file);
+        boundaryForm.append('target_height_cm',String(targetH));
+        const boundaryResponse = await fetch('/api/mesh/preflight',{method:'POST',body:boundaryForm});
+        if(boundaryResponse.ok) {
+          const boundaryReport = await boundaryResponse.json();
+          const topology = boundaryReport.checks?.find(c=>c.name==='topology')?.value;
+          if(topology) {
+            this.fitClosedStartEl.checked = topology.closed_start;
+            this.fitClosedEndEl.checked = topology.closed_end;
+          }
+        }
         this.lastRefMeshFile = file;
         this.glbNameEl.textContent = `🧊 ${file.name} (${info.normalizedHeightCm}cm)`;
         this.glbOpacityEl.value = '28';

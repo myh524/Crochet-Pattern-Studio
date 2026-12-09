@@ -1243,7 +1243,8 @@ def _cro3d_part_pattern(part: PartPattern, color_hex_map: dict[str, str]) -> str
         else:
             body = f"{max(4, rnd.stitches_out)}X"
 
-        lines.append(f"R{rnum}: {color_prefix}{loop_prefix}{body}")
+        turn = ' TURN' if part.profile.open_arc_span_rad is not None else ''
+        lines.append(f"R{rnum}: {color_prefix}{loop_prefix}{body}{turn}")
 
     return "\n".join(lines)
 
@@ -1689,6 +1690,7 @@ def export_cro3d(spec: PatternSpec) -> dict:
         total_stitches += part_st * part.quantity
 
         notes_list = [
+            (f"椭圆闭底：起{part.profile.oval_chain}CH，沿两侧绕钩{part.rounds[0].stitches_out}X；ovalBase 原生闭底" if part.profile.oval_chain and part.rounds else ""),
             part.description.strip(),
             f"塞棉：{part.stuffing_note.strip()}" if part.stuffing_note.strip() else "",
             f"收尾：{part.finish_off.strip()}" if part.finish_off.strip() else "",
@@ -1708,6 +1710,14 @@ def export_cro3d(spec: PatternSpec) -> dict:
                 "visible": True,
                 "pattern": pattern_txt,
             }
+            if part.profile.oval_chain:
+                entry['ovalBase'] = {'chainCount': part.profile.oval_chain, 'aspectRatio': part.profile.oval_aspect_ratio}
+            if part.profile.mesh_shell_mode in ('cup','open_bottom','tube','open_arc'):
+                entry['stuffing'] = .08
+                entry['role'] = 'body' if part.profile.closed_end else 'accessory' if part.profile.closed_start else 'garment'
+            if part.profile.open_arc_span_rad is not None:
+                entry['openArcStartRound'] = 0
+                entry['openArcSpanRad'] = part.profile.open_arc_span_rad
             if part.flatten_top is not None:
                 entry["flattenTop"] = part.flatten_top if isinstance(part.flatten_top, bool) else part.flatten_top.model_dump(by_alias=True)
             if part.profile.joined_tubes:

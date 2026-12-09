@@ -176,7 +176,7 @@ function buildParserPattern(part, colorMap) {
       body = `${Math.max(4, Number(r.stitches_out) || 6)}X`;
     }
 
-    lines.push(`R${rNum}: ${colorPrefix}${loopPrefix}${body}`);
+    lines.push(`R${rNum}: ${colorPrefix}${loopPrefix}${body}${part.open_arc_span_rad != null ? ' TURN' : ''}`);
   }
 
   return lines.join('\n');
@@ -671,6 +671,14 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
       if (part.flattenTop != null || part.flatten_top != null) entry.flattenTop = part.flattenTop ?? part.flatten_top;
       if (part.ovalBase) entry.ovalBase = {...part.ovalBase};
       if (part.branchJoin) entry.branchJoin = {...part.branchJoin, branches: [...part.branchJoin.branches]};
+      if (['cup','open_bottom','tube','open_arc'].includes(part.mesh_shell_mode)) {
+        entry.stuffing = .08;
+        entry.role = part.closed_end ? 'body' : part.closed_start ? 'accessory' : 'garment';
+      }
+      if (part.open_arc_span_rad != null) {
+        entry.openArcStartRound = 0;
+        entry.openArcSpanRad = part.open_arc_span_rad;
+      }
       if (part.crotch_join && typeof part.crotch_join === 'object') {
         entry.crotchJoin = {
           legStitches: Number(part.crotch_join.legStitches) || 12,

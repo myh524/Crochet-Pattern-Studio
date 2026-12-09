@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>典型 3D 样例 · 拟合审阅</title><link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/css/mesh-preview.css?v=1">
+  <script type="importmap">{"imports":{"three": "/vendor/three/three.module.js","three/addons/": "/vendor/three/addons/"}}</script>
+</head>
+<body>
+  <main>
+    <header><div><div class="eyebrow">CROCHET PATTERN STUDIO / MESH LAB</div><h1>从参考形体到一针一线</h1><p>典型 3D 样例拟合审阅 · 默认四股牛奶棉 · 目标高度 10 cm</p></div><a href="/">返回打版台 ↗</a></header>
+    <section class="toolbar"><label>选择样例 <select id="example" aria-label="选择典型样例"></select></label><span id="description"></span><span id="status" role="status">正在加载…</span></section>
+    <section class="views">
+      <article><div class="view-title"><h2><i class="blue"></i>原始 3D 参考壳</h2><span>同一物理比例</span></div><div id="reference" class="stage"></div><div class="caption">蓝色半透明参考壳 · 拖动旋转，滚轮缩放</div></article>
+      <article><div class="view-title"><h2><i class="orange"></i>拟合生成的钩织预览</h2><select id="mode" aria-label="渲染模式"><option value="yarn3d">立体毛线</option><option value="solid">轮廓实体</option><option value="wireframe">拓扑线框</option></select></div><div id="fitted" class="stage"></div><div class="caption"><label><input id="overlay" type="checkbox"> 叠加参考壳</label><label><input id="sync" type="checkbox" checked> 联动视角</label><button id="reset">重置视角</button><button id="side">侧视</button><button id="top">俯视</button><button id="back">后视</button></div></article>
+    </section>
+    <section class="toolbar"><button id="bottom">底视（隐藏地面）</button><button id="front">正视</button><label><input id="edges" type="checkbox" checked>真实开放边界线（诊断叠加）</label></section>
+    <p id="visual-audit" role="status" style="padding:12px;background:#fff2dc;border-radius:8px;line-height:1.6"></p>
+    <section class="metrics" id="metrics"></section>
+    <section class="diagnostics"><div><h2>Preflight 六项评分卡 <span id="grade"></span></h2><div id="checks"></div></div><div><h2>生成的针法图解 <span id="round-count"></span></h2><div id="pattern"></div></div></section>
+    <footer>审阅提示：误差为等周长圆半径误差，并非三维表面或真实成品误差。实际高与截面比直接来自 XPBD 顶点，未做视觉缩放。CH 使用原生 ovalBase；负例仍显示生成结果用于诊断，不表示物理可钩。</footer>
+  </main><script type="module" src="/js/mesh-preview.js?v=9"></script>
+</body></html>

@@ -359,6 +359,11 @@ class PartProfile(BaseModel):
     target_height_cm: float = Field(gt=0.5)
     max_diameter_cm: float = Field(gt=0.4)
     start_method: str = Field(default="MR", description="MR(环形起针) | CH(锁针起针)")
+    oval_chain: Optional[int] = Field(default=None, ge=2, le=59, description="闭合椭圆底绕钩锁针长度")
+    oval_aspect_ratio: float = Field(default=1.0, ge=1.0, le=10.0, description="椭圆长轴/短轴比例")
+    closed_start: bool = True
+    mesh_shell_mode: Optional[str] = None
+    open_arc_span_rad: Optional[float] = Field(default=None, ge=2.82, le=5.82)
     start_stitches: int = Field(default=6, ge=4, le=120)
     closed_end: bool = Field(default=True, description="结尾是否收口")
     open_end_diameter_cm: Optional[float] = Field(default=None, description="开口端目标直径(cm)")

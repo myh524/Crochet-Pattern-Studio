@@ -2101,13 +2101,17 @@ def _build_opposing_va_ops(
     loop_mode: str,
     enforce_readability: bool = True,
     center_frac_override: Optional[float] = None,
+    next_st: Optional[int] = None,
 ) -> tuple[list[StitchOperation], int, bool]:
     """Build exact zero-sum opposing V+A round (k increases on bend_dir, k decreases on opposite side).
 
     Maintains strict stitch conservation (st_in == prev_st, st_out == prev_st) while creating a true
     anatomical bend/joint (knee cap, ankle crease, elbow, animal hock, chin/buttock contour).
     """
+    delta = (next_st if next_st is not None else prev_st) - prev_st
     if enforce_readability and prev_st < 10:
+        if delta:
+            return _build_sculpted_round_ops(prev_st, prev_st+delta, 0.0, 'angle', arch_axis, loop_mode, angle_frac=center_frac_override)
         return [StitchOperation(op="X", count=prev_st, loop_mode=loop_mode)], 1, False
     max_k = max(1, prev_st // 6) if enforce_readability else max(1, prev_st // 4)
     k = min(max(0, bend_pairs), max_k)
@@ -2119,7 +2123,11 @@ def _build_opposing_va_ops(
 
     # Pick k contiguous or tight-cluster V slots centered at bend_dir (align ~ +1)
     v_ranked = sorted(range(prev_st), key=lambda i: aligns[i], reverse=True)
-    v_slots = set(v_ranked[:k])
+    v_count = k + max(0, delta)
+    a_count = k + max(0, -delta)
+    if v_count + 2*a_count > prev_st:
+        return _build_sculpted_round_ops(prev_st, prev_st+delta, 0.0, 'angle', arch_axis, loop_mode, angle_frac=center_frac)
+    v_slots = set(v_ranked[:v_count])
 
     # Pick k non-overlapping A pairs (2 slots each) centered on opposite side (align ~ -1), avoiding v_slots
     pair_candidates = sorted(
@@ -2129,7 +2137,7 @@ def _build_opposing_va_ops(
     a_starts: set[int] = set()
     used_a: set[int] = set()
     for cand in pair_candidates:
-        if len(a_starts) >= k:
+        if len(a_starts) >= a_count:
             break
         if cand in used_a or (cand + 1) in used_a:
             continue
@@ -2137,8 +2145,10 @@ def _build_opposing_va_ops(
         used_a.add(cand)
         used_a.add(cand + 1)
 
-    if len(a_starts) < k:
+    if len(a_starts) < a_count:
         # Fallback: reduce k to matched opposing count so stitch count stays strictly conserved
+        if delta:
+            return _build_sculpted_round_ops(prev_st, prev_st+delta, 0.0, 'angle', arch_axis, loop_mode, angle_frac=center_frac)
         k = len(a_starts)
         v_slots = set(v_ranked[:k])
 
@@ -2157,7 +2167,7 @@ def _build_opposing_va_ops(
 
     ops = _merge_adjacent_ops(raw_ops)
     st_in, st_out = compute_operations_io(ops, 1)
-    assert st_in == prev_st and st_out == prev_st
+    assert st_in == prev_st and st_out == prev_st + delta
     return ops, 1, False
 
 
@@ -2292,6 +2302,30 @@ def _rotate_round_ops(
         return ops, repeat_count
     rotated = unrolled[cut:] + unrolled[:cut]
     return _merge_adjacent_ops(rotated), 1
+
+
+def plan_oval_foundation(major: float, minor: float, stitch_width: float, row_height: float) -> dict:
+    """Plan offset ellipses around one fixed foundation chain (all lengths cm).
+
+    Six increases is the near-isotropic special case; measured gauge and the
+    final ellipse perimeter decide the integer steps, rather than forcing six.
+    """
+    if not (major >= minor > 0 and stitch_width > 0 and row_height > 0):
+        raise ValueError('Oval semiaxes and gauge must be positive and ordered')
+    chain = max(2, min(59, round(2*(major-minor)/stitch_width)+1))
+    count = max(1, min(64, round(minor/row_height)))
+    axes = [(major-minor+minor*r/count, minor*r/count) for r in range(1,count+1)]
+    perimeters = [math.pi*(3*(a+b)-math.sqrt((3*a+b)*(a+3*b))) for a,b in axes]
+    stitches = [max(6,min(140,round(p/stitch_width))) for p in perimeters]
+    stitches[0] = 2*chain+2
+    # Never shrink while expanding the base; sub-gauge bases may be unable to
+    # match the perimeter with this yarn, which remains visible in fit errors.
+    for i in range(1,count):
+        stitches[i] = max(stitches[i-1], stitches[i])
+    return dict(chain_count=chain, round_count=count, stitches=stitches,
+                semiaxes_cm=axes, perimeters_cm=perimeters,
+                major_semiaxis_cm=major, minor_semiaxis_cm=minor,
+                stitch_width_cm=stitch_width, row_height_cm=row_height)
 
 
 def _build_sculpted_round_ops(
@@ -2633,6 +2667,9 @@ def _generate_freeform_sculpt_rounds(
         eff_loop = loop_mode if loop_mode in ("BOTH", "BLO", "FLO") else "BOTH"
         if idx == 0:
             r1_op = "CH" if is_ch_start else "X"
+            oval_chain = profile.oval_chain
+            if oval_chain:
+                r1_op = "X"
             rounds.append(
                 _make_round_spec(
                     round_num=1,
@@ -2642,12 +2679,15 @@ def _generate_freeform_sculpt_rounds(
                     stitches_out=target_st,
                     color=color,
                     note=note or "自由雕塑起针圈",
+                    is_row=profile.open_arc_span_rad is not None,
+                    instruction_cn=(f"起{oval_chain}CH，沿锁针两侧绕钩{target_st}X ({target_st})" if oval_chain else None),
+                    instruction_us=(f"ch {oval_chain}, work {target_st} sc around both sides ({target_st})" if oval_chain else None),
                 )
             )
             continue
 
         prev_st = rounds[-1].stitches_out
-        if bend_pairs > 0 and target_st == prev_st:
+        if bend_pairs > 0:
             ops, rep, staggered = _build_opposing_va_ops(
                 prev_st=prev_st,
                 bend_pairs=bend_pairs,
@@ -2656,6 +2696,7 @@ def _generate_freeform_sculpt_rounds(
                 loop_mode=eff_loop,
                 enforce_readability=enforce_readability,
                 center_frac_override=bend_angle_frac,
+                next_st=target_st,
             )
             eff_note = note or f"同圈对冲关节塑形({bend_dir}侧V / 对侧A)"
         else:
@@ -2696,6 +2737,7 @@ def _generate_freeform_sculpt_rounds(
                 loop_mode=eff_loop,
                 staggered=staggered,
                 note=eff_note,
+                is_row=profile.open_arc_span_rad is not None,
             )
         )
 

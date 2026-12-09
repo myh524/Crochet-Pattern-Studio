@@ -23,7 +23,7 @@ from backend.app.config import (
     settings,
 )
 from backend.app.db import OrderRepository
-from backend.app.engines import exporter, linter, mesh_slicer
+from backend.app.engines import exporter, linter, mesh_slicer, mesh_examples
 from backend.app.engines.anatomical_presets import compute_body_proportion_report, list_anatomical_doll_presets
 from backend.app.engines.craft_advisor import recommend_craft_decomposition
 from backend.app.engines.knowledge import KnowledgeBase
@@ -331,6 +331,39 @@ def create_app(
         promoted = pipeline.promote_parts_to_kb(spec, body.part_ids, notes=body.notes)
         return {"order_id": order_id, "promoted_primitive_ids": promoted}
 
+    @app.get('/mesh-preview', include_in_schema=False)
+    def mesh_preview_page():
+        return FileResponse(FRONTEND_DIR/'mesh-preview.html')
+
+    @app.get('/api/mesh/examples')
+    def list_mesh_examples():
+        return {'examples': [{'filename': name, 'title': title, 'description': desc} for name, title, desc in mesh_examples.EXAMPLES]}
+
+    @app.get('/api/mesh/examples/{filename}/model')
+    def mesh_example_model(filename: str):
+        try:
+            return FileResponse(mesh_examples.example_path(filename))
+        except KeyError:
+            raise HTTPException(status_code=404, detail='Unknown built-in mesh')
+
+    @app.get('/api/mesh/examples/{filename}/fit')
+    def mesh_example_fit(filename: str):
+        try:
+            return mesh_examples.review(filename)
+        except KeyError:
+            raise HTTPException(status_code=404, detail='Unknown built-in mesh')
+
+    @app.post("/api/mesh/preflight")
+    async def mesh_preflight(file: UploadFile = File(...), slice_axis: str = Form('Y'),
+                             target_height_cm: float = Form(16.0), yarn_name: str = Form('四股牛奶棉'),
+                             stitches_per_cm: float = Form(2.4), rows_per_cm: float = Form(2.6)) -> dict[str, Any]:
+        try:
+            gauge = GaugeConfig(yarn_name=yarn_name, stitches_per_cm=stitches_per_cm, rows_per_cm=rows_per_cm)
+            return mesh_slicer.preflight_mesh(await file.read(), file.filename or 'ref.glb', gauge,
+                                              target_height_cm=target_height_cm, slice_axis=slice_axis)
+        except (ValueError, IndexError, KeyError, ZeroDivisionError) as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
     @app.post("/api/mesh/slice-fit")
     async def slice_mesh_preview(
         file: UploadFile = File(...),
@@ -346,8 +379,8 @@ def create_app(
         part_name: str = Form("3D参考壳拟合部件"),
         primary_color: str = Form("奶白色"),
         primary_hex: str = Form("#F5EFE6"),
-        closed_start: bool = Form(True),
-        closed_end: bool = Form(True),
+        closed_start: Optional[bool] = Form(None),
+        closed_end: Optional[bool] = Form(None),
         yarn_name: str = Form("四股牛奶棉"),
         stitches_per_cm: float = Form(2.4),
         rows_per_cm: float = Form(2.6),
@@ -404,8 +437,8 @@ def create_app(
         roi_z_min: float = Form(0.0),
         roi_z_max: float = Form(1.0),
         part_name: str = Form(""),
-        closed_start: bool = Form(True),
-        closed_end: bool = Form(True),
+        closed_start: Optional[bool] = Form(None),
+        closed_end: Optional[bool] = Form(None),
     ) -> dict[str, Any]:
         spec = pipeline.repo.get_spec(order_id)
         if not spec:
