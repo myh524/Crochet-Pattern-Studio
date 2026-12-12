@@ -566,6 +566,13 @@ class LLMAdapter:
             )
             try:
                 data = await self._call_live_json(system_prompt, user_prompt)
+                # Only newly planned profiles receive this default; persisted specs keep
+                # the schema's legacy fallback and explicitly supplied values win.
+                default_joined = not any(word in (brief.raw_description + revision_notes).lower() for word in ("\u87ba\u65cb", "spiral"))
+                for item in data.get("parts", []):
+                    profile = item.get("profile")
+                    if isinstance(profile, dict):
+                        profile.setdefault("joined_rounds", default_joined)
                 parts = [PartPattern.model_validate(p) for p in data.get("parts", [])]
                 decisions = [DesignDecision.model_validate(d) for d in data.get("decisions", [])]
                 if parts:
@@ -595,6 +602,7 @@ class LLMAdapter:
         archetype = feats["archetype"]
         opts = selected_options or {}
         rev_lower = revision_notes.lower()
+        default_joined = not any(word in text.lower() for word in ("\u87ba\u65cb", "spiral"))
 
         # Scale all dimensions proportionally to target height (base reference = 18.0 cm)
         s = gauge.target_height_cm / 18.0
@@ -671,7 +679,7 @@ class LLMAdapter:
                     start_stitches=6,
                     closed_end=(neck_opt != "opt_seamless_neck"),
                     open_end_diameter_cm=(dim(3.0, 1.0) if neck_opt == "opt_seamless_neck" else None),
-                    joined_rounds=False,
+                    joined_rounds=default_joined,
                     primary_color=body_swatch.name,
                     primary_hex=body_swatch.hex,
                     position_3d=pos(0.0, 13.6, 0.0),
@@ -696,7 +704,7 @@ class LLMAdapter:
                     start_stitches=6,
                     closed_end=False,
                     open_end_diameter_cm=dim(3.1, 1.0),
-                    joined_rounds=False,
+                    joined_rounds=default_joined,
                     primary_color=body_swatch.name,
                     primary_hex=body_swatch.hex,
                     position_3d=pos(0.0, 7.2, 0.0),
@@ -743,7 +751,7 @@ class LLMAdapter:
                             start_stitches=6,
                             closed_end=False,
                             open_end_diameter_cm=dim(1.5, 0.6),
-                            joined_rounds=False,
+                            joined_rounds=default_joined,
                             primary_color=body_swatch.name,
                             primary_hex=body_swatch.hex,
                             position_3d=pos(sign * ear_x, ear_y, 0.25),
@@ -774,7 +782,7 @@ class LLMAdapter:
                             start_stitches=4,
                             closed_end=False,
                             open_end_diameter_cm=dim(2.4, 0.8),
-                            joined_rounds=False,
+                            joined_rounds=default_joined,
                             primary_color=body_swatch.name,
                             primary_hex=body_swatch.hex,
                             position_3d=pos(sign * 2.5, 17.3, 0.0),
@@ -810,7 +818,7 @@ class LLMAdapter:
                             start_stitches=6,
                             closed_end=False,
                             open_end_diameter_cm=dim(1.6, 0.6),
-                            joined_rounds=False,
+                            joined_rounds=default_joined,
                             primary_color=body_swatch.name,
                             primary_hex=body_swatch.hex,
                             position_3d=pos(sign * ear_x, ear_y, 0.1),
@@ -842,7 +850,7 @@ class LLMAdapter:
                         start_stitches=6,
                         closed_end=False,
                         open_end_diameter_cm=dim(1.6, 0.6),
-                        joined_rounds=False,
+                        joined_rounds=default_joined,
                         primary_color=body_swatch.name,
                         primary_hex=body_swatch.hex,
                         position_3d=pos(sign * 3.5, 8.3, 0.35),
@@ -873,7 +881,7 @@ class LLMAdapter:
                         start_stitches=6,
                         closed_end=False,
                         open_end_diameter_cm=dim(2.2, 0.7),
-                        joined_rounds=False,
+                        joined_rounds=default_joined,
                         primary_color=body_swatch.name,
                         primary_hex=body_swatch.hex,
                         position_3d=pos(sign * 1.65, 2.3, 0.1),
@@ -908,7 +916,7 @@ class LLMAdapter:
                         start_stitches=6,
                         closed_end=False,
                         open_end_diameter_cm=dim(1.3 if is_long_tail else 1.7, 0.6),
-                        joined_rounds=False,
+                        joined_rounds=default_joined,
                         primary_color=body_swatch.name,
                         primary_hex=body_swatch.hex,
                         position_3d=pos(0.0, 5.2, -3.35),
@@ -940,7 +948,7 @@ class LLMAdapter:
                         start_stitches=6,
                         closed_end=False,
                         open_end_diameter_cm=hat_open,
-                        joined_rounds=True,
+                        joined_rounds=default_joined,
                         primary_color=hat_swatch.name,
                         primary_hex=hat_swatch.hex,
                         secondary_colors=[accent_swatch.name],
@@ -978,7 +986,7 @@ class LLMAdapter:
                         start_stitches=_round_to_multiple(math.pi * overalls_open * gauge.stitches_per_cm, 6, 18),
                         closed_end=False,
                         open_end_diameter_cm=overalls_open,
-                        joined_rounds=True,
+                        joined_rounds=default_joined,
                         primary_color=clothes_swatch.name,
                         primary_hex=clothes_swatch.hex,
                         secondary_colors=[accent_swatch.name],
@@ -1012,7 +1020,7 @@ class LLMAdapter:
                         start_stitches=_round_to_multiple(math.pi * body_diam * 1.12 * gauge.stitches_per_cm, 6, 18),
                         closed_end=False,
                         open_end_diameter_cm=round(dress_diam * 1.0, 2),
-                        joined_rounds=True,
+                        joined_rounds=default_joined,
                         primary_color=clothes_swatch.name,
                         primary_hex=clothes_swatch.hex,
                         position_3d=pos(0.0, 6.3, 0.0),
@@ -1358,6 +1366,7 @@ class LLMAdapter:
             )
             try:
                 data = await self._call_live_json(system_prompt, user_prompt)
+                data.setdefault("joined_rounds", part.profile.joined_rounds)
                 return PartProfile.model_validate(data)
             except Exception as exc:
                 if self.strict_live:
@@ -1407,7 +1416,6 @@ class LLMAdapter:
         if "hat" in part.part_id or "帽" in part.name:
             profile.shape = ShapePrimitive.GARMENT_TUBE
             profile.closed_end = False
-            profile.joined_rounds = True
             profile.stretch_allowance = max(profile.stretch_allowance, 1.24)
             if profile.open_end_diameter_cm is None:
                 profile.open_end_diameter_cm = round(profile.max_diameter_cm * 0.97, 2)
@@ -1435,7 +1443,6 @@ class LLMAdapter:
         elif part.part_id == "overalls" or "背带裤" in part.name:
             profile.shape = ShapePrimitive.GARMENT_TUBE
             profile.closed_end = False
-            profile.joined_rounds = True
             profile.start_method = "CH"
             profile.start_stitches = _clamp_int(est_open_st, 12, 120)
             if profile.open_end_diameter_cm is None:
@@ -1461,7 +1468,6 @@ class LLMAdapter:
                 ),
             ]
         elif part.category == PartCategory.LIMB and ("leg" in part.part_id or "腿" in part.name):
-            profile.joined_rounds = False
             profile.closed_end = False
             if profile.open_end_diameter_cm is None:
                 profile.open_end_diameter_cm = round(profile.max_diameter_cm * 0.85, 2)
@@ -1477,7 +1483,6 @@ class LLMAdapter:
                     )
                 ]
         elif part.category == PartCategory.HEAD:
-            profile.joined_rounds = False
             mid_round = max(3, int(round(est_rounds * 0.52)))
             keyframes = [
                 ContourKeyframe(
@@ -1490,7 +1495,6 @@ class LLMAdapter:
                 )
             ]
         elif part.category == PartCategory.BODY:
-            profile.joined_rounds = False
             profile.closed_end = False
             if profile.open_end_diameter_cm is None:
                 profile.open_end_diameter_cm = round(profile.max_diameter_cm * 0.52, 2)
@@ -1506,7 +1510,6 @@ class LLMAdapter:
                 )
             ]
         elif part.category == PartCategory.EAR:
-            profile.joined_rounds = False
             profile.closed_end = False
             if profile.open_end_diameter_cm is None:
                 profile.open_end_diameter_cm = round(profile.max_diameter_cm * 0.60, 2)

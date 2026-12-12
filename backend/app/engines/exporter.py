@@ -1815,7 +1815,7 @@ def export_cro3d(spec: PatternSpec) -> dict:
             "stretchFactor": 1.2,
         },
         "simulation": {
-            "spiralMode": True,
+            "spiralMode": False,
             "spiralShift": 0.45,
             "globalInflation": 1.0,
             "bendingStiffness": 0.35,

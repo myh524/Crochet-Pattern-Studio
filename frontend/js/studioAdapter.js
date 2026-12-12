@@ -779,7 +779,7 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
       stretchFactor: 1.2,
     },
     simSettings: {
-      spiralMode: true,
+      spiralMode: false,
       spiralShift: 0.45,
       globalInflation: 1.0,
       bendingStiffness: 0.35,
