@@ -573,6 +573,11 @@ class LLMAdapter:
                     profile = item.get("profile")
                     if isinstance(profile, dict):
                         profile.setdefault("joined_rounds", default_joined)
+                        sculpt = profile.get("freeform_sculpt")
+                        if isinstance(sculpt, dict):
+                            # Persist the inherited choice before model defaults are
+                            # serialized, so a later reload cannot turn it into true.
+                            sculpt.setdefault("use_joined_rounds", profile["joined_rounds"])
                 parts = [PartPattern.model_validate(p) for p in data.get("parts", [])]
                 decisions = [DesignDecision.model_validate(d) for d in data.get("decisions", [])]
                 if parts:
@@ -1367,6 +1372,9 @@ class LLMAdapter:
             try:
                 data = await self._call_live_json(system_prompt, user_prompt)
                 data.setdefault("joined_rounds", part.profile.joined_rounds)
+                sculpt = data.get("freeform_sculpt")
+                if isinstance(sculpt, dict):
+                    sculpt.setdefault("use_joined_rounds", data["joined_rounds"])
                 return PartProfile.model_validate(data)
             except Exception as exc:
                 if self.strict_live:

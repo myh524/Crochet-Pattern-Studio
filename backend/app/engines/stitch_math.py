@@ -2533,6 +2533,16 @@ def _generate_freeform_sculpt_rounds(
     spec = profile.freeform_sculpt
     color_default = profile.primary_color
 
+    # A specified sculpt setting is authoritative, followed by a specified
+    # profile setting.  Older profiles with neither keep the historical
+    # automatic joined-round fallback.
+    if spec and "use_joined_rounds" in spec.model_fields_set:
+        use_joined = spec.use_joined_rounds
+    elif "joined_rounds" in profile.model_fields_set:
+        use_joined = profile.joined_rounds
+    else:
+        use_joined = True
+
     if not spec or not spec.stations:
         # Auto-build a graceful arched teardrop curve from target height & diameter
         max_st = diameter_to_max_stitches(profile.max_diameter_cm, gauge)
@@ -2550,11 +2560,9 @@ def _generate_freeform_sculpt_rounds(
             ProfileStation(round_index=total_r, target_stitches=end_st, arch_bias=0.0, shaping_zone="even", note="尾部收口"),
         ]
         arch_axis = "top"
-        use_joined = True
     else:
         stations = sorted(spec.stations, key=lambda s: s.round_index)
         arch_axis = spec.arch_axis or "top"
-        use_joined = spec.use_joined_rounds
     mirror_lr = bool(spec.mirror_lr) if spec else False
     enforce_readability = bool(spec.enforce_readability) if spec else True
     stagger_phase = bool(getattr(spec, "stagger_phase", True)) if spec else True
@@ -2771,7 +2779,7 @@ def _generate_freeform_sculpt_rounds(
 
     updated_profile = profile.model_copy(
         deep=True,
-        update={"joined_rounds": True} if use_joined else {},
+        update={"joined_rounds": use_joined},
     )
     updated_part = part.model_copy(
         deep=True,
