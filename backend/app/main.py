@@ -226,6 +226,11 @@ def create_app(
             raise HTTPException(status_code=404, detail="Unknown anatomical example") from exc
         return (await pipeline.import_blueprint(blueprint)).model_dump()
 
+    @app.post("/api/examples/melinda-repro/load")
+    async def load_melinda_repro() -> dict[str, Any]:
+        from backend.app.engines.melinda_repro import build_melinda_repro
+        return (await pipeline.import_blueprint(build_melinda_repro())).model_dump()
+
     @app.post("/api/orders/import-blueprint")
     async def import_blueprint(req: BlueprintImportRequest) -> dict[str, Any]:
         try:

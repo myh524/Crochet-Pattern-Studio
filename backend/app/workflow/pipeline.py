@@ -928,6 +928,8 @@ class CrochetPipeline:
                     "mesh_shell_mode": part.profile.mesh_shell_mode,
                     "closed_start": part.profile.closed_start,
                     "open_arc_span_rad": part.profile.open_arc_span_rad,
+                    "open_back_rows": part.profile.open_back_rows,
+                    "foundation_chains": part.profile.foundation_chains,
                     "joined_rounds": part.profile.joined_rounds,
                     "closed_end": part.profile.closed_end,
                     "stretch_allowance": part.profile.stretch_allowance,

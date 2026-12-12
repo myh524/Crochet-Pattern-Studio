@@ -216,6 +216,7 @@
     if (!response.ok) throw new Error('内置实例加载失败');
     const data = await response.json();
     const container = $('anatomical-examples');
+    data.examples.push({id:'melinda-repro', label:'美琳达原版复现（素体+连衣裙）', head_body_ratio:'原针表', highlights:'J356-10 原版素体与主要连衣裙'});
     data.examples.forEach(function (meta) {
       const button = document.createElement('button');
       button.type = 'button';
@@ -226,7 +227,7 @@
       button.addEventListener('click', async function () {
         button.disabled = true;
         try {
-          const response = await fetch('/api/examples/anatomical-dolls/' + meta.id + '/load', { method: 'POST' });
+          const response = await fetch((meta.id === 'melinda-repro' ? '/api/examples/melinda-repro/load' : '/api/examples/anatomical-dolls/' + meta.id + '/load'), { method: 'POST' });
           if (!response.ok) throw new Error('实例创建失败');
           const spec = await response.json();
           await loadOrders();

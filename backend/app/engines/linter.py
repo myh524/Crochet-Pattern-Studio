@@ -45,6 +45,8 @@ STITCH_OP_MATH: dict[str, tuple[int, int]] = {
     "M": (3, 1),
     "CH": (0, 1),
     "SKIP": (1, 0),
+    "K": (1, 0),
+    "TURN": (0, 0),
     "BO": (1, 1),
     "PC": (1, 1),
     "PUFF": (1, 1),
@@ -206,7 +208,7 @@ def validate_part_rounds(part: PartPattern) -> list[ValidationIssue]:
         # 3. STITCH_COUNT_MISMATCH (ERROR)
         if idx > 0:
             prev = part.rounds[idx - 1]
-            if curr.stitches_in_consumed != prev.stitches_out:
+            if curr.stitches_in_consumed != prev.stitches_out + curr.joined_inputs:
                 issues.append(
                     ValidationIssue(
                         code="STITCH_COUNT_MISMATCH",
@@ -900,6 +902,8 @@ def validate_crochet_in(spec: PatternSpec) -> list[ValidationIssue]:
         n = rim.stitches_out
         if step.join_style == "flat_double" and (n != k if folded else n != 2*k):
             issue("CROCHET_IN_SPAN", f"手臂口 {n} 针与并钩 {k} 针不匹配；留扁口应为 2k，已平收应为 k")
+        if step.join_style == "full_rim" and (folded or n != k):
+            issue("CROCHET_IN_RIM", "整圈织入要求手臂活口针数等于织入针数", True)
         if step.join_style == "sleeve_wrap":
             if source.flatten_top:
                 issue("CROCHET_IN_FLATTEN", "绕臂袖笼应保留圆口，建议关闭 flattenTop")

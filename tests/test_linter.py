@@ -329,6 +329,8 @@ def test_stitch_op_math_table_and_compute_ops_totals():
         "M": (3, 1),
         "CH": (0, 1),
         "SKIP": (1, 0),
+        "K": (1, 0),
+        "TURN": (0, 0),
         "BO": (1, 1),
         "PC": (1, 1),
         "PUFF": (1, 1),

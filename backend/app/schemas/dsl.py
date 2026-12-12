@@ -355,6 +355,8 @@ class RolledRibbonSpec(BaseModel):
 
 
 class PartProfile(BaseModel):
+    open_back_rows: int = Field(default=0, ge=0)
+    foundation_chains: Optional[int] = None
     oval_base: Optional[dict[str, Any]] = None
     branch_join: Optional[dict[str, Any]] = None
     shape: ShapePrimitive
@@ -421,6 +423,7 @@ class StitchOperation(BaseModel):
 
 
 class RoundSpec(BaseModel):
+    joined_inputs: int = Field(default=0, ge=0, description="Additional live stitches incorporated from branch parts")
     round_num: int = Field(ge=1)
     is_row: bool = False
     loop_mode: str = "BOTH"
@@ -478,7 +481,7 @@ class ClearanceRule(BaseModel):
 
 
 class AssemblyStep(BaseModel):
-    join_style: Literal["flat_double", "sleeve_wrap"] = "flat_double"
+    join_style: Literal["flat_double", "sleeve_wrap", "full_rim"] = "flat_double"
     target_round: Optional[int] = Field(default=None, ge=1)
     stitch_range: Optional[tuple[int, int]] = None
     semantic_zone: Optional[str] = None

@@ -1192,7 +1192,7 @@ def _cro3d_part_pattern(part: PartPattern, color_hex_map: dict[str, str]) -> str
         loop_mode = (rnd.loop_mode or "BOTH").upper()
         loop_prefix = f"{loop_mode} " if loop_mode in ("BLO", "FLO") else ""
 
-        if idx == 0:
+        if idx == 0 and not part.profile.open_back_rows and rnd.stitches_in_consumed == 0:
             start_st = max(4, rnd.stitches_out or part.profile.start_stitches)
             is_chain = (
                 part.profile.start_method.upper() == "CH"
@@ -1226,7 +1226,7 @@ def _cro3d_part_pattern(part: PartPattern, color_hex_map: dict[str, str]) -> str
                     cp = f"[{item_hex}] "
                     has_inline_color = True
                     last_inline_hex = item_hex
-                segs.append(f"{cp}{lp}{code}" if cnt == 1 else f"{cp}{lp}{cnt}{code}")
+                segs.append(f"{cp}{lp}{code}" if cnt == 1 else (f"{cp}{lp}K{cnt}" if code == "K" else f"{cp}{lp}{cnt}{code}"))
             if has_inline_color:
                 last_hex = last_inline_hex
             if repeat > 1:
@@ -1243,7 +1243,7 @@ def _cro3d_part_pattern(part: PartPattern, color_hex_map: dict[str, str]) -> str
         else:
             body = f"{max(4, rnd.stitches_out)}X"
 
-        turn = ' TURN' if part.profile.open_arc_span_rad is not None else ''
+        turn = ' TURN' if rnd.is_row or part.profile.open_arc_span_rad is not None else ''
         lines.append(f"R{rnum}: {color_prefix}{loop_prefix}{body}{turn}")
 
     return "\n".join(lines)
@@ -1383,6 +1383,8 @@ def _cro3d_eff_round_count(part: PartPattern) -> int:
 def crochet_in_instruction(step) -> str:
     if step.anchor_mode != "crochet_in" and step.method != "crochet_in":
         return ""
+    if step.join_style == "full_rim":
+        return "整圈活口直接织入：按身体针序绕手臂全部活口7针继续，左右各一次；不压扁，不替换身体底针。"
     label = "绕臂连体袖笼" if step.join_style == "sleeve_wrap" else "对折压扁并钩"
     rr, sr, zone = _cro3d_parse_anchor(step.target_anchor)
     target = step.target_round or (rr[0] if rr else "待指定")
@@ -1420,6 +1422,17 @@ def _cro3d_compile_assembly(
                   "clearanceCm": anchor.clearance_cm, "offsetCm": anchor.offset_cm}
         attach.update({k: v for k, v in values.items() if v is not None})
         return {"attachTo": attach}
+
+    if anchor and anchor.anchor_mode == "ring_to_surface" and part.profile.open_back_rows:
+        # Standalone garment controls require fitting metadata. Omit wearOnPart so
+        # the assembler keeps the explicit surface attachment rather than remounting.
+        fitting = {"passOverParts": [head_part.part_id] if head_part else [],
+                   "topDown": True, "openingEnd": "first", "openBack": True,
+                   "maxStretchFactor": part.profile.stretch_allowance}
+        return {"garmentConfig": fitting, "attachTo": {"targetPart": anchor.target_part_id, "anchorMode": "ring_to_surface",
+            "roundRange": t_rr, "attachEnd": anchor.attach_end, "alignWorldDown": True,
+            "rollDeg": anchor.roll_deg, "conformStrength": anchor.conform_strength,
+            **({"offsetCm": anchor.offset_cm} if anchor.offset_cm is not None else {})}}
 
     # 1. Shoes attach via ring_to_ring to left_leg / right_leg (or body crotch legSlot)
     if _cro3d_is_shoe(part):
@@ -1718,6 +1731,9 @@ def export_cro3d(spec: PatternSpec) -> dict:
             if part.profile.open_arc_span_rad is not None:
                 entry['openArcStartRound'] = 0
                 entry['openArcSpanRad'] = part.profile.open_arc_span_rad
+            if part.profile.open_back_rows:
+                entry["openBackRows"] = part.profile.open_back_rows
+                entry["foundationChains"] = part.profile.foundation_chains
             if part.flatten_top is not None:
                 entry["flattenTop"] = part.flatten_top if isinstance(part.flatten_top, bool) else part.flatten_top.model_dump(by_alias=True)
             if part.profile.joined_tubes:
@@ -1740,6 +1756,8 @@ def export_cro3d(spec: PatternSpec) -> dict:
                 entry["openArcStartRound"] = first_open_idx
                 entry["openArcSpanRad"] = round(frac * 6.2831853, 4)
                 entry["wrapOverParent"] = True
+            if "garmentConfig" in compiled:
+                entry["garmentConfig"] = compiled["garmentConfig"]
             if "attachTo" in compiled:
                 entry["attachTo"] = compiled["attachTo"]
             elif "garmentConfig" in compiled:

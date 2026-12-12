@@ -121,7 +121,7 @@ function buildParserPattern(part, colorMap) {
       continue;
     }
 
-    if (i === 0) {
+    if (i === 0 && !part.open_back_rows && !r.stitches_in_consumed) {
       const startSt = Math.max(4, Number(r.stitches_out) || 6);
       const isChain =
         String(part.start_method || 'MR').toUpperCase() === 'CH' ||
@@ -155,7 +155,7 @@ function buildParserPattern(part, colorMap) {
           hasInlineColor = true;
           lastInlineHex = itemHex;
         }
-        segs.push(cnt === 1 ? `${cp}${lp}${code}` : `${cp}${lp}${cnt}${code}`);
+        segs.push(cnt === 1 ? `${cp}${lp}${code}` : (code === 'K' ? `${cp}${lp}K${cnt}` : `${cp}${lp}${cnt}${code}`));
       }
       if (hasInlineColor) {
         // parser.js retains the last inline color across round boundaries; track it so the next round resets properly
@@ -176,7 +176,7 @@ function buildParserPattern(part, colorMap) {
       body = `${Math.max(4, Number(r.stitches_out) || 6)}X`;
     }
 
-    lines.push(`R${rNum}: ${colorPrefix}${loopPrefix}${body}${part.open_arc_span_rad != null ? ' TURN' : ''}`);
+    lines.push(`R${rNum}: ${colorPrefix}${loopPrefix}${body}${(r.is_row || part.open_arc_span_rad != null) ? ' TURN' : ''}`);
   }
 
   return lines.join('\n');
@@ -370,6 +370,15 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
     for (const [key, value] of Object.entries(fields)) if (value != null) attachTo[key] = value;
     return {attachTo};
   }
+  if (part.open_back_rows && anchor?.anchor_mode === 'ring_to_surface') {
+    // Fit-panel metadata only: no wearOnPart, which would override attachTo.
+    return {garmentConfig: {passOverParts: headPart ? [headPart.part_id] : [], topDown:true,
+      openingEnd:'first', openBack:true, maxStretchFactor:part.stretch_allowance ?? 1.18},
+      attachTo: {targetPart: anchor.target_part_id, anchorMode:'ring_to_surface',
+      roundRange: parsedTarget.roundRange, attachEnd:anchor.attach_end, alignWorldDown:true,
+      rollDeg:anchor.roll_deg, conformStrength:anchor.conform_strength, offsetCm:anchor.offset_cm ?? undefined}};
+  }
+
   // 1. Shoes (single or paired _L / _R): attach via ring_to_ring directly under feet!
   if (isShoePart(part)) {
     const leftLeg = partsById.get('left_leg');
@@ -668,6 +677,7 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
         visible: isVisible,
         pattern: patternText,
       };
+      if (part.open_back_rows) { entry.openBackRows = part.open_back_rows; entry.foundationChains = part.foundation_chains; }
       if (part.flattenTop != null || part.flatten_top != null) entry.flattenTop = part.flattenTop ?? part.flatten_top;
       if (part.ovalBase) entry.ovalBase = {...part.ovalBase};
       if (part.branchJoin) entry.branchJoin = {...part.branchJoin, branches: [...part.branchJoin.branches]};
@@ -701,6 +711,7 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
         entry.openArcSpanRad = Number((frac * Math.PI * 2).toFixed(4));
         entry.wrapOverParent = true;
       }
+      if (compiled.garmentConfig) entry.garmentConfig = compiled.garmentConfig;
       if (compiled.attachTo) {
         entry.attachTo = compiled.attachTo;
       } else if (compiled.garmentConfig) {
