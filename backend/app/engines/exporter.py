@@ -1529,7 +1529,29 @@ def _cro3d_compile_assembly(
             }
         }
 
-    # 4. Head -> body
+    # 4. Explicit rim mating, or a closed-ring child whose last rim mates to the parent top.
+    from backend.app.engines.stitch_math import has_open_mating_rim
+    if target_part:
+        target_last = _cro3d_eff_round_count(target_part)
+        target_round = (anchor.target_round if anchor else None) or (t_rr[0] if t_rr else target_last)
+        source_round = s_rr[1] if s_rr else (1 if anchor and anchor.attach_end == "first" else child_last)
+        mode = anchor.anchor_mode if anchor else None
+        mate_open_rim = has_open_mating_rim(part) and source_round == child_last and target_round == target_last
+        # Existing crotch rings retain their branch-specific slot and default direction.
+        crotch_ring = (part.category.value == "limb" and target_round == 1 and
+                       (target_part.profile.branch_join or target_part.profile.joined_tubes))
+        if not crotch_ring and (mode == "ring_to_ring" or (not mode and mate_open_rim)):
+            return {"attachTo": {
+                "targetPart": target_part.part_id,
+                "anchorMode": "ring_to_ring",
+                "targetRound": max(1, min(target_last, target_round)),
+                "attachRound": max(1, min(child_last, source_round)),
+                "flipChild": anchor.flip_child if anchor and anchor.flip_child is not None else mate_open_rim,
+                "offsetCm": anchor.offset_cm if anchor and anchor.offset_cm is not None else 0,
+                **({"legSlot": anchor.leg_slot} if anchor and anchor.leg_slot else {}),
+            }}
+
+    # Head with a bottom-up or explicitly authored seam.
     if part.category.value == "head" and body_part:
         return {
             "attachTo": {

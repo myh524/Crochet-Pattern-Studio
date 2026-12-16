@@ -184,6 +184,11 @@ def _round_to_multiple_of_6(value: float, min_stitches: int = 6) -> int:
     return max(min_stitches, int(round(value / 6.0)) * 6)
 
 
+def _rim_stitches(diameter_cm: float, gauge: GaugeConfig) -> int:
+    """An open rim can end between complete six-increase disk rounds."""
+    return max(6, cm_to_stitches(math.pi * diameter_cm, gauge))
+
+
 def diameter_to_max_stitches(diameter_cm: float, gauge: GaugeConfig) -> int:
     """Convert circular diameter (cm) to max stitch count (multiple of 6, min 6)."""
     if diameter_cm <= 0:
@@ -294,9 +299,9 @@ def build_default_keyframes(
     is_ch = profile.start_method.upper() == "CH" or shape in FLAT_SHAPES
 
     base_rows = max(3, cm_to_rows(profile.target_height_cm, gauge))
-    max_st = diameter_to_max_stitches(profile.max_diameter_cm, gauge)
+    max_st = (_rim_stitches if is_ch else diameter_to_max_stitches)(profile.max_diameter_cm, gauge)
     open_st: Optional[int] = (
-        diameter_to_max_stitches(profile.open_end_diameter_cm, gauge)
+        _rim_stitches(profile.open_end_diameter_cm, gauge)
         if profile.open_end_diameter_cm is not None
         else None
     )
@@ -354,7 +359,7 @@ def build_default_keyframes(
 
     if shape == ShapePrimitive.CYLINDER:
         if is_ch:
-            c_start = max_st if start_st == 6 and max_st > 12 else start_st
+            c_start = start_st if "start_stitches" in profile.model_fields_set else max_st
             end_st = 6 if profile.closed_end else (open_st or c_start)
             dec_steps = max(0, (c_start - end_st) // 6)
             total_r = max(base_rows, 2 + dec_steps)
@@ -431,7 +436,7 @@ def build_default_keyframes(
 
     if shape == ShapePrimitive.TUBE_CURVED:
         if is_ch:
-            c_start = max_st if start_st == 6 and max_st > 12 else start_st
+            c_start = start_st if "start_stitches" in profile.model_fields_set else max_st
             end_st = 6 if profile.closed_end else (open_st or c_start)
             total_r = max(base_rows, 5)
             r_bend = max(2, total_r // 2)
@@ -462,12 +467,12 @@ def build_default_keyframes(
             top_st = (
                 open_st
                 if open_st is not None
-                else (max_st if start_st == 6 and max_st > 12 else start_st)
+                else (start_st if "start_stitches" in profile.model_fields_set else max_st)
             )
             hem_st = max_st
             total_r = max(base_rows, 4)
             r_mid = max(2, total_r // 2)
-            mid_st = _round_to_multiple_of_6((top_st + hem_st) / 2.0)
+            mid_st = round((top_st + hem_st) / 2.0)
             points = [
                 (1, top_st, "衣物领口/腰口起针"),
                 (r_mid, mid_st, "衣身中段"),
@@ -576,7 +581,7 @@ def build_default_keyframes(
         r_blo = spec.sole_rounds + 1
         cuff_st = sole_end_st
         for step_idx in range(spec.toe_decrease_rounds):
-            cuff_st -= _compute_shoe_toe_decs(cuff_st, step_idx)
+            cuff_st -= _compute_shoe_toe_decs(cuff_st, step_idx, spec.toe_decrease_rounds)
         r_toe_end = r_blo + spec.toe_decrease_rounds
         r_cuff_end = r_toe_end + spec.cuff_rounds
         points = [
@@ -649,7 +654,7 @@ def build_default_keyframes(
 
 def _max_valid_increase(prev_st: int, prev_round_num: int) -> int:
     """Maximum physically valid increase in one round from `prev_st`."""
-    if prev_round_num == 1 or prev_st <= 8:
+    if prev_round_num == 1:
         return prev_st
     return min(prev_st, max(6, prev_st // 2))
 
@@ -657,8 +662,6 @@ def _max_valid_increase(prev_st: int, prev_round_num: int) -> int:
 def _max_valid_decrease(prev_st: int) -> int:
     """Maximum physically valid decrease in one round from `prev_st`."""
     hard_cap = prev_st // 2
-    if prev_st <= 12:
-        return hard_cap
     return min(hard_cap, max(6, int(prev_st * 0.4)))
 
 
@@ -668,10 +671,10 @@ def _choose_transition_step(curr_st: int, target_st: int, max_step: int) -> int:
     if abs(diff) <= max_step:
         return target_st
     direction = 1 if diff > 0 else -1
-    if curr_st % 6 == 0 and target_st % 6 == 0 and max_step >= 6:
-        step = (max_step // 6) * 6
-    else:
-        step = max(1, max_step)
+    # Balance the remaining distance across feasible steps, avoiding a large
+    # jump followed by a tiny remainder. Cap callers separately bound growth.
+    steps = math.ceil(abs(diff) / max(1, max_step))
+    step = math.ceil(abs(diff) / steps)
     return curr_st + direction * step
 
 
@@ -981,21 +984,12 @@ def _resolve_joined_tubes_spec(
 ) -> JoinedTubesSpec:
     if profile.joined_tubes is not None:
         return profile.joined_tubes
-    target_max = diameter_to_max_stitches(profile.max_diameter_cm, gauge)
-    bridge_chains = 3
-    leg_end = max(
-        6,
-        min(
-            60,
-            _round_to_multiple_of_6(
-                max(6.0, (target_max - 2 * bridge_chains) / 2.0),
-                min_stitches=6,
-            ),
-        ),
-    )
+    target_max = _rim_stitches(profile.max_diameter_cm, gauge)
+    bridge_chains = JoinedTubesSpec.model_fields["bridge_chains"].default
+    leg_end = max(6, min(60, round((target_max - 2 * bridge_chains) / 2)))
     upper_rounds = max(4, min(40, cm_to_rows(profile.target_height_cm, gauge) - 1))
     waist_taper = (
-        max(6, min(96, diameter_to_max_stitches(profile.open_end_diameter_cm, gauge)))
+        max(6, min(96, _rim_stitches(profile.open_end_diameter_cm, gauge)))
         if profile.open_end_diameter_cm is not None
         else None
     )
@@ -1014,7 +1008,7 @@ def _resolve_raglan_top_spec(
     if profile.raglan_top is not None:
         return profile.raglan_top
     neck_diam = profile.open_end_diameter_cm or (profile.max_diameter_cm * 0.65)
-    neck_st = max(12, min(96, diameter_to_max_stitches(neck_diam, gauge)))
+    neck_st = max(12, min(96, _rim_stitches(neck_diam, gauge)))
     body_r = max(2, min(30, cm_to_rows(profile.target_height_cm, gauge) - 6))
     return RaglanTopSpec(
         neck_stitches=neck_st,
@@ -1033,7 +1027,7 @@ def _resolve_pleated_skirt_spec(
     if profile.pleated_skirt is not None:
         return profile.pleated_skirt
     waist_diam = profile.open_end_diameter_cm or (profile.max_diameter_cm * 0.7)
-    waist_st = max(12, min(120, diameter_to_max_stitches(waist_diam, gauge)))
+    waist_st = max(12, min(120, _rim_stitches(waist_diam, gauge)))
     skirt_r = max(2, min(25, cm_to_rows(profile.target_height_cm, gauge) - 3))
     return PleatedSkirtSpec(
         waist_stitches=waist_st,
@@ -1097,14 +1091,11 @@ def _compute_raglan_split_counts(
     return body_back, skip_sleeve, body_front, 0, body_total, yoke_end_st
 
 
-def _compute_shoe_toe_decs(curr_st: int, step_idx: int) -> int:
-    """Return safe front-toe decrease count for shoe shaping round `step_idx`."""
-    preferred = 6 if step_idx == 0 else 4
-    if curr_st > 8:
-        max_safe = min(curr_st // 3, curr_st - 8)
-    else:
-        max_safe = max(0, min(2, curr_st - 6))
-    return max(0, min(preferred, max_safe))
+def _compute_shoe_toe_decs(curr_st: int, step_idx: int, steps: int) -> int:
+    """Taper the active toe arc from half to two fifths of the rim."""
+    progress = step_idx / max(1, steps - 1)
+    active_fraction = 0.5 - 0.1 * progress
+    return max(0, min(round(curr_st * active_fraction / 2), curr_st - SC_CAP_STEP))
 
 
 def _format_hair_strand_group(group: HairStrandGroup) -> tuple[str, str]:
@@ -1486,7 +1477,7 @@ def _generate_joined_tubes_rounds(
     if spec.waist_taper_stitches is not None:
         target_end = spec.waist_taper_stitches
     elif profile.open_end_diameter_cm is not None:
-        target_end = max(6, diameter_to_max_stitches(profile.open_end_diameter_cm, gauge))
+        target_end = max(6, _rim_stitches(profile.open_end_diameter_cm, gauge))
     else:
         target_end = joined_total
 
@@ -2003,7 +1994,7 @@ def _generate_shoe_boot_rounds(
 
     # Asymmetric front-toe concentrated decrease rounds
     for t_idx in range(spec.toe_decrease_rounds):
-        decs = _compute_shoe_toe_decs(curr_st, t_idx)
+        decs = _compute_shoe_toe_decs(curr_st, t_idx, spec.toe_decrease_rounds)
         if decs > 0:
             side_total = curr_st - 2 * decs
             left_side = side_total // 2
@@ -2082,15 +2073,22 @@ def _slot_zone_score(align: float, shaping_zone: str) -> float:
 def _dir_center_frac(direction: str, arch_axis: str = "top") -> float:
     """Map anatomical bend/bulge direction to circular fraction in [0, 1) matching 3D topology.js."""
     d = (direction or "front").strip().lower()
+    if d in SAGITTAL_ZONE_FRACTIONS:
+        return SAGITTAL_ZONE_FRACTIONS[d]
     if d in ("right", "outer_right"):
-        return 0.0
-    if d in ("left", "outer_left", "outer"):
-        return 0.50
-    if d in ("top", "front", "spine", "knee"):
-        return 0.25
-    if d in ("belly", "bottom", "back", "calf", "butt", "heel"):
         return 0.75
-    return 0.25 if (arch_axis or "top").strip().lower() == "top" else 0.25
+    if d in ("left", "outer_left", "outer"):
+        return 0.25
+    if d in ("top", "spine", "knee"):
+        return 0.25
+    if d in ("belly", "bottom", "calf", "butt", "heel"):
+        return 0.75
+    return SAGITTAL_ZONE_FRACTIONS.get((arch_axis or "top").strip().lower(), 0.25)
+
+
+def readable_bend_pairs(stitches: int) -> int:
+    """Each opposing V+A consumes three inputs. Leave 70% of the rim plain."""
+    return stitches // 10
 
 
 def _build_opposing_va_ops(
@@ -2109,11 +2107,11 @@ def _build_opposing_va_ops(
     anatomical bend/joint (knee cap, ankle crease, elbow, animal hock, chin/buttock contour).
     """
     delta = (next_st if next_st is not None else prev_st) - prev_st
-    if enforce_readability and prev_st < 10:
+    if enforce_readability and not readable_bend_pairs(prev_st):
         if delta:
             return _build_sculpted_round_ops(prev_st, prev_st+delta, 0.0, 'angle', arch_axis, loop_mode, angle_frac=center_frac_override)
         return [StitchOperation(op="X", count=prev_st, loop_mode=loop_mode)], 1, False
-    max_k = max(1, prev_st // 6) if enforce_readability else max(1, prev_st // 4)
+    max_k = readable_bend_pairs(prev_st) if enforce_readability else max(1, prev_st // 4)
     k = min(max(0, bend_pairs), max_k)
     if k <= 0 or prev_st < 3 * k + 2:
         return [StitchOperation(op="X", count=prev_st, loop_mode=loop_mode)], 1, False
@@ -2199,8 +2197,18 @@ def _build_short_row_wedge_ops(
     return ops, 1, span
 
 
+# With SDK branchYawDeg=-90, local -X is world +Z (front). The
+# sagittal plane crosses the back seam and the front midpoint.
+SAGITTAL_ZONE_FRACTIONS = {"front": 0.5, "back": 0.0}
+SC_CAP_STEP = 6
+
+
 def mirror_round_ops(ops: list[StitchOperation], repeat_count: int = 1) -> tuple[list[StitchOperation], int]:
-    """Bilaterally mirror a round's stitch sequence left-to-right (reverses unrolled order)."""
+    """Reflect each consumed interval [a, b] to [1-b, 1-a] about the seam.
+
+    Reversing whole operations preserves multi-stitch intervals and fixes both
+    sagittal endpoints. Rotating the reversed sequence by one stitch would not.
+    """
     if not ops:
         return ops, repeat_count
     if repeat_count > 1 and len(ops) == 1:
@@ -2223,27 +2231,25 @@ def mirror_part_pattern(part: PartPattern, new_part_id: Optional[str] = None, ne
             continue
         m_ops, m_rep = mirror_round_ops(rnd.operations, rnd.repeat_count)
         st_in, st_out = compute_operations_io(m_ops, m_rep)
-        mirrored_rounds.append(
-            _make_round_spec(
-                round_num=rnd.round_num,
-                operations=m_ops,
-                repeat_count=m_rep,
-                stitches_in_consumed=st_in,
-                stitches_out=st_out,
-                color=rnd.color,
-                loop_mode=rnd.loop_mode,
-                is_row=rnd.is_row,
-                staggered=rnd.staggered,
-                note=rnd.note,
-            )
-        )
+        mirrored = rnd.model_copy(deep=True, update={
+            "operations": m_ops, "repeat_count": m_rep,
+            "stitches_in_consumed": st_in, "stitches_out": st_out,
+        })
+        mirrored.instruction_cn = format_round_instruction(mirrored, NotationSystem.CN_LETTER)
+        mirrored.instruction_us = format_round_instruction(mirrored, NotationSystem.US_TERM)
+        mirrored_rounds.append(mirrored)
     new_pos = (-part.profile.position_3d[0], part.profile.position_3d[1], part.profile.position_3d[2])
+    sculpt = part.profile.freeform_sculpt
+    if sculpt:
+        sculpt = sculpt.model_copy(deep=True, update={"mirror_lr": not sculpt.mirror_lr})
     return part.model_copy(
         deep=True,
         update={
             "part_id": new_part_id or part.part_id,
             "name": new_name or part.name,
-            "profile": part.profile.model_copy(deep=True, update={"position_3d": new_pos}),
+            "profile": part.profile.model_copy(deep=True, update={
+                "position_3d": new_pos, "freeform_sculpt": sculpt,
+            }),
             "rounds": mirrored_rounds,
         },
     )
@@ -2265,9 +2271,6 @@ def _pick_spaced_subset(indices: list[int], count: int) -> set[int]:
             pos = (pos + 1) % n
         chosen.add(ordered[pos])
     return chosen
-
-
-GOLDEN_PHASE_STEP = 0.3819660112501051  # 1 - 1/phi: golden-angle rotation (137.5°) per round
 
 
 def _rotate_round_ops(
@@ -2328,6 +2331,21 @@ def plan_oval_foundation(major: float, minor: float, stitch_width: float, row_he
                 stitch_width_cm=stitch_width, row_height_cm=row_height)
 
 
+def _symmetric_starts(n: int, count: int, width: int, phase: int) -> list[int]:
+    """Place whole operations on mirrored slots, expanding each decrease to two inputs."""
+    slots = n - (width - 1) * count
+    pairs = count // 2
+    pitch = slots / count
+    # Move each half in opposite directions by 1/6 pitch, bounded by available space.
+    shift = phase * min(pitch / 6, (pitch - 1) / 2)
+    left = [min(int((i + 0.5) * pitch + shift), (slots - count % 2) // 2 - pairs + i)
+            for i in range(pairs)]
+    # Alternate the tie-break when the midpoint falls between two slots.
+    middle = [(slots - int(phase < 0)) // 2] if count % 2 else []
+    indices = left + middle + [slots - 1 - i for i in reversed(left)]
+    return [slot + i * (width - 1) for i, slot in enumerate(indices)]
+
+
 def _build_sculpted_round_ops(
     prev_st: int,
     next_st: int,
@@ -2337,6 +2355,7 @@ def _build_sculpted_round_ops(
     loop_mode: str,
     angle_frac: Optional[float] = None,
     spread: float = 0.35,
+    mirror_phase: int = 0,
 ) -> tuple[list[StitchOperation], int, bool]:
     """Build exact-conservation ops for a sculpted round with height arching & eccentric shaping.
 
@@ -2345,6 +2364,34 @@ def _build_sculpted_round_ops(
     """
     zone = (shaping_zone or "even").strip().lower()
     diff = next_st - prev_st
+
+    if abs(arch_bias) < 0.20 and angle_frac is None and diff:
+        width = 1 if diff > 0 else 2
+        count = abs(diff)
+        starts = []
+        if zone == "even" and mirror_phase:
+            starts = _symmetric_starts(prev_st, count, width, mirror_phase)
+        elif zone == "front":
+            first = (prev_st - width * count) // 2
+            starts = list(range(first, first + width * count, width))
+        elif zone == "back":
+            # Use intact operations at either side of the seam.
+            first = count // 2
+            starts = list(range(0, first * width, width))
+            starts.extend(range(prev_st - (count - first) * width, prev_st, width))
+        if starts and (count == 1 or all(
+            b - a >= width for a, b in zip(starts, starts[1:])
+        )):
+            ops = []
+            cursor = 0
+            for start in starts:
+                if start > cursor:
+                    ops.append(StitchOperation(op="X", count=start - cursor, loop_mode=loop_mode))
+                ops.append(StitchOperation(op="V" if diff > 0 else "A", count=1, loop_mode=loop_mode))
+                cursor = start + width
+            if cursor < prev_st:
+                ops.append(StitchOperation(op="X", count=prev_st - cursor, loop_mode=loop_mode))
+            return _merge_adjacent_ops(ops), 1, bool(mirror_phase)
 
     # Fast-path: pure uniform round with negligible arch -> standard staggered crochet notation
     if zone == "even" and angle_frac is None and abs(arch_bias) < 0.20:
@@ -2366,6 +2413,10 @@ def _build_sculpted_round_ops(
         place_zone = "top"
         place_center = angle_frac
         spread = max(0.08, min(1.0, spread))
+    elif zone in SAGITTAL_ZONE_FRACTIONS:
+        place_center = SAGITTAL_ZONE_FRACTIONS[zone]
+        place_aligns = [_zone_alignment(i, prev_st, place_center) for i in range(prev_st)]
+        place_zone = "top"
     else:
         place_aligns = aligns
         place_zone = zone
@@ -2566,6 +2617,9 @@ def _generate_freeform_sculpt_rounds(
     mirror_lr = bool(spec.mirror_lr) if spec else False
     enforce_readability = bool(spec.enforce_readability) if spec else True
     stagger_phase = bool(getattr(spec, "stagger_phase", True)) if spec else True
+    cap_enabled = not profile.intentional_ruffle and profile.open_arc_span_rad is None
+    opening_cap = cap_enabled and has_closed_ring_start(part, stations[0].target_stitches)
+    closing_start = closing_cap_start(part, [s.target_stitches for s in stations])
 
     # Expand stations into per-round interpolated schedule:
     # (target_st, arch_bias, shaping_zone, loop_mode, color, note, bend_pairs, bend_dir, short_rows, short_row_frac,
@@ -2595,13 +2649,17 @@ def _generate_freeform_sculpt_rounds(
         span = max(1, sb.round_index - sa.round_index)
         st_a = planned[-1][0]
         st_b = sb.target_stitches
+        opening_cap = opening_cap and st_b >= st_a
+        cap_segment = opening_cap or idx >= closing_start
+        if cap_segment:
+            span = max(span, math.ceil(abs(st_b - st_a) / SC_CAP_STEP))
         next_color = sb.color or curr_color
 
         for step in range(1, span + 1):
             t = step / float(span)
             is_end = step == span
-            # Gentle cosine ease-in-out when span >= 3 for organic silhouette (no flat cylinder!)
-            eased_t = 0.5 - 0.5 * math.cos(math.pi * t) if span >= 3 else t
+            # Linear circumference growth gives the usual +6/-6 single-crochet cap.
+            eased_t = 0.5 - 0.5 * math.cos(math.pi * t) if span >= 3 and not cap_segment else t
             raw_target = st_a + (st_b - st_a) * eased_t
             step_target = st_b if is_end else max(6, int(round(raw_target)))
             step_arch = sb.arch_bias if is_end else (sa.arch_bias + (sb.arch_bias - sa.arch_bias) * t)
@@ -2624,12 +2682,18 @@ def _generate_freeform_sculpt_rounds(
                 diff = step_target - prev_st
                 if diff > 0:
                     cap = _max_valid_increase(prev_st, prev_r)
+                    if opening_cap:
+                        cap = min(cap, SC_CAP_STEP, prev_st // 2 if prev_r > 1 else prev_st)
+                    elif prev_r > 1 and not profile.intentional_ruffle:
+                        cap = min(cap, max(1, prev_st // 2))
                     if diff > cap:
                         trans_st = _choose_transition_step(prev_st, step_target, cap)
                         planned.append((trans_st, step_arch, step_zone, "BOTH", curr_color, "自由雕塑平滑加针过渡", 0, step_bend_dir, 0, step_sr_frac, step_angle, step_spread, None))
                         continue
                 elif diff < 0:
                     cap = _max_valid_decrease(prev_st)
+                    if cap_segment:
+                        cap = min(cap, SC_CAP_STEP)
                     if -diff > cap:
                         trans_st = _choose_transition_step(prev_st, step_target, cap)
                         planned.append((trans_st, step_arch, step_zone, "BOTH", curr_color, "自由雕塑平滑减针过渡", 0, step_bend_dir, 0, step_sr_frac, step_angle, step_spread, None))
@@ -2656,7 +2720,9 @@ def _generate_freeform_sculpt_rounds(
 
     rounds: list[RoundSpec] = []
     is_ch_start = profile.start_method.upper() == "CH"
+    opening_cap = cap_enabled and has_closed_ring_start(part, stations[0].target_stitches)
 
+    phase = 1
     for idx, (
         target_st,
         arch_bias,
@@ -2695,6 +2761,10 @@ def _generate_freeform_sculpt_rounds(
             continue
 
         prev_st = rounds[-1].stitches_out
+        opening_cap = opening_cap and target_st >= prev_st
+        if opening_cap and idx > 1 and target_st - prev_st >= max(4, prev_st // 3 + 1):
+            shaping_zone = "even"
+            shaping_angle_frac = None
         if bend_pairs > 0:
             ops, rep, staggered = _build_opposing_va_ops(
                 prev_st=prev_st,
@@ -2708,7 +2778,16 @@ def _generate_freeform_sculpt_rounds(
             )
             eff_note = note or f"同圈对冲关节塑形({bend_dir}侧V / 对侧A)"
         else:
+            symmetric = (
+                stagger_phase and target_st != prev_st and shaping_angle_frac is None
+                and (shaping_zone or "even").strip().lower() == "even"
+                and abs(arch_bias) < 0.20 and profile.open_arc_span_rad is None
+                and not profile.intentional_ruffle
+            )
+            if symmetric:
+                phase = -phase
             ops, rep, staggered = _build_sculpted_round_ops(
+                mirror_phase=phase if symmetric else 0,
                 prev_st=prev_st,
                 next_st=target_st,
                 arch_bias=arch_bias,
@@ -2719,16 +2798,6 @@ def _generate_freeform_sculpt_rounds(
                 spread=shaping_spread,
             )
             eff_note = note
-            # Cross-round golden-angle phase rotation for uniform (even) shaping rounds:
-            # keeps V/A from stacking on the same vertical line (seam ridge / one-sided bump).
-            if (
-                stagger_phase
-                and target_st != prev_st
-                and shaping_angle_frac is None
-                and (shaping_zone or "even").strip().lower() == "even"
-                and abs(arch_bias) < 0.20
-            ):
-                ops, rep = _rotate_round_ops(ops, rep, (len(rounds) * GOLDEN_PHASE_STEP) % 1.0)
 
         if mirror_lr:
             ops, rep = mirror_round_ops(ops, rep)
@@ -2748,9 +2817,12 @@ def _generate_freeform_sculpt_rounds(
                 is_row=profile.open_arc_span_rad is not None,
             )
         )
+        if shaping_zone in SAGITTAL_ZONE_FRACTIONS and shaping_angle_frac is None and not bend_pairs and st_in != st_out:
+            rounds[-1].shaping_zone = shaping_zone
 
         # Optional stitch-conserving local Short Rows (wedge rows) for 45°~90° sharp bends without holes
-        eff_sr = short_rows if (not enforce_readability or st_out >= 10) else 0
+        wedge = round(st_out * short_row_frac)
+        eff_sr = short_rows if not enforce_readability or min(wedge, st_out - wedge) >= 3 else 0
         for sr_i in range(eff_sr):
             sr_ops, sr_rep, active_span = _build_short_row_wedge_ops(
                 curr_st=st_out,
@@ -3391,6 +3463,8 @@ def generate_part_rounds(
     curr_color = kf0.color or profile.primary_color
     curr_stitch = kf0.stitch_type or "X"
     planned.append((kf0.target_stitches, curr_stitch, "BOTH", curr_color, kf0.note))
+    opening_cap = not profile.intentional_ruffle and not is_ch_start and has_closed_ring_start(part, kf0.target_stitches)
+    closing_start = closing_cap_start(part, [kf.target_stitches for kf in keyframes]) if not is_row else len(keyframes)
 
     for idx in range(len(keyframes) - 1):
         kf_a = keyframes[idx]
@@ -3401,6 +3475,7 @@ def generate_part_rounds(
 
         next_color = kf_b.color or curr_color
         next_stitch = kf_b.stitch_type or curr_stitch
+        opening_cap = opening_cap and st_b >= st_a
 
         for step in range(1, span + 1):
             is_endpoint = step == span
@@ -3415,12 +3490,16 @@ def generate_part_rounds(
 
                 if diff > 0:
                     cap = _max_valid_increase(prev_st, prev_r)
+                    if opening_cap and next_stitch == "X":
+                        cap = min(cap, SC_CAP_STEP, prev_st // 2 if prev_r > 1 else prev_st)
                     if diff > cap:
                         trans_st = _choose_transition_step(prev_st, step_target, cap)
                         planned.append((trans_st, curr_stitch, "BOTH", curr_color, "自动平滑加针过渡圈"))
                         continue
                 elif diff < 0:
                     cap = _max_valid_decrease(prev_st)
+                    if idx >= closing_start and next_stitch == "X":
+                        cap = min(cap, SC_CAP_STEP)
                     if -diff > cap:
                         trans_st = _choose_transition_step(prev_st, step_target, cap)
                         planned.append((trans_st, curr_stitch, "BOTH", curr_color, "自动平滑减针过渡圈"))
@@ -3662,12 +3741,64 @@ def generate_part_rounds(
 
 
 
-def crochet_in_round_plan(spec) -> list[dict]:
-    """Deterministic assembly overlay; body rounds keep their own stitch accounting.
+def has_closed_ring_start(part: PartPattern, first_count: int) -> bool:
+    profile = part.profile
+    return (first_count > 0 and profile.closed_start and profile.shape != ShapePrimitive.SHOE_BOOT and profile.start_method.upper() == "MR"
+            and profile.open_arc_span_rad is None
+            and not (profile.oval_chain or profile.oval_base or profile.branch_join))
 
-    The SDK merges sleeve graphs after parsing each independent part, so the
-    extra outer-arm stitches must not be added to the exported body twice.
-    """
+
+def closing_cap_start(part: PartPattern, counts: list[int]) -> int:
+    profile = part.profile
+    if (not counts or not profile.closed_end or profile.intentional_ruffle
+            or profile.open_arc_span_rad is not None
+            or (profile.mesh_shell_mode and (profile.oval_chain or profile.oval_base))):
+        return len(counts)
+    start = len(counts) - 1
+    while start > 0 and counts[start - 1] >= counts[start]:
+        start -= 1
+    return start
+
+
+def has_open_mating_rim(part: PartPattern) -> bool:
+    """A closed ring at R1 and an open final rim intended to mate to another part."""
+    return bool(len(part.rounds) > 1 and not part.rounds[0].is_row and not part.rounds[-1].is_row
+                and part.rounds[0].stitches_in_consumed == 0
+                and has_closed_ring_start(part, part.rounds[0].stitches_out)
+                and not (part.profile.closed_end or part.profile.open_vessel or part.removable)
+                and part.profile.mesh_shell_mode != "cup"
+                and part.rounds[-1].stitches_out > part.rounds[0].stitches_out)
+
+
+def sleeve_wrap_delta(rim_stitches: int, join_stitches: int) -> int:
+    """Replace the inner body arc with the outer arm arc (N-k) - k."""
+    return rim_stitches - 2 * join_stitches
+
+
+def apply_sleeve_wrap_round(part: PartPattern, shoulder_round: int, rims: list[tuple[int, int]]) -> None:
+    """Compile the following round against the merged rim, retaining its designed output."""
+    shoulder = next(row for row in part.rounds if row.round_num == shoulder_round)
+    wrap = next(row for row in part.rounds if row.round_num == shoulder_round + 1)
+    if any(k < 1 or k >= n for n, k in rims) or sum(k for _, k in rims) > shoulder.stitches_out:
+        raise ValueError("Sleeve wrap exceeds the available underarm stitches")
+    delta = sum(sleeve_wrap_delta(n, k) for n, k in rims)
+    ops, repeats, staggered = _decompose_round_operations(
+        shoulder.stitches_out + delta, wrap.stitches_out, "X", wrap.loop_mode, False,
+    )
+    stitch_in, stitch_out = compute_operations_io(ops, repeats)
+    if stitch_in != shoulder.stitches_out + delta or stitch_out != wrap.stitches_out:
+        raise ValueError("Sleeve wrap round cannot conserve stitches")
+    wrap.operations = ops
+    wrap.repeat_count = repeats
+    wrap.joined_inputs = delta
+    wrap.stitches_in_consumed = stitch_in
+    wrap.staggered = staggered
+    wrap.instruction_cn = format_round_instruction(wrap, NotationSystem.CN_LETTER)
+    wrap.instruction_us = format_round_instruction(wrap, NotationSystem.US_TERM)
+
+
+def crochet_in_round_plan(spec) -> list[dict]:
+    """Describe the outer-arm stitches already accounted for in the merged round."""
     from backend.app.engines.exporter import _cro3d_parse_anchor, crochet_in_instruction
     parts = {p.part_id: p for p in spec.parts}
     result = []
@@ -3684,7 +3815,7 @@ def crochet_in_round_plan(spec) -> list[dict]:
         result.append({"source_part_id": arm.part_id, "target_part_id": step.target_part_id,
             "target_round": step.target_round or (rr[0] if rr else None),
             "join_stitches": k, "outer_arm_stitches": n-k if sleeve else 0,
-            "next_round_delta": (n-2*k)*arm.quantity if sleeve else 0,
+            "next_round_delta": sleeve_wrap_delta(n, k)*arm.quantity if sleeve else 0,
             "instruction": crochet_in_instruction(step)})
     return result
 

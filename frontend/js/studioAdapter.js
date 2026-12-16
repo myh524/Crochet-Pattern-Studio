@@ -486,7 +486,35 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
     };
   }
 
-  // 4. Head -> Body via top_to_bottom (creates clean neck seam anchor ring!)
+  // A ring-start cap mates to the parent at its open rim, with the pole facing out.
+  if (targetPart) {
+    const targetLast = Math.max(1, getEffectiveRounds(targetPart).length);
+    const targetRound = anchor?.target_round ?? parsedTarget.roundRange?.[0] ?? targetLast;
+    const attachRound = parsedSource.roundRange?.[1] ?? (anchor?.attach_end === 'first' ? 1 : childLastRound);
+    const hasOpenMatingRim = childLastRound > 1 && !effRounds[0]?.is_row && !effRounds.at(-1)?.is_row &&
+      effRounds[0]?.stitches_in_consumed === 0 && effRounds[0]?.stitches_out > 0 &&
+      part.shape !== 'shoe_boot' && effRounds.at(-1)?.stitches_out > effRounds[0].stitches_out &&
+      part.closed_start !== false && part.closed_end === false && !part.open_vessel && part.mesh_shell_mode !== 'cup' &&
+      !part.removable && !part.ovalBase && !part.branchJoin && part.open_arc_span_rad == null &&
+      String(part.start_method || 'MR').toUpperCase() === 'MR';
+    const mateOpenRim = hasOpenMatingRim && attachRound === childLastRound && targetRound === targetLast;
+    const crotchRing = part.category === 'limb' && targetRound === 1 && (targetPart.crotch_join || targetPart.branchJoin);
+    if (!crotchRing && (anchor?.anchor_mode === 'ring_to_ring' || (!anchor?.anchor_mode && mateOpenRim))) {
+      return {
+        attachTo: {
+          targetPart: targetPart.part_id,
+          anchorMode: 'ring_to_ring',
+          targetRound: Math.max(1, Math.min(targetLast, targetRound)),
+          attachRound: Math.max(1, Math.min(childLastRound, attachRound)),
+          flipChild: typeof anchor?.flip_child === 'boolean' ? anchor.flip_child : mateOpenRim,
+          legSlot: anchor?.leg_slot || undefined,
+          offsetCm: anchor?.offset_cm ?? 0,
+        },
+      };
+    }
+  }
+
+  // Head with a bottom-up or explicitly authored seam.
   if (part.category === 'head' && bodyPart) {
     return {
       attachTo: {
@@ -554,20 +582,6 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
 
   // 6. Arms / Ears / Tail / Other attached parts -> ring_to_surface on parent with explicit or symmetric anchors!
   if (targetPart) {
-    if (anchor?.anchor_mode === 'ring_to_ring') {
-      return {
-        attachTo: {
-          targetPart: targetPart.part_id,
-          anchorMode: 'ring_to_ring',
-          targetRound: parsedTarget.roundRange ? parsedTarget.roundRange[0] : Math.max(1, getEffectiveRounds(targetPart).length),
-          attachRound: parsedSource.roundRange ? parsedSource.roundRange[0] : childLastRound,
-          flipChild: Boolean(anchor.flip_child),
-          legSlot: anchor.leg_slot || undefined,
-          offsetCm: anchor.offset_cm ?? 0,
-          conformStrength: 0.65,
-        },
-      };
-    }
     if (anchor?.anchor_mode === 'top_to_bottom') {
       return {
         attachTo: {

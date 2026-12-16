@@ -1,5 +1,6 @@
 ﻿"""Complete deterministic workbench examples using the canonical anatomical recipes."""
 from backend.app.engines.anatomical_presets import ANATOMICAL_PRESET_META, RECIPES, build_anatomical_doll_parts
+from backend.app.engines.stitch_math import has_open_mating_rim
 from backend.app.schemas.dsl import AssemblyStep, BlueprintImportRequest, DesignBrief, GaugeConfig
 
 
@@ -17,13 +18,14 @@ def build_anatomical_example(preset_id: str) -> BlueprintImportRequest:
         leg = 'leg' in pid
         head = pid == 'head'
         target = 1 if leg else body_rounds if head else cfg['shoulder']
+        mate_open_rim = target == body_rounds and has_open_mating_rim(by_id[pid])
         side = 'left' if pid.startswith('left') else 'right'
         assembly.append(AssemblyStep(
             step_num=i, source_part_id=pid, target_part_id='body',
             source_anchor=f'{pid}.R{len(by_id[pid].rounds)}',
             target_anchor=f'body.R{target}' + (f'[shoulder_{side}]' if not leg and not head else ''),
-            anchor_mode='ring_to_ring' if leg else 'top_to_bottom' if head else 'crochet_in',
-            leg_slot=side if leg else None, flip_child=False if leg else None,
+            anchor_mode='ring_to_ring' if leg or mate_open_rim else 'top_to_bottom' if head else 'crochet_in',
+            leg_slot=side if leg else None, flip_child=mate_open_rim if leg or mate_open_rim else None,
             tilt_deg=-68 if not leg and not head else None,
             join_style=cfg['style'] if not leg and not head else 'flat_double',
             target_round=target,

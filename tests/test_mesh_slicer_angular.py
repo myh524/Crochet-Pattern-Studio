@@ -164,3 +164,9 @@ def test_true_bend_still_gets_opposing_va_or_short_rows():
     assert res["lint_errors"] == 0
     fr = res["fit_report"]
     assert fr["bend_va_rounds"] + fr["short_row_rounds"] >= 3
+
+def test_mesh_preserves_successive_unit_steps():
+    res = mesh_slicer.slice_mesh_to_crochet_part(_gourd_obj(), "gourd.obj", GaugeConfig(), target_height_cm=8.0)
+    assert res["fit_report"]["merged_micro_steps"] == 0
+    counts = [s.target_stitches for s in res["part"].profile.freeform_sculpt.stations]
+    assert any(b - a == c - b and abs(b - a) == 1 for a, b, c in zip(counts, counts[1:], counts[2:]))

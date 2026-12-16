@@ -6,7 +6,7 @@
 
 // Direct single-source-of-truth imports from standalone `crochet-3d-preview/src` mounted at /crochet3d-sdk/
 import { Viewport3D } from '/crochet3d-sdk/viewport/Viewport3D.js';
-import { convertStudioPreviewToXPBDProject } from '/js/studioAdapter.js?v=23';
+import { convertStudioPreviewToXPBDProject } from '/js/studioAdapter.js?v=25';
 import {
   serializeProjectToCro3d,
   parseAndValidateCro3d,

@@ -4,7 +4,7 @@ Counts are redesigned, not transcriptions. Every silhouette uses a chain sole,
 continuous crotch bridge, gentle calf/waist shaping and a fitted neck seam.
 """
 from typing import Any, Optional
-from backend.app.engines.stitch_math import generate_part_rounds, mirror_part_pattern, estimate_inflated_dimensions_cm
+from backend.app.engines.stitch_math import apply_sleeve_wrap_round, generate_part_rounds, mirror_part_pattern, estimate_inflated_dimensions_cm
 from backend.app.schemas.dsl import GaugeConfig, PartPattern, PartProfile, PartCategory, ShapePrimitive, ProfileStation, FreeformSculptSpec
 
 ANATOMICAL_PRESET_META = {
@@ -17,8 +17,8 @@ ANATOMICAL_PRESET_META = {
 # opposite V+A knee spikes; knees are shaped by circumference and light stuffing.
 RECIPES = {
  'q_chubby_16cm': dict(chain=4, bridge=2, leg=[(1,10),(2,16),(3,16),(5,10),(7,10),(9,12),(11,11),(14,12)], body=[(1,28),(3,32),(5,32),(9,24),(11,24),(13,28),(15,22),(18,12),(20,12)], arm=[(1,6),(2,10),(4,8),(13,8)], head=[(1,6),(7,42),(9,48),(13,48),(15,42),(18,24),(20,12)], shoulder=15, style='flat_double', k=4),
- 'anime_slim_18cm': dict(chain=5, bridge=1, leg=[(1,12),(2,18),(3,18),(6,10),(9,10),(13,13),(16,12),(18,12),(23,16),(26,16)], body=[(1,34),(3,40),(6,40),(11,28),(13,28),(16,34),(18,30),(22,12),(24,12)], arm=[(1,6),(2,10),(5,8),(10,9),(14,10),(19,10)], head=[(1,6),(7,42),(9,48),(13,48),(15,44),(18,24),(20,12)], shoulder=18, style='sleeve_wrap', k=5),
- 'bjd_realistic_25cm': dict(chain=6, bridge=3, leg=[(1,14),(2,20),(3,20),(6,12),(10,12),(17,16),(22,14),(25,14),(32,18),(37,18)], body=[(1,42),(4,46),(8,46),(15,32),(18,32),(22,40),(25,36),(30,16),(33,16)], arm=[(1,6),(2,12),(5,10),(12,10),(16,11),(23,12),(28,10)], head=[(1,6),(7,42),(10,48),(14,48),(16,52),(18,44),(20,30),(22,16)], shoulder=25, style='sleeve_wrap', k=5),
+ 'anime_slim_18cm': dict(chain=5, bridge=1, leg=[(1,12),(2,18),(3,18),(6,10),(9,10),(13,13),(16,12),(18,12),(23,16),(26,16)], body=[(1,34),(3,40),(6,40),(11,28),(13,28),(16,34),(18,30),(19,38),(20,28),(21,18),(22,12),(24,12)], arm=[(1,6),(2,10),(5,8),(10,9),(14,10),(19,10)], head=[(1,6),(7,42),(9,48),(13,48),(15,44),(18,24),(20,12)], shoulder=18, style='sleeve_wrap', k=3),
+ 'bjd_realistic_25cm': dict(chain=6, bridge=3, leg=[(1,14),(2,20),(3,20),(6,12),(10,12),(17,16),(22,14),(25,14),(32,18),(37,18)], body=[(1,42),(4,46),(8,46),(15,32),(18,32),(22,40),(25,36),(26,44),(30,16),(33,16)], arm=[(1,6),(2,12),(5,10),(12,10),(16,11),(23,12),(28,10)], head=[(1,6),(7,42),(10,48),(14,48),(16,52),(18,44),(20,30),(22,16)], shoulder=25, style='sleeve_wrap', k=3),
 }
 
 def list_anatomical_doll_presets():
@@ -27,15 +27,20 @@ def list_anatomical_doll_presets():
 def build_anatomical_doll_parts(preset_id='anime_slim_18cm', gauge: Optional[GaugeConfig]=None, skin_color='奶油肤色', skin_hex='#FBE3CE', sock_color=None, sock_hex=None):
  key=preset_id if preset_id in RECIPES else 'anime_slim_18cm'
  cfg=RECIPES[key]; g=gauge or GaugeConfig()
- def make(pid, name, category, stations, start='MR'):
+ def make(pid, name, category, stations, start='MR', *, sole_chain=None):
   height=round(stations[-1][0]/g.rows_per_cm,2)
   diam=round(max(n for _,n in stations)/g.stitches_per_cm/3.14159,2)
   shaped=[]
-  for r,n in stations:
-   zone='even'
-   if pid=='left_leg' and 3<r<=6: zone='front'
+  # The last station before the first taper is the sole fold.
+  fold = next((i for i, (_, n) in enumerate(stations[:-1])
+               if stations[i+1][1] < n), None) if sole_chain else None
+  toe = False
+  for i,(r,n) in enumerate(stations):
+   if fold is not None and i > fold:
+    toe = (i == fold + 1 or toe) and n < stations[i-1][1]
+   zone='front' if toe else 'even'
    shaped.append(ProfileStation(round_index=r,target_stitches=n,shaping_zone=zone,
-    note='足底折角；保留外半针作底边，不重复钩织' if pid=='left_leg' and r==3 else f'{name}轮廓控制点；按前中记号扣定位', loop_mode='BLO' if pid=='left_leg' and r==3 else 'BOTH'))
+    note='足底折角；保留外半针作底边，不重复钩织' if i == fold else f'{name}轮廓控制点；按前中记号扣定位', loop_mode='BLO' if i == fold else 'BOTH'))
   p=PartPattern(part_id=pid,name=name,category=category,quantity=1,
    profile=PartProfile(shape=ShapePrimitive.FREEFORM_SCULPT,target_height_cm=height,max_diameter_cm=diam,
     start_method=start,start_stitches=stations[0][1],closed_end=False,joined_rounds=True,
@@ -43,21 +48,21 @@ def build_anatomical_doll_parts(preset_id='anime_slim_18cm', gauge: Optional[Gau
     freeform_sculpt=FreeformSculptSpec(stations=shaped,use_joined_rounds=True)),
    stuffing_note='分段少量填棉；脚掌与颈部紧实，膝窝与上臂柔软；保持前中线对齐。',
    finish_off='保留开口用于连钩；头部在下颌收针前装眼填棉，再与颈口逐针对缝。')
-  if pid=='left_leg':
-   p.profile.oval_base={'chainCount':cfg['chain'],'aspectRatio':1.65}
-   p.description=f"锁针 {cfg['chain']} 起，沿链两侧钩织椭圆足底；BLO底边为造型折棱，不用于二次装饰。"
+  if sole_chain:
+   p.profile.oval_base={'chainCount':sole_chain,'aspectRatio':1.65}
+   p.description=f"锁针 {sole_chain} 起，沿链两侧钩织椭圆足底；BLO底边为造型折棱，不用于二次装饰。"
   if pid=='body':
    p.profile.branch_join={'kind':'crotch_chain','branches':['right_leg','left_leg'],'bridgeChains':cfg['bridge']}
    p.description=f"双腿末圈各 {cfg['leg'][-1][1]} 针，裆桥 {cfg['bridge']}CH，两侧各拾桥链一次，合圈 {stations[0][1]} 针。"
   p=generate_part_rounds(p,g)
-  if pid=='left_leg':
+  if sole_chain:
    # R1 is the closed oval worked around a foundation chain, not a CH ring.
    from backend.app.schemas.dsl import StitchOperation
    from backend.app.engines.stitch_math import format_round_instruction
    from backend.app.schemas.dsl import NotationSystem
    p.rounds[0].operations=[StitchOperation(op='X',count=stations[0][1])]
-   p.rounds[0].instruction_cn=f"锁针{cfg['chain']}，倒2起沿链两侧钩{stations[0][1]}X（两端各3针），记足跟圈首 ({stations[0][1]})"
-   p.rounds[0].instruction_us=f"ch {cfg['chain']}, sc around both sides, 3 sc at each end ({stations[0][1]})"
+   p.rounds[0].instruction_cn=f"锁针{sole_chain}，倒2起沿链两侧钩{stations[0][1]}X（两端各3针），记足跟圈首 ({stations[0][1]})"
+   p.rounds[0].instruction_us=f"ch {sole_chain}, sc around both sides, 3 sc at each end ({stations[0][1]})"
    p.rounds[0].note=p.description
   if pid=='body':
    p.rounds[0].instruction_cn=p.description
@@ -65,8 +70,10 @@ def build_anatomical_doll_parts(preset_id='anime_slim_18cm', gauge: Optional[Gau
   return p
  head=make('head','鼓腮收颌头部',PartCategory.HEAD,cfg['head'])
  body=make('body','连体腰臀与肩颈',PartCategory.BODY,cfg['body'],'CH')
- leg=make('left_leg','左腿 · 椭圆足底与自然小腿',PartCategory.LIMB,cfg['leg'],'CH')
+ leg=make('left_leg','左腿 · 椭圆足底与自然小腿',PartCategory.LIMB,cfg['leg'],'CH',sole_chain=cfg['chain'])
  arm=make('left_arm','左臂 · 手掌与细腕',PartCategory.LIMB,cfg['arm'])
+ if cfg['style']=='sleeve_wrap':
+  apply_sleeve_wrap_round(body, cfg['shoulder'], [(arm.rounds[-1].stitches_out, cfg['k'])] * 2)
  right_leg=mirror_part_pattern(leg,new_part_id='right_leg',new_name='右腿 · 对称椭圆足底')
  right_arm=mirror_part_pattern(arm,new_part_id='right_arm',new_name='右臂 · 对称手掌细腕')
  for a,b in [(leg,right_leg),(arm,right_arm)]:

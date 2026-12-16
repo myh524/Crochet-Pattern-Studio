@@ -6,11 +6,11 @@
     "q_chubby_16cm": {
       "label": "16cm 铃兰 · 萌系连体素体",
       "target_height_cm": 16.0,
-      "body_hash": "40b0a9f848205b89",
+      "body_hash": "b89d0cb7511bda00",
       "parts": {
         "head": {
-          "total_rounds": 21,
-          "total_stitches": 682
+          "total_rounds": 20,
+          "total_stitches": 660
         },
         "body": {
           "total_rounds": 20,
@@ -35,7 +35,7 @@
       },
       "body_metrics": {
         "schema_version": "1.0",
-        "body_hash": "40b0a9f848205b89",
+        "body_hash": "b89d0cb7511bda00",
         "base_preset_id": "q_chubby_16cm",
         "gauge": {
           "yarn_name": "四股牛奶棉",
@@ -52,10 +52,10 @@
           "row_height_cm": 0.2963
         },
         "total_height": {
-          "value": 13.53,
+          "value": 12.83,
           "unit": "cm",
           "method": "estimated",
-          "source_formula": "inflated_length(left_leg=3.9) + inflated_length(body=5.59) + inflated_length(head=4.39) - neck_embed(0.35)"
+          "source_formula": "inflated_length(left_leg=3.9) + inflated_length(body=5.59) + inflated_length(head=3.69) - neck_embed(0.35)"
         },
         "head_circ": {
           "value": 16.39,
@@ -126,7 +126,7 @@
       },
       "anchor_map": {
         "schema_version": "1.0",
-        "body_hash": "40b0a9f848205b89",
+        "body_hash": "b89d0cb7511bda00",
         "base_preset_id": "q_chubby_16cm",
         "logical_part_aliases": {
           "head": [
@@ -164,9 +164,9 @@
           },
           "hairline": {
             "logical_part_id": "head",
-            "round_index": 8,
+            "round_index": 7,
             "stitch_count": 42,
-            "y_ratio_hint": 0.65,
+            "y_ratio_hint": 0.684,
             "part_aliases": [
               "head"
             ],
@@ -384,15 +384,15 @@
     "anime_slim_18cm": {
       "label": "18cm 晨露 · 修长动漫素体",
       "target_height_cm": 18.0,
-      "body_hash": "62c01b3acdd3f536",
+      "body_hash": "7db041f493f1c510",
       "parts": {
         "head": {
-          "total_rounds": 21,
-          "total_stitches": 687
+          "total_rounds": 20,
+          "total_stitches": 665
         },
         "body": {
           "total_rounds": 24,
-          "total_stitches": 708
+          "total_stitches": 729
         },
         "left_leg": {
           "total_rounds": 26,
@@ -413,7 +413,7 @@
       },
       "body_metrics": {
         "schema_version": "1.0",
-        "body_hash": "62c01b3acdd3f536",
+        "body_hash": "7db041f493f1c510",
         "base_preset_id": "anime_slim_18cm",
         "gauge": {
           "yarn_name": "四股牛奶棉",
@@ -430,10 +430,10 @@
           "row_height_cm": 0.2571
         },
         "total_height": {
-          "value": 15.59,
+          "value": 14.65,
           "unit": "cm",
           "method": "estimated",
-          "source_formula": "inflated_length(left_leg=6.59) + inflated_length(body=5.61) + inflated_length(head=3.74) - neck_embed(0.35)"
+          "source_formula": "inflated_length(left_leg=6.59) + inflated_length(body=5.29) + inflated_length(head=3.12) - neck_embed(0.35)"
         },
         "head_circ": {
           "value": 14.22,
@@ -454,10 +454,10 @@
           "source_formula": "shoulder_diam(2.83) + 1.0*arm_diam(0.94) [join_style=sleeve_wrap]"
         },
         "chest_circ": {
-          "value": 10.07,
+          "value": 11.26,
           "unit": "cm",
           "method": "estimated",
-          "source_formula": "chest_line_st (34 sts) / effective_stuffed_spc (3.3755 sts/cm)"
+          "source_formula": "chest_line_st (38 sts) / effective_stuffed_spc (3.3755 sts/cm)"
         },
         "waist_circ": {
           "value": 8.3,
@@ -504,7 +504,7 @@
       },
       "anchor_map": {
         "schema_version": "1.0",
-        "body_hash": "62c01b3acdd3f536",
+        "body_hash": "7db041f493f1c510",
         "base_preset_id": "anime_slim_18cm",
         "logical_part_aliases": {
           "head": [
@@ -542,9 +542,9 @@
           },
           "hairline": {
             "logical_part_id": "head",
-            "round_index": 8,
+            "round_index": 7,
             "stitch_count": 42,
-            "y_ratio_hint": 0.65,
+            "y_ratio_hint": 0.684,
             "part_aliases": [
               "head"
             ],
@@ -597,9 +597,9 @@
           },
           "chest_line": {
             "logical_part_id": "body",
-            "round_index": 16,
-            "stitch_count": 34,
-            "y_ratio_hint": 0.652,
+            "round_index": 19,
+            "stitch_count": 38,
+            "y_ratio_hint": 0.783,
             "part_aliases": [
               "body"
             ],
@@ -762,15 +762,15 @@
     "bjd_realistic_25cm": {
       "label": "25cm 白桦 · 高比例精致素体",
       "target_height_cm": 25.0,
-      "body_hash": "ef32959011db1a21",
+      "body_hash": "73ce860daea000a5",
       "parts": {
         "head": {
-          "total_rounds": 23,
-          "total_stitches": 820
+          "total_rounds": 22,
+          "total_stitches": 798
         },
         "body": {
           "total_rounds": 33,
-          "total_stitches": 1150
+          "total_stitches": 1180
         },
         "left_leg": {
           "total_rounds": 37,
@@ -791,7 +791,7 @@
       },
       "body_metrics": {
         "schema_version": "1.0",
-        "body_hash": "ef32959011db1a21",
+        "body_hash": "73ce860daea000a5",
         "base_preset_id": "bjd_realistic_25cm",
         "gauge": {
           "yarn_name": "四股牛奶棉",
@@ -808,10 +808,10 @@
           "row_height_cm": 0.2717
         },
         "total_height": {
-          "value": 22.81,
+          "value": 21.9,
           "unit": "cm",
           "method": "estimated",
-          "source_formula": "inflated_length(left_leg=10.15) + inflated_length(body=8.53) + inflated_length(head=4.48) - neck_embed(0.35)"
+          "source_formula": "inflated_length(left_leg=10.15) + inflated_length(body=8.27) + inflated_length(head=3.83) - neck_embed(0.35)"
         },
         "head_circ": {
           "value": 16.28,
@@ -832,10 +832,10 @@
           "source_formula": "shoulder_diam(3.59) + 1.0*arm_diam(1.20) [join_style=sleeve_wrap]"
         },
         "chest_circ": {
-          "value": 12.52,
+          "value": 13.77,
           "unit": "cm",
           "method": "estimated",
-          "source_formula": "chest_line_st (40 sts) / effective_stuffed_spc (3.1943 sts/cm)"
+          "source_formula": "chest_line_st (44 sts) / effective_stuffed_spc (3.1943 sts/cm)"
         },
         "waist_circ": {
           "value": 10.02,
@@ -882,7 +882,7 @@
       },
       "anchor_map": {
         "schema_version": "1.0",
-        "body_hash": "ef32959011db1a21",
+        "body_hash": "73ce860daea000a5",
         "base_preset_id": "bjd_realistic_25cm",
         "logical_part_aliases": {
           "head": [
@@ -920,9 +920,9 @@
           },
           "hairline": {
             "logical_part_id": "head",
-            "round_index": 8,
+            "round_index": 7,
             "stitch_count": 42,
-            "y_ratio_hint": 0.682,
+            "y_ratio_hint": 0.714,
             "part_aliases": [
               "head"
             ],
@@ -975,9 +975,9 @@
           },
           "chest_line": {
             "logical_part_id": "body",
-            "round_index": 22,
-            "stitch_count": 40,
-            "y_ratio_hint": 0.656,
+            "round_index": 26,
+            "stitch_count": 44,
+            "y_ratio_hint": 0.781,
             "part_aliases": [
               "body"
             ],

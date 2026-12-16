@@ -932,6 +932,7 @@ class CrochetPipeline:
                     "foundation_chains": part.profile.foundation_chains,
                     "joined_rounds": part.profile.joined_rounds,
                     "closed_end": part.profile.closed_end,
+                    "open_vessel": part.profile.open_vessel,
                     "stretch_allowance": part.profile.stretch_allowance,
                     "open_back": open_back,
                     "crotch_join": crotch_join,

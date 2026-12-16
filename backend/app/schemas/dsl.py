@@ -315,7 +315,7 @@ class FreeformSculptSpec(BaseModel):
     )
     stagger_phase: bool = Field(
         default=True,
-        description="True=均匀(even)加减针圈按黄金角跨圈旋转起点，避免加减针叠在同一条竖线上形成棱线/鼓包",
+        description="True=均匀(even)加减针圈沿前后轴镜像成对错峰，奇数余针居中，避免加减针叠在同一条竖线上形成棱线/鼓包",
     )
 
 
@@ -370,6 +370,8 @@ class PartProfile(BaseModel):
     open_arc_span_rad: Optional[float] = Field(default=None, ge=2.82, le=5.82)
     start_stitches: int = Field(default=6, ge=4, le=120)
     closed_end: bool = Field(default=True, description="结尾是否收口")
+    intentional_ruffle: bool = Field(default=False, description="显式声明荷叶边或波浪扩针")
+    open_vessel: bool = Field(default=False, description="末圈为刻意保留的容器开口")
     open_end_diameter_cm: Optional[float] = Field(default=None, description="开口端目标直径(cm)")
     joined_rounds: bool = Field(default=False, description="False=螺旋钩织, True=每圈引拔起立")
     primary_color: str = "奶白色"
@@ -423,6 +425,7 @@ class StitchOperation(BaseModel):
 
 
 class RoundSpec(BaseModel):
+    shaping_zone: Optional[Literal["front", "back"]] = None
     joined_inputs: int = Field(default=0, ge=0, description="Additional live stitches incorporated from branch parts")
     round_num: int = Field(ge=1)
     is_row: bool = False

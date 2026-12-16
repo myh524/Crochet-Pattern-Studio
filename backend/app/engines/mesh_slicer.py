@@ -504,7 +504,7 @@ def _analyze_round_asymmetry(
     amp = max(dev) - min(dev)
     # Directional if the angular spread of growth is both physically noticeable (vs row height / mesh noise)
     # and large compared with the uniform part of the growth.
-    abs_thresh = max(0.10, 0.22 * row_h)
+    abs_thresh = 0.25 * row_h
     is_asym = amp >= abs_thresh and amp >= 0.9 * abs(mean)
 
     def _lobe(sign: float) -> tuple[float, float]:
@@ -745,7 +745,7 @@ def slice_mesh_to_crochet_part(
     coarse_base = coarse_slices[:3]
     coarse_aspect = sum(max(s['width_u_cm'],s['depth_v_cm'])/max(1e-6,min(s['width_u_cm'],s['depth_v_cm'])) for s in coarse_base)/len(coarse_base)
     center_path = sum(math.hypot(b['bcu']-a['bcu'],b['bcv']-a['bcv']) for a,b in zip(coarse_slices,coarse_slices[1:]))
-    transport_reserve = min(6, math.ceil(center_path*(coarse_aspect-1)/row_h)) if coarse_aspect>1.35 and center_path>.1 and closed_start else 0
+    transport_reserve = min(6, math.ceil(center_path*(coarse_aspect-1)/row_h)) if coarse_aspect>1.35 and center_path > row_h / 4 and closed_start else 0
     target_rounds = min(64,target_rounds+transport_reserve)
 
     # Stage B: Sample exact crochet round slices at equal meridional intervals!
@@ -899,22 +899,8 @@ def slice_mesh_to_crochet_part(
         if oval_plan and i<oval_plan['round_count']:
             round_info[-1] = {'asym':0.0}
 
-    # ---- Symmetric-span step quantization: merge consecutive ±1 rounding steps into clean ±2 steps
-    # (and drop +1/-1 jitter) ONLY on rounds whose real growth is uniform. Asymmetric rounds keep exact counts.
-    quant_st: list[int] = [smooth_st[0]]
-    merged_steps = 0
-    for i in range(1, n_sl):
-        t = smooth_st[i]
-        p = quant_st[-1]
-        info = round_info[i]
-        if 0 < i < n_sl - 1 and not (oval_plan and i<oval_plan['round_count']) and info is not None and info["asym"] < 0.5 and abs(t - p) == 1:
-            nxt = smooth_st[i + 1]
-            if (nxt - t) * (t - p) > 0 or nxt == p:
-                quant_st.append(p)
-                merged_steps += 1
-                continue
-        quant_st.append(t)
-
+    # The wall filter already smooths measurement noise. Preserve its integer
+    # samples: combining consecutive unit steps doubles the local slope.
     # Build ProfileStation list with direction-aware placement + automatic bend (V+A / Short Rows)
     stations: list[ProfileStation] = []
     bend_count = 0
@@ -932,7 +918,7 @@ def slice_mesh_to_crochet_part(
 
     for i, sl in enumerate(sampled):
         r_num = i + 1
-        st_target = quant_st[i]
+        st_target = smooth_st[i]
         zone = "even"
         angle_frac: Optional[float] = None
         spread = 0.35
@@ -948,7 +934,7 @@ def slice_mesh_to_crochet_part(
             du = sl["bcu"] - prev_sl["bcu"]
             dv = sl["bcv"] - prev_sl["bcv"]
             shift = math.hypot(du, dv)
-            ds_step = max(0.15, abs(sl["s"] - prev_sl["s"]))
+            ds_step = abs(sl["s"] - prev_sl["s"])
             bend_ratio = shift / max(ds_step, row_h * 0.7)
 
             # Dominant bend direction label from centre drift (exact angle kept separately)
@@ -961,7 +947,7 @@ def slice_mesh_to_crochet_part(
                 bend_dir = "right" if du > 0 else "left"
             drift_frac = (math.atan2(dv, du) / (2.0 * math.pi)) % 1.0 if shift > 1e-6 else None
 
-            st_delta = st_target - quant_st[i - 1]
+            st_delta = st_target - smooth_st[i - 1]
             is_asym = info.get("asym", 0.0) >= 0.5
 
             if st_delta != 0 and is_asym:
@@ -985,15 +971,15 @@ def slice_mesh_to_crochet_part(
             # A true bend moves the whole tube: the far side must recede while the near side advances.
             # A one-sided bulge (snout/belly) also drags the centre but leaves the far side in place,
             # so it is handled purely by the direction-aware placement above, never as a fake bend.
-            bend_tol = max(0.5 * shift, 0.08)
+            bend_tol = max(0.5 * shift, row_h / 5)
             is_true_bend = info.get("min_ds", 0.0) <= -bend_tol and info.get("max_ds", 0.0) >= bend_tol
-            if is_true_bend and bend_ratio >= 0.55 and st_target >= 12 and abs(st_delta) <= 1:
+            if is_true_bend and bend_ratio >= 0.55 and 3 / st_target <= 0.25 and abs(st_delta) / st_target <= 0.10:
                 sr_cnt = 1
                 bend_angle = drift_frac
                 short_row_count += 1
                 note_parts.append(f"检测到急弯({bend_dir}偏移 {shift:.2f}cm)，自动插入局部引返行")
-            elif is_true_bend and bend_ratio >= 0.26 and st_target >= 10 and st_delta == 0:
-                bend_pairs = 2 if (bend_ratio >= 0.42 and st_target >= 14) else 1
+            elif is_true_bend and bend_ratio >= 0.26 and stitch_math.readable_bend_pairs(st_target) and st_delta == 0:
+                bend_pairs = min(1 + int(bend_ratio >= 0.42), stitch_math.readable_bend_pairs(st_target))
                 bend_angle = drift_frac
                 bend_count += 1
                 note_parts.append(f"检测到弯曲/关节({bend_dir}偏移 {shift:.2f}cm)，自动排同圈 V+A")
@@ -1002,7 +988,7 @@ def slice_mesh_to_crochet_part(
             # part of measured drift not accounted for by unilateral radius growth,
             # then spend a discrete, zero-net V/A pair without adding an axial row.
             # This is centroid transport, not a short-row joint or forced mesh shift.
-            if is_asym and shift > .025 and st_target >= 12 and not is_true_bend:
+            if is_asym and shift > row_h / 16 and 3 / st_target <= 0.25 and not is_true_bend:
                 radial_change = abs(sl['perimeter_cm']-prev_sl['perimeter_cm'])/(2*math.pi)
                 fraction = max(0.0, shift-.6*radial_change)/shift
                 residual_u += du*fraction
@@ -1130,8 +1116,7 @@ def slice_mesh_to_crochet_part(
         detected_features.append(f"自动识别 {eccentric_count} 圈非对称鼓出/内收，加减针已按 48 扇区实测方位精准落针")
     if symmetric_shaping_count > 0:
         detected_features.append(
-            f"{symmetric_shaping_count} 圈为均匀涨缩，已按黄金角跨圈错位分布加减针"
-            + (f"（并合并 {merged_steps} 处 ±1 微小毛刺）" if merged_steps else "")
+            f"{symmetric_shaping_count} 圈为均匀涨缩，已沿前后轴镜像错峰分布加减针"
         )
 
     return {
@@ -1170,7 +1155,7 @@ def slice_mesh_to_crochet_part(
             "eccentric_rounds": eccentric_count,
             "asymmetric_rounds": eccentric_count,
             "symmetric_staggered_rounds": symmetric_shaping_count,
-            "merged_micro_steps": merged_steps,
+            "merged_micro_steps": 0,  # legacy fit-report field
             "detected_features": detected_features,
         },
     }

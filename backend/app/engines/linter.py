@@ -232,7 +232,9 @@ def validate_part_rounds(part: PartPattern) -> list[ValidationIssue]:
         if st_in > 0:
             is_pleated_skirt = part.profile.shape == ShapePrimitive.PLEATED_SKIRT
             is_rolled_ribbon = part.profile.shape == ShapePrimitive.ROLLED_RIBBON
-            if is_rolled_ribbon:
+            if part.profile.intentional_ruffle:
+                pass
+            elif is_rolled_ribbon:
                 if st_out > st_in * 1.8:
                     issues.append(
                         ValidationIssue(
@@ -248,7 +250,7 @@ def validate_part_rounds(part: PartPattern) -> list[ValidationIssue]:
                         )
                     )
             elif is_pleated_skirt:
-                if curr.round_num >= 3 and st_out > st_in * 2.5:
+                if st_out > st_in * 2.5:
                     issues.append(
                         ValidationIssue(
                             code="CURVATURE_RUFFLE_RISK",
@@ -262,8 +264,8 @@ def validate_part_rounds(part: PartPattern) -> list[ValidationIssue]:
                             suggestion="请将裙摆单圈放量控制在 2.5 倍以内，或将超大裙摆拆分为两圈逐步放量。",
                         )
                     )
-                elif (curr.round_num >= 3 and st_out > st_in * 2) or (
-                    curr.round_num >= 4 and (st_out - st_in) > max(12, st_in * 0.6)
+                elif (st_out > st_in * 2) or (
+                    idx > 1 and (st_out - st_in) / st_in > 0.6
                 ):
                     issues.append(
                         ValidationIssue(
@@ -278,7 +280,7 @@ def validate_part_rounds(part: PartPattern) -> list[ValidationIssue]:
                             suggestion="该圈为百褶裙/荷叶边裙摆的刻意放量，钩织时注意均匀分配褶皱。",
                         )
                     )
-            elif curr.round_num >= 3 and st_out > st_in * 2:
+            elif st_out > st_in * 2:
                 issues.append(
                     ValidationIssue(
                         code="CURVATURE_RUFFLE_RISK",
@@ -292,8 +294,8 @@ def validate_part_rounds(part: PartPattern) -> list[ValidationIssue]:
                         suggestion="请将大幅加针拆分为多圈平缓过渡，单圈输出针数不应超过输入针数的 2 倍。",
                     )
                 )
-            elif curr.round_num >= 4 and (st_out - st_in) > max(12, st_in * 0.6):
-                limit = max(12, st_in * 0.6)
+            elif idx > 1 and (st_out - st_in) / st_in > 0.6:
+                limit = st_in * 0.6
                 issues.append(
                     ValidationIssue(
                         code="CURVATURE_RUFFLE_RISK",
@@ -313,7 +315,7 @@ def validate_part_rounds(part: PartPattern) -> list[ValidationIssue]:
             is_raglan_sleeve_split = (
                 part.profile.shape == ShapePrimitive.RAGLAN_TOP and has_skip_op
             )
-            if st_in >= 12 and st_out < st_in * 0.45 and not is_raglan_sleeve_split:
+            if st_out / st_in < 0.45 and not curr.is_row and not curr.joined_inputs and not is_raglan_sleeve_split:
                 issues.append(
                     ValidationIssue(
                         code="CURVATURE_PUCKER_RISK",
@@ -919,6 +921,193 @@ def validate_crochet_in(spec: PatternSpec) -> list[ValidationIssue]:
     return issues
 
 
+def _physics_cap_issues(part: PartPattern) -> list[ValidationIssue]:
+    from backend.app.engines.stitch_math import SC_CAP_STEP, closing_cap_start, has_closed_ring_start
+
+    if not part.rounds or part.profile.intentional_ruffle or part.profile.open_arc_span_rad is not None:
+        return []
+    if part.profile.shape in (ShapePrimitive.PLEATED_SKIRT, ShapePrimitive.ROLLED_RIBBON):
+        return []
+    issues = []
+    rounds = part.rounds
+    first, last = rounds[0], rounds[-1]
+    for direction, pole, cap_rounds in (
+        (1, not first.is_row and first.stitches_in_consumed == 0
+         and has_closed_ring_start(part, first.stitches_out), rounds[1:]),
+        (-1, not last.is_row and closing_cap_start(part, [r.stitches_out for r in rounds]) < len(rounds),
+         reversed(rounds[1:])),
+    ):
+        if not pole:
+            continue
+        for offset, rnd in enumerate(cap_rounds):
+            delta = direction * (rnd.stitches_out - rnd.stitches_in_consumed)
+            if rnd.is_row or rnd.joined_inputs or delta < 0:
+                break
+            # Taller stitches and decorative stitch families have different growth rates.
+            runs = [op.op.upper() for op in rnd.operations for _ in range(op.count)] * rnd.repeat_count
+            if not runs or set(runs) - {"X", "SL", "V", "A"}:
+                break
+            # The first expansion may legitimately double a tiny foundation ring.
+            limit = rnd.stitches_in_consumed if direction == 1 and offset == 0 else SC_CAP_STEP
+            # A dense run spanning more than one third of the entire rim
+            # differs from intentional local toe shaping on a wider rim.
+            cluster = max(4, rnd.stitches_in_consumed // 3 + 1)
+            crowded = (direction == 1 and offset > 0
+                       and "V" * cluster in "".join(runs + runs[:cluster - 1]))
+            if delta > limit or crowded:
+                issues.append(ValidationIssue(
+                    code="PHYSICS_CAP_GROWTH", severity=Severity.ERROR, part_id=part.part_id,
+                    round_num=rnd.round_num, message="闭合球冠单圈变径过大或加针连续堆叠。",
+                    suggestion="按约 6 针一圈均匀增长或收拢，将集中加针拆到相邻圈。",
+                ))
+    return issues
+
+
+def _shaping_centers(rnd: RoundSpec) -> list[float]:
+    n = rnd.stitches_in_consumed
+    delta = rnd.stitches_out - n
+    if not n or not delta:
+        return []
+    cursor = 0
+    centers = []
+    for op in rnd.operations * rnd.repeat_count:
+        consumed, produced = STITCH_OP_MATH.get(op.op.upper(), (0, 0))
+        if (produced - consumed) * delta > 0:
+            centers.extend((cursor + (i + 0.5) * consumed) / n for i in range(op.count))
+        cursor += op.count * consumed
+    return centers
+
+
+def _mirrored_centers(centers: list[float], n: int) -> bool:
+    """Accept an odd remainder on either axis within half a stitch."""
+    def paired(values):
+        return all(abs(values[i] + values[-1-i] - 1) <= 1e-8 for i in range(len(values) // 2))
+
+    if len(centers) % 2 == 0:
+        return paired(centers)
+    for i in (len(centers) // 2, 0, len(centers) - 1):
+        f = centers[i]
+        if min(f, abs(f - 0.5), 1 - f) <= 0.5 / n + 1e-8 and paired(centers[:i] + centers[i+1:]):
+            return True
+    return False
+
+
+def _physics_symmetry_issues(part: PartPattern, pair: Optional[PartPattern]) -> list[ValidationIssue]:
+    from backend.app.engines.stitch_math import SAGITTAL_ZONE_FRACTIONS
+
+    issues = []
+    sculpt = part.profile.freeform_sculpt
+    stations = sorted(sculpt.stations, key=lambda station: station.round_index) if sculpt else []
+    peer_rounds = {r.round_num: r for r in pair.rounds} if pair and part.part_id < pair.part_id else {}
+    for rnd in part.rounds:
+        n = rnd.stitches_in_consumed
+        delta = rnd.stitches_out - n
+        if not n or not delta or rnd.is_row or rnd.joined_inputs:
+            continue
+        station = next((s for s in stations if s.round_index >= rnd.round_num), None)
+        zone = rnd.shaping_zone
+        if not zone and station and station.shaping_angle_frac is None and not station.bend_pairs:
+            zone = station.shaping_zone
+        axis = SAGITTAL_ZONE_FRACTIONS.get(zone)
+        uniform = (zone == "even" and station and sculpt.stagger_phase
+                   and not part.profile.intentional_ruffle and abs(station.arch_bias) < 0.20
+                   and all(op.op in {"X", "V" if delta > 0 else "A"} for op in rnd.operations))
+        if axis is None and not uniform:
+            continue
+        centers = _shaping_centers(rnd)
+        if not centers:
+            continue
+        if uniform:
+            off_axis = not _mirrored_centers(centers, n)
+        else:
+            x = sum(math.cos(math.tau * frac) for frac in centers)
+            y = sum(math.sin(math.tau * frac) for frac in centers)
+            center = math.atan2(y, x) / math.tau
+            off_axis = math.hypot(x, y) < 1e-8 or abs((center - axis + 0.5) % 1 - 0.5) > 1 / n
+        if off_axis:
+            issues.append(ValidationIssue(
+                code="PHYSICS_SHAPING_AXIS", severity=Severity.WARNING, part_id=part.part_id,
+                round_num=rnd.round_num, message="塑形针偏离声明的前后轴。",
+                suggestion="将前侧塑形居中于半圈、后侧居中于圈首，左右件沿这条轴镜像。",
+            ))
+        peer = peer_rounds.get(rnd.round_num)
+        if peer and (peer.shaping_zone == zone or uniform):
+            reflected = sorted((1 - frac) % 1 for frac in centers)
+            actual = _shaping_centers(peer)
+            if len(reflected) != len(actual) or any(
+                not math.isclose(a, b, abs_tol=1e-8) for a, b in zip(reflected, actual)
+            ):
+                issues.append(ValidationIssue(
+                    code="PHYSICS_SAGITTAL_MIRROR", severity=Severity.WARNING, part_id=part.part_id,
+                    round_num=rnd.round_num, message=f"与 {pair.part_id} 的塑形针未沿矢状面成对镜像。",
+                    suggestion="以圈首与半圈为镜像轴，翻转左右针位并保留原前后方位。",
+                ))
+    return issues
+
+
+def validate_pattern_physics(spec: PatternSpec) -> list[ValidationIssue]:
+    """Check cap geometry, sagittal shaping, mating ends and merged sleeve rims."""
+    from backend.app.engines.exporter import _cro3d_parse_anchor
+    from backend.app.engines.stitch_math import has_open_mating_rim, sleeve_wrap_delta
+
+    parts = {p.part_id: p for p in spec.parts}
+    issues = []
+    sleeve_groups = {}
+    for part in spec.parts:
+        issues.extend(_physics_cap_issues(part))
+        issues.extend(_physics_symmetry_issues(part, parts.get(part.symmetry_pair)))
+    for step in spec.assembly:
+        child, parent = parts.get(step.source_part_id), parts.get(step.target_part_id)
+        if not child or not child.rounds or not parent or not parent.rounds:
+            continue
+        target, _, _ = _cro3d_parse_anchor(step.target_anchor)
+        source, _, _ = _cro3d_parse_anchor(step.source_anchor)
+        last_parent = parent.rounds[-1].round_num
+        target_round = step.target_round or (target[0] if target else last_parent)
+        if step.anchor_mode == "crochet_in" or step.method == "crochet_in":
+            if step.join_style == "sleeve_wrap" and step.join_stitches:
+                n = child.rounds[0 if step.attach_end == "first" else -1].stitches_out
+                k = step.join_stitches
+                if k > 0.35 * n:
+                    issues.append(ValidationIssue(
+                        code="PHYSICS_SLEEVE_RATIO", severity=Severity.WARNING, part_id=child.part_id,
+                        assembly_step=step.step_num, message=f"袖笼内侧并钩 {k}/{n} 超过 35%。",
+                        suggestion="缩短腋下并钩跨度，留出外臂圆弧。",
+                    ))
+                sleeve_groups.setdefault((parent.part_id, target_round), []).append((n, k, child.quantity))
+            continue
+        if (target_round == last_parent and has_open_mating_rim(child)
+                and step.anchor_mode in (None, "top_to_bottom", "ring_to_ring")):
+            last_child = child.rounds[-1].round_num
+            source_round = source[1] if source else (1 if step.attach_end == "first" else last_child)
+            if step.anchor_mode == "top_to_bottom" or source_round != last_child or step.flip_child is False:
+                issues.append(ValidationIssue(
+                    code="PHYSICS_INVERTED_RIM", severity=Severity.ERROR, part_id=child.part_id,
+                    assembly_step=step.step_num, message="闭合环起端朝内，宽开口端没有套合父件顶圈。",
+                    suggestion="将子件末圈对接父件顶圈，采用 ring_to_ring 和 flip_child=True。",
+                ))
+    for (part_id, r), rims in sleeve_groups.items():
+        parent = parts[part_id]
+        shoulder, wrap = _find_round_by_num(parent, r), _find_round_by_num(parent, r + 1)
+        if shoulder is None or wrap is None:
+            continue
+        delta = sum(sleeve_wrap_delta(n, k) * quantity for n, k, quantity in rims)
+        consumed = sum(k * quantity for _, k, quantity in rims)
+        if (consumed > shoulder.stitches_out or wrap.joined_inputs != delta
+                or wrap.stitches_in_consumed != shoulder.stitches_out + delta):
+            legacy_overlay = (
+                consumed <= shoulder.stitches_out and not wrap.joined_inputs
+                and wrap.stitches_in_consumed == shoulder.stitches_out
+            )
+            issues.append(ValidationIssue(
+                code="PHYSICS_SLEEVE_CONSERVATION",
+                severity=Severity.WARNING if legacy_overlay else Severity.ERROR, part_id=part_id,
+                round_num=r + 1, message=f"绕臂圈应从合并后的 {shoulder.stitches_out + delta} 针开始。",
+                suggestion="扣除身体两侧腋下针，再加回各袖口未参与并钩的外臂针。",
+            ))
+    return issues
+
+
 def validate_pattern(spec: PatternSpec) -> ValidationReport:
     """Run all part-level and assembly-level deterministic checks and build a ValidationReport."""
     issues: list[ValidationIssue] = []
@@ -926,6 +1115,7 @@ def validate_pattern(spec: PatternSpec) -> ValidationReport:
         issues.extend(validate_part_rounds(part))
     issues.extend(validate_assembly(spec))
     issues.extend(validate_crochet_in(spec))
+    issues.extend(validate_pattern_physics(spec))
     issues.extend(validate_part_aspect_ratio(spec))
 
     error_count = sum(1 for issue in issues if issue.severity == Severity.ERROR)
@@ -1004,13 +1194,7 @@ def _get_garment_fit_stitches(part: PartPattern) -> int:
         for idx, r in enumerate(part.rounds):
             if any(op.op.strip().upper() == "SKIP" for op in r.operations):
                 return max(rd.stitches_out for rd in part.rounds[idx:])
-    if (
-        part.profile.shape == ShapePrimitive.PLEATED_SKIRT
-        and (
-            part.profile.start_method.strip().upper() == "CH"
-            or part.rounds[0].stitches_out >= 12
-        )
-    ):
+    if part.profile.shape == ShapePrimitive.PLEATED_SKIRT:
         return part.rounds[0].stitches_out
     return max(r.stitches_out for r in part.rounds)
 
