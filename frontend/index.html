@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Crochet Pattern Studio · 定制图解打版台</title>
-  <link rel="stylesheet" href="/css/studio.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'><circle cx='18' cy='18' r='15' stroke='%23C85A32' stroke-width='2.5' fill='%23F9EAE4'/></svg>" />
+  <link rel="stylesheet" href="/css/studio.css?v=18" />
   <script type="importmap">
     {
       "imports": {
@@ -46,6 +47,9 @@
         <button type="button" class="btn btn-secondary btn-block" id="btn-open-kb">
           <span class="btn-icon">◈</span> 工艺经验库
           <span class="pill-count" id="kb-count-pill">0</span>
+        </button>
+        <button type="button" class="btn btn-accent-soft btn-block" id="btn-open-doll-param-studio">
+          <span class="btn-icon">⚙</span> 素体参数工坊
         </button>
       </div>
 
@@ -276,6 +280,7 @@
           <div id="pattern-lint-header"></div>
           <div class="pattern-split-layout">
             <div class="pattern-main-col">
+              <div id="doll-param-studio-host" class="doll-param-studio-host hidden"></div>
               <div id="tab-pattern-content" class="pattern-view-host"></div>
             </div>
             <aside class="pattern-preview-col">
@@ -367,8 +372,9 @@
   <!-- Exact Script Load Order (Integration Contract with Worker-F) -->
   <script src="/js/api.js?v=15"></script>
   <script src="/js/preview3d.js?v=15"></script>
-  <script type="module" src="/js/preview3d_yarn.js?v=27"></script>
+  <script type="module" src="/js/preview3d_yarn.js?v=28"></script>
   <script src="/js/pattern_view.js?v=15"></script>
-  <script src="/js/app.js?v=16"></script>
+  <script src="/js/app.js?v=17"></script>
+  <script type="module" src="/js/dollParamStudio.js?v=3"></script>
 </body>
 </html>

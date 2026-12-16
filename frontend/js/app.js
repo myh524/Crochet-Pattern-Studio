@@ -2490,6 +2490,16 @@
     openOrder: openOrder,
     switchSubTab: switchSubTab,
     showToast: showToast,
+    getCurrentOrderId: function () {
+      return state.currentOrderId;
+    },
+    getCurrentSpec: function () {
+      return state.currentSpec;
+    },
+    openPatternWorkspaceForStudio: async function () {
+      showOrderDetailView();
+      await switchSubTab("pattern");
+    },
     applyUpdatedSpec: async function (spec) {
       if (!spec) return;
       await loadOrders();

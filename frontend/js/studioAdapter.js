@@ -306,8 +306,33 @@ function mapRole(part) {
   return 'accessory';
 }
 
+const UNSTUFFED_NOTE_RE = /^(?:完全)?(?:不|无需|免)(?:塞棉|填棉|填充)|(?:无需塞棉|无需填棉|完全不塞棉)/;
+
+function extractStuffingNote(part) {
+  if (part && part.stuffing_note) return String(part.stuffing_note).trim();
+  const notes = String(part?.notes || '');
+  const m = notes.match(/塞棉：([^；]+)/);
+  return m ? m[1].trim() : '';
+}
+
+function isUnstuffedNote(note) {
+  const s = String(note || '').trim();
+  if (!s) return false;
+  if (UNSTUFFED_NOTE_RE.test(s)) return true;
+  return s.includes('不塞棉') && !['填充', '填棉', '塞入', '饱满', '1/3', '垫少许'].some((tok) => s.includes(tok));
+}
+
 function mapStuffing(part) {
-  if (part.removable || part.category === 'clothes' || part.shape === 'hair_wig') return 0.14;
+  if (
+    part.removable ||
+    part.category === 'clothes' ||
+    isShoePart(part) ||
+    part.shape === 'hair_wig' ||
+    ['cup', 'open_bottom', 'tube', 'open_arc'].includes(part.mesh_shell_mode) ||
+    isUnstuffedNote(extractStuffingNote(part))
+  ) {
+    return 0.0;
+  }
   if (part.category === 'head') return 0.90;
   if (part.category === 'body') return 0.85;
   if (part.category === 'ear') return 0.22;
@@ -387,44 +412,41 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
     const isRightShoe = sideSuffix === '_R' || part.part_id.includes('right') || part.name.includes('右');
 
     if (isLeftShoe && leftLeg) {
-      return {
-        attachTo: {
-          targetPart: leftLeg.part_id,
-          anchorMode: 'ring_to_ring',
-          targetRound: 1,
-          attachRound: 1,
-          flipChild: false,
-          offsetCm: anchor?.offset_cm ?? -0.18,
-          conformStrength: 0.35,
-        },
+      const attachTo = {
+        targetPart: leftLeg.part_id,
+        anchorMode: 'ring_to_ring',
+        targetRound: 1,
+        attachRound: 1,
+        flipChild: false,
       };
+      if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+      if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+      return { attachTo };
     }
     if (isRightShoe && rightLeg) {
-      return {
-        attachTo: {
-          targetPart: rightLeg.part_id,
-          anchorMode: 'ring_to_ring',
-          targetRound: 1,
-          attachRound: 1,
-          flipChild: false,
-          offsetCm: anchor?.offset_cm ?? -0.18,
-          conformStrength: 0.35,
-        },
+      const attachTo = {
+        targetPart: rightLeg.part_id,
+        anchorMode: 'ring_to_ring',
+        targetRound: 1,
+        attachRound: 1,
+        flipChild: false,
       };
+      if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+      if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+      return { attachTo };
     }
     if (bodyPart && bodyPart.crotch_join) {
-      return {
-        attachTo: {
-          targetPart: bodyPart.part_id,
-          anchorMode: 'ring_to_ring',
-          targetRound: 1,
-          attachRound: childLastRound,
-          flipChild: true,
-          legSlot: isLeftShoe ? 'left' : 'right',
-          offsetCm: anchor?.offset_cm ?? -0.1,
-          conformStrength: 0.55,
-        },
+      const attachTo = {
+        targetPart: bodyPart.part_id,
+        anchorMode: 'ring_to_ring',
+        targetRound: 1,
+        attachRound: childLastRound,
+        flipChild: true,
+        legSlot: isLeftShoe ? 'left' : 'right',
       };
+      if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+      if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+      return { attachTo };
     }
     return {};
   }
@@ -435,36 +457,18 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
     const mountTarget = isHat ? (headPart || targetPart) : (bodyPart || targetPart);
     if (!mountTarget) return {};
 
-    const targetTotalR = Math.max(1, getEffectiveRounds(mountTarget).length);
-    const targetHeightCm = Math.max(2.0, targetTotalR / Math.max(1.0, rowsPerCm));
-
-    let wearOffsetY = anchor?.wear_offset_y;
-    if (wearOffsetY == null) {
-      if (isHat) {
-        wearOffsetY = 0.35;
-      } else if (isLowerGarment(part)) {
-        // Compute waist height below top of body from target_anchor round (default ~45% from bottom)
-        const anchorR = parsedTarget.roundRange ? parsedTarget.roundRange[0] : Math.round(targetTotalR * 0.45);
-        const ratioFromTop = Math.max(0.25, Math.min(0.75, 1.0 - anchorR / targetTotalR));
-        wearOffsetY = Number((-ratioFromTop * targetHeightCm).toFixed(2));
-      } else {
-        // Upper garment / raglan top sits right at shoulders/neck
-        wearOffsetY = -0.15;
-      }
-    }
-
-    const topDown = true;
-    return {
-      garmentConfig: {
-        wearOnPart: mountTarget.part_id,
-        topDown,
-        wearOffsetY,
-        passOverParts: isHat ? [mountTarget.part_id] : [headPart?.part_id || mountTarget.part_id],
-        openingEnd: isHat ? 'last' : 'first',
-        maxStretchFactor: Number(part.stretch_allowance) || 1.2,
-        openBack: Boolean(part.open_back),
-      },
+    const garmentConfig = {
+      wearOnPart: mountTarget.part_id,
+      topDown: true,
+      passOverParts: isHat ? [mountTarget.part_id] : [headPart?.part_id || mountTarget.part_id],
+      openingEnd: isHat ? 'last' : 'first',
+      maxStretchFactor: Number(part.stretch_allowance ?? 1.2),
+      openBack: Boolean(part.open_back),
     };
+    if (anchor?.wear_offset_y != null) {
+      garmentConfig.wearOffsetY = anchor.wear_offset_y;
+    }
+    return { garmentConfig };
   }
 
   // 3. Hair Wig -> crown cap snapped onto head via ring_to_ring (flipped so crown domes over top of head!)
@@ -473,17 +477,16 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
     const targetR = parsedTarget.roundRange && parsedTarget.roundRange[0] > 1
       ? parsedTarget.roundRange[0]
       : Math.max(2, Math.round(headRounds * 0.56));
-    return {
-      attachTo: {
-        targetPart: headPart.part_id,
-        anchorMode: anchor?.anchor_mode || 'ring_to_ring',
-        targetRound: targetR,
-        attachRound: childLastRound,
-        flipChild: anchor?.flip_child !== undefined && anchor?.flip_child !== null ? Boolean(anchor.flip_child) : true,
-        offsetCm: anchor?.offset_cm ?? 0.25,
-        conformStrength: 0.42,
-      },
+    const attachTo = {
+      targetPart: headPart.part_id,
+      anchorMode: anchor?.anchor_mode || 'ring_to_ring',
+      targetRound: targetR,
+      attachRound: childLastRound,
+      flipChild: anchor?.flip_child !== undefined && anchor?.flip_child !== null ? Boolean(anchor.flip_child) : true,
     };
+    if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+    if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+    return { attachTo };
   }
 
   // A ring-start cap mates to the parent at its open rim, with the pole facing out.
@@ -500,29 +503,28 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
     const mateOpenRim = hasOpenMatingRim && attachRound === childLastRound && targetRound === targetLast;
     const crotchRing = part.category === 'limb' && targetRound === 1 && (targetPart.crotch_join || targetPart.branchJoin);
     if (!crotchRing && (anchor?.anchor_mode === 'ring_to_ring' || (!anchor?.anchor_mode && mateOpenRim))) {
-      return {
-        attachTo: {
-          targetPart: targetPart.part_id,
-          anchorMode: 'ring_to_ring',
-          targetRound: Math.max(1, Math.min(targetLast, targetRound)),
-          attachRound: Math.max(1, Math.min(childLastRound, attachRound)),
-          flipChild: typeof anchor?.flip_child === 'boolean' ? anchor.flip_child : mateOpenRim,
-          legSlot: anchor?.leg_slot || undefined,
-          offsetCm: anchor?.offset_cm ?? 0,
-        },
+      const attachTo = {
+        targetPart: targetPart.part_id,
+        anchorMode: 'ring_to_ring',
+        targetRound: Math.max(1, Math.min(targetLast, targetRound)),
+        attachRound: Math.max(1, Math.min(childLastRound, attachRound)),
+        flipChild: typeof anchor?.flip_child === 'boolean' ? anchor.flip_child : mateOpenRim,
       };
+      if (anchor?.leg_slot) attachTo.legSlot = anchor.leg_slot;
+      if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+      if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+      return { attachTo };
     }
   }
 
   // Head with a bottom-up or explicitly authored seam.
   if (part.category === 'head' && bodyPart) {
-    return {
-      attachTo: {
-        targetPart: bodyPart.part_id,
-        anchorMode: anchor?.anchor_mode || 'top_to_bottom',
-        offsetCm: anchor?.offset_cm ?? -0.35,
-      },
+    const attachTo = {
+      targetPart: bodyPart.part_id,
+      anchorMode: anchor?.anchor_mode || 'top_to_bottom',
     };
+    if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+    return { attachTo };
   }
 
   // 5. Legs -> Body (crotchJoin legSlot ring_to_ring OR lower-body ring_to_surface)
@@ -534,18 +536,17 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
     if (parent.crotch_join || anchor?.anchor_mode === 'ring_to_ring') {
       const attachR = parsedSource.roundRange ? parsedSource.roundRange[1] : childLastRound;
       const defaultFlip = attachR <= Math.max(1, Math.floor(childLastRound / 2));
-      return {
-        attachTo: {
-          targetPart: parent.part_id,
-          anchorMode: 'ring_to_ring',
-          targetRound: parsedTarget.roundRange ? parsedTarget.roundRange[0] : 1,
-          attachRound: attachR,
-          flipChild: anchor?.flip_child !== undefined && anchor?.flip_child !== null ? Boolean(anchor.flip_child) : defaultFlip,
-          legSlot,
-          offsetCm: anchor?.offset_cm ?? 0.08,
-          conformStrength: 0.75,
-        },
+      const attachTo = {
+        targetPart: parent.part_id,
+        anchorMode: 'ring_to_ring',
+        targetRound: parsedTarget.roundRange ? parsedTarget.roundRange[0] : 1,
+        attachRound: attachR,
+        flipChild: anchor?.flip_child !== undefined && anchor?.flip_child !== null ? Boolean(anchor.flip_child) : defaultFlip,
+        legSlot,
       };
+      if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+      if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+      return { attachTo };
     }
     const pRounds = Math.max(1, getEffectiveRounds(parent).length);
     const rr = parsedTarget.roundRange || [2, Math.min(4, pRounds)];
@@ -557,51 +558,38 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
       parsedTarget.stitchRange ||
       resolveSemanticZoneToStitchRange(parsedTarget.semanticZone, parent, clampedRR[0]) ||
       inferSymmetricStitchRange(part, parent, clampedRR[0]);
-    const pRot = Array.isArray(parent.rotation_3d) ? parent.rotation_3d : [0, 0, 0];
-    const isHorizParent = Math.abs(Number(pRot[0]) || 0) > 1.0;
-    const isBellyLeg =
-      isHorizParent &&
-      (!parsedTarget.semanticZone ||
-        parsedTarget.semanticZone.includes('belly') ||
-        parsedTarget.semanticZone.includes('leg'));
-    return {
-      attachTo: {
-        targetPart: parent.part_id,
-        anchorMode: 'ring_to_surface',
-        roundRange: clampedRR,
-        stitchRange: sr,
-        semanticZone: parsedTarget.semanticZone || undefined,
-        alignWorldDown: isBellyLeg,
-        attachEnd: 'last',
-        tiltDeg: anchor?.tilt_deg ?? (isBellyLeg ? 0 : -52),
-        rollDeg: anchor?.roll_deg ?? 0,
-        offsetCm: anchor?.offset_cm ?? -0.22,
-      },
+    const attachTo = {
+      targetPart: parent.part_id,
+      anchorMode: 'ring_to_surface',
+      roundRange: clampedRR,
+      stitchRange: sr,
+      attachEnd: 'last',
     };
+    if (parsedTarget.semanticZone) attachTo.semanticZone = parsedTarget.semanticZone;
+    if (anchor?.tilt_deg != null) attachTo.tiltDeg = anchor.tilt_deg;
+    if (anchor?.roll_deg != null) attachTo.rollDeg = anchor.roll_deg;
+    if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+    if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+    return { attachTo };
   }
 
   // 6. Arms / Ears / Tail / Other attached parts -> ring_to_surface on parent with explicit or symmetric anchors!
   if (targetPart) {
     if (anchor?.anchor_mode === 'top_to_bottom') {
-      return {
-        attachTo: {
-          targetPart: targetPart.part_id,
-          anchorMode: 'top_to_bottom',
-          offsetCm: anchor.offset_cm ?? -0.25,
-        },
+      const attachTo = {
+        targetPart: targetPart.part_id,
+        anchorMode: 'top_to_bottom',
       };
+      if (anchor.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+      return { attachTo };
     }
 
     const pRounds = Math.max(1, getEffectiveRounds(targetPart).length);
     let defaultRR = [Math.max(1, pRounds - 3), Math.max(1, pRounds - 2)];
-    let defaultTilt = -36;
     if (part.category === 'ear') {
-      const isDroopy = String(part.name || '').includes('垂');
       defaultRR = [Math.max(2, Math.round(pRounds * 0.68)), Math.max(3, Math.round(pRounds * 0.78))];
-      defaultTilt = isDroopy ? -58 : 16;
     } else if (part.category === 'tail') {
       defaultRR = [3, Math.min(5, pRounds)];
-      defaultTilt = -8;
     }
 
     const rr = parsedTarget.roundRange || defaultRR;
@@ -618,19 +606,19 @@ function compilePartAssembly(part, anchor, partsById, rowsPerCm, sideSuffix = ''
         ? 'first'
         : 'last';
 
-    return {
-      attachTo: {
-        targetPart: targetPart.part_id,
-        anchorMode: 'ring_to_surface',
-        roundRange: clampedRR,
-        stitchRange: sr,
-        semanticZone: parsedTarget.semanticZone || undefined,
-        attachEnd,
-        tiltDeg: anchor?.tilt_deg ?? defaultTilt,
-        rollDeg: anchor?.roll_deg ?? 0,
-        offsetCm: anchor?.offset_cm ?? -0.20,
-      },
+    const attachTo = {
+      targetPart: targetPart.part_id,
+      anchorMode: 'ring_to_surface',
+      roundRange: clampedRR,
+      stitchRange: sr,
+      attachEnd,
     };
+    if (parsedTarget.semanticZone) attachTo.semanticZone = parsedTarget.semanticZone;
+    if (anchor?.tilt_deg != null) attachTo.tiltDeg = anchor.tilt_deg;
+    if (anchor?.roll_deg != null) attachTo.rollDeg = anchor.roll_deg;
+    if (anchor?.offset_cm != null) attachTo.offsetCm = anchor.offset_cm;
+    if (anchor?.conform_strength != null) attachTo.conformStrength = anchor.conform_strength;
+    return { attachTo };
   }
 
   return {};
@@ -645,8 +633,8 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
 
   const g = previewData.gauge || {};
   const cal = Number(g.calibration_factor ?? previewData.calibration_factor ?? 1.0) || 1.0;
-  const stitchesPerCm = Math.max(1.0, Math.min(5.0, (Number(g.stitches_per_cm) || 2.4) * cal));
-  const rowsPerCm = Math.max(1.0, Math.min(5.5, (Number(g.rows_per_cm) || 2.6) * cal));
+  const stitchesPerCm = Math.max(0.5, Math.min(10.0, (Number(g.stitches_per_cm) || 2.4) * cal));
+  const rowsPerCm = Math.max(0.5, Math.min(10.0, (Number(g.rows_per_cm) || 2.6) * cal));
 
   const rawParts = previewData.parts || [];
   const partsById = new Map(rawParts.map((p) => [p.part_id, p]));
@@ -696,7 +684,7 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
       if (part.ovalBase) entry.ovalBase = {...part.ovalBase};
       if (part.branchJoin) entry.branchJoin = {...part.branchJoin, branches: [...part.branchJoin.branches]};
       if (['cup','open_bottom','tube','open_arc'].includes(part.mesh_shell_mode)) {
-        entry.stuffing = .08;
+        entry.stuffing = 0.0;
         entry.role = part.closed_end ? 'body' : part.closed_start ? 'accessory' : 'garment';
       }
       if (part.open_arc_span_rad != null) {
@@ -712,17 +700,16 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
       if (part.shape === 'hair_wig') {
         entry.wrapOverParent = true;
         entry.sphericalWrap = true;
-        entry.stuffing = 0.52; // Keeps wig cap nicely domed like a spherical head cap instead of collapsing flat
       }
       // Detect hybrid cap-to-horseshoe open-arc shells (round cap followed by is_row open rows, e.g. hedgehog quill shell / hood)
       const effR = getEffectiveRounds(part);
       const firstOpenRowIdx = effR.findIndex((rnd, idx) => idx > 1 && Boolean(rnd.is_row) && !(rnd.operations || []).some((op) => String(op.op).toUpperCase() === 'FOLD'));
       if (firstOpenRowIdx > 1 && !effR[0].is_row) {
-        const capSt = Math.max(12, Number(effR[firstOpenRowIdx - 1].stitches_out) || 36);
-        const rowSt = Math.max(6, Number(effR[firstOpenRowIdx].stitches_out) || 24);
-        const frac = Math.max(0.55, Math.min(0.82, rowSt / capSt));
+        const capSt = Math.max(1, Number(effR[firstOpenRowIdx - 1].stitches_out) || 1);
+        const rowSt = Math.max(1, Number(effR[firstOpenRowIdx].stitches_out) || 1);
+        const rad = Math.min(6.2830, (rowSt / capSt) * Math.PI * 2);
         entry.openArcStartRound = firstOpenRowIdx;
-        entry.openArcSpanRad = Number((frac * Math.PI * 2).toFixed(4));
+        entry.openArcSpanRad = Number(rad.toFixed(4));
         entry.wrapOverParent = true;
       }
       if (compiled.garmentConfig) entry.garmentConfig = compiled.garmentConfig;
@@ -773,6 +760,12 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
     code: sw.yarn_code || '',
   }));
 
+  const bodyOrFirst = rawParts.find((p) => p.category === 'body') || rawParts[0] || null;
+  const stretchFactor =
+    bodyOrFirst && Number.isFinite(Number(bodyOrFirst.stretch_allowance))
+      ? Number(Number(bodyOrFirst.stretch_allowance).toFixed(3))
+      : 1.2;
+
   return {
     id: previewData.order_id || 'studio_order',
     name: previewData.title || '定制图解 3D 预览',
@@ -790,14 +783,14 @@ export function convertStudioPreviewToXPBDProject(previewData, options = {}) {
     gauge: {
       stitchesPerCm: Number(stitchesPerCm.toFixed(3)),
       rowsPerCm: Number(rowsPerCm.toFixed(3)),
-      stretchFactor: 1.2,
+      stretchFactor,
     },
     simSettings: {
-      spiralMode: false,
-      spiralShift: 0.45,
+      spiralMode: true,
+      spiralShift: 0.5,
       globalInflation: 1.0,
-      bendingStiffness: 0.35,
-      iterations: 130,
+      bendingStiffness: 0.38,
+      iterations: 160,
     },
     parts: xpbdParts,
   };

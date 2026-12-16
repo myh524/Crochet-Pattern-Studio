@@ -1255,6 +1255,16 @@ import re
 _CRO3D_ROUND_RE = re.compile(r"R(\d+)(?:\s*(?:\.\.|-|~)\s*R?(\d+))?", re.IGNORECASE)
 _CRO3D_STITCH_RE = re.compile(r"st\s*\[?\s*(\d+)(?:\s*(?:\.\.|-|~)\s*(\d+))?\s*\]?", re.IGNORECASE)
 _CRO3D_ZONE_RE = re.compile(r"\[([a-z_]+)\]", re.IGNORECASE)
+_UNSTUFFED_NOTE_RE = re.compile(r"^(?:完全)?(?:不|无需|免)(?:塞棉|填棉|填充)|(?:无需塞棉|无需填棉|完全不塞棉)")
+
+
+def _is_unstuffed_note(note: str | None) -> bool:
+    s = (note or "").strip()
+    if not s:
+        return False
+    if _UNSTUFFED_NOTE_RE.search(s):
+        return True
+    return "不塞棉" in s and not any(tok in s for tok in ("填充", "填棉", "塞入", "饱满", "1/3", "垫少许"))
 
 _HORIZ_ZONE_FRAC: dict[str, float] = {
     "right": 0.0,
@@ -1441,42 +1451,45 @@ def _cro3d_compile_assembly(
         is_left = side_suffix == "_L" or "left" in part.part_id.lower() or "左" in part.name
         is_right = side_suffix == "_R" or "right" in part.part_id.lower() or "右" in part.name
         if is_left and left_leg:
-            return {
-                "attachTo": {
-                    "targetPart": left_leg.part_id,
-                    "anchorMode": "ring_to_ring",
-                    "targetRound": 1,
-                    "attachRound": 1,
-                    "flipChild": False,
-                    "offsetCm": anchor.offset_cm if (anchor and anchor.offset_cm is not None) else -0.18,
-                    "conformStrength": 0.35,
-                }
+            attach = {
+                "targetPart": left_leg.part_id,
+                "anchorMode": "ring_to_ring",
+                "targetRound": 1,
+                "attachRound": 1,
+                "flipChild": False,
             }
+            if anchor and anchor.offset_cm is not None:
+                attach["offsetCm"] = anchor.offset_cm
+            if anchor and anchor.conform_strength is not None:
+                attach["conformStrength"] = anchor.conform_strength
+            return {"attachTo": attach}
         if is_right and right_leg:
-            return {
-                "attachTo": {
-                    "targetPart": right_leg.part_id,
-                    "anchorMode": "ring_to_ring",
-                    "targetRound": 1,
-                    "attachRound": 1,
-                    "flipChild": False,
-                    "offsetCm": anchor.offset_cm if (anchor and anchor.offset_cm is not None) else -0.18,
-                    "conformStrength": 0.35,
-                }
+            attach = {
+                "targetPart": right_leg.part_id,
+                "anchorMode": "ring_to_ring",
+                "targetRound": 1,
+                "attachRound": 1,
+                "flipChild": False,
             }
+            if anchor and anchor.offset_cm is not None:
+                attach["offsetCm"] = anchor.offset_cm
+            if anchor and anchor.conform_strength is not None:
+                attach["conformStrength"] = anchor.conform_strength
+            return {"attachTo": attach}
         if body_part and body_part.profile.joined_tubes:
-            return {
-                "attachTo": {
-                    "targetPart": body_part.part_id,
-                    "anchorMode": "ring_to_ring",
-                    "targetRound": 1,
-                    "attachRound": child_last,
-                    "flipChild": True,
-                    "legSlot": "left" if is_left else "right",
-                    "offsetCm": anchor.offset_cm if (anchor and anchor.offset_cm is not None) else -0.1,
-                    "conformStrength": 0.55,
-                }
+            attach = {
+                "targetPart": body_part.part_id,
+                "anchorMode": "ring_to_ring",
+                "targetRound": 1,
+                "attachRound": child_last,
+                "flipChild": True,
+                "legSlot": "left" if is_left else "right",
             }
+            if anchor and anchor.offset_cm is not None:
+                attach["offsetCm"] = anchor.offset_cm
+            if anchor and anchor.conform_strength is not None:
+                attach["conformStrength"] = anchor.conform_strength
+            return {"attachTo": attach}
         return {}
 
     # 2. Removable garments & hats
@@ -1485,49 +1498,38 @@ def _cro3d_compile_assembly(
         mount = (head_part or target_part) if is_hat else (body_part or target_part)
         if not mount:
             return {}
-        t_rounds = _cro3d_eff_round_count(mount)
-        t_height = max(2.0, t_rounds / max(1.0, rows_per_cm))
-        wear_offset_y = anchor.wear_offset_y if (anchor and anchor.wear_offset_y is not None) else None
-        if wear_offset_y is None:
-            if is_hat:
-                wear_offset_y = 0.35
-            elif _cro3d_is_lower_garment(part):
-                ar = t_rr[0] if t_rr else round(t_rounds * 0.45)
-                ratio_from_top = max(0.25, min(0.75, 1.0 - ar / t_rounds))
-                wear_offset_y = round(-ratio_from_top * t_height, 2)
-            else:
-                wear_offset_y = -0.15
         open_back = bool(
             (part.profile.raglan_top and part.profile.raglan_top.open_back)
             or (part.profile.pleated_skirt and part.profile.pleated_skirt.open_back)
         )
-        return {
-            "garmentConfig": {
-                "wearOnPart": mount.part_id,
-                "topDown": True,
-                "wearOffsetY": wear_offset_y,
-                "passOverParts": [mount.part_id] if is_hat else [head_part.part_id if head_part else mount.part_id],
-                "openingEnd": "last" if is_hat else "first",
-                "maxStretchFactor": part.profile.stretch_allowance,
-                "openBack": open_back,
-            }
+        garment_cfg = {
+            "wearOnPart": mount.part_id,
+            "topDown": True,
+            "passOverParts": [mount.part_id] if is_hat else [head_part.part_id if head_part else mount.part_id],
+            "openingEnd": "last" if is_hat else "first",
+            "maxStretchFactor": part.profile.stretch_allowance,
+            "openBack": open_back,
         }
+        if anchor and anchor.wear_offset_y is not None:
+            garment_cfg["wearOffsetY"] = anchor.wear_offset_y
+        return {"garmentConfig": garment_cfg}
 
     # 3. Hair wig -> head
     if part.profile.shape.value == "hair_wig" and head_part:
         h_rounds = _cro3d_eff_round_count(head_part)
         t_round = t_rr[0] if (t_rr and t_rr[0] > 1) else max(2, round(h_rounds * 0.56))
-        return {
-            "attachTo": {
-                "targetPart": head_part.part_id,
-                "anchorMode": (anchor.anchor_mode if anchor and anchor.anchor_mode else "ring_to_ring"),
-                "targetRound": t_round,
-                "attachRound": child_last,
-                "flipChild": bool(anchor.flip_child) if (anchor and anchor.flip_child is not None) else True,
-                "offsetCm": anchor.offset_cm if (anchor and anchor.offset_cm is not None) else 0.25,
-                "conformStrength": 0.42,
-            }
+        attach = {
+            "targetPart": head_part.part_id,
+            "anchorMode": (anchor.anchor_mode if anchor and anchor.anchor_mode else "ring_to_ring"),
+            "targetRound": t_round,
+            "attachRound": child_last,
+            "flipChild": bool(anchor.flip_child) if (anchor and anchor.flip_child is not None) else True,
         }
+        if anchor and anchor.offset_cm is not None:
+            attach["offsetCm"] = anchor.offset_cm
+        if anchor and anchor.conform_strength is not None:
+            attach["conformStrength"] = anchor.conform_strength
+        return {"attachTo": attach}
 
     # 4. Explicit rim mating, or a closed-ring child whose last rim mates to the parent top.
     from backend.app.engines.stitch_math import has_open_mating_rim
@@ -1541,25 +1543,30 @@ def _cro3d_compile_assembly(
         crotch_ring = (part.category.value == "limb" and target_round == 1 and
                        (target_part.profile.branch_join or target_part.profile.joined_tubes))
         if not crotch_ring and (mode == "ring_to_ring" or (not mode and mate_open_rim)):
-            return {"attachTo": {
+            attach = {
                 "targetPart": target_part.part_id,
                 "anchorMode": "ring_to_ring",
                 "targetRound": max(1, min(target_last, target_round)),
                 "attachRound": max(1, min(child_last, source_round)),
                 "flipChild": anchor.flip_child if anchor and anchor.flip_child is not None else mate_open_rim,
-                "offsetCm": anchor.offset_cm if anchor and anchor.offset_cm is not None else 0,
-                **({"legSlot": anchor.leg_slot} if anchor and anchor.leg_slot else {}),
-            }}
+            }
+            if anchor and anchor.leg_slot:
+                attach["legSlot"] = anchor.leg_slot
+            if anchor and anchor.offset_cm is not None:
+                attach["offsetCm"] = anchor.offset_cm
+            if anchor and anchor.conform_strength is not None:
+                attach["conformStrength"] = anchor.conform_strength
+            return {"attachTo": attach}
 
     # Head with a bottom-up or explicitly authored seam.
     if part.category.value == "head" and body_part:
-        return {
-            "attachTo": {
-                "targetPart": body_part.part_id,
-                "anchorMode": (anchor.anchor_mode if anchor and anchor.anchor_mode else "top_to_bottom"),
-                "offsetCm": anchor.offset_cm if (anchor and anchor.offset_cm is not None) else -0.35,
-            }
+        attach = {
+            "targetPart": body_part.part_id,
+            "anchorMode": (anchor.anchor_mode if anchor and anchor.anchor_mode else "top_to_bottom"),
         }
+        if anchor and anchor.offset_cm is not None:
+            attach["offsetCm"] = anchor.offset_cm
+        return {"attachTo": attach}
 
     # 5. Legs -> body
     pid_lower = part.part_id.lower()
@@ -1569,30 +1576,37 @@ def _cro3d_compile_assembly(
         if parent.profile.joined_tubes or (anchor and anchor.anchor_mode == "ring_to_ring"):
             attach_r = s_rr[1] if s_rr else child_last
             default_flip = attach_r <= max(1, child_last // 2)
-            return {
-                "attachTo": {
-                    "targetPart": parent.part_id,
-                    "anchorMode": "ring_to_ring",
-                    "targetRound": t_rr[0] if t_rr else 1,
-                    "attachRound": attach_r,
-                    "flipChild": bool(anchor.flip_child) if (anchor and anchor.flip_child is not None) else default_flip,
-                    "legSlot": leg_slot,
-                    "offsetCm": anchor.offset_cm if (anchor and anchor.offset_cm is not None) else 0.08,
-                    "conformStrength": 0.75,
-                }
+            attach = {
+                "targetPart": parent.part_id,
+                "anchorMode": "ring_to_ring",
+                "targetRound": t_rr[0] if t_rr else 1,
+                "attachRound": attach_r,
+                "flipChild": bool(anchor.flip_child) if (anchor and anchor.flip_child is not None) else default_flip,
+                "legSlot": leg_slot,
             }
+            if anchor and anchor.offset_cm is not None:
+                attach["offsetCm"] = anchor.offset_cm
+            if anchor and anchor.conform_strength is not None:
+                attach["conformStrength"] = anchor.conform_strength
+            return {"attachTo": attach}
 
-    # 6. Limbs / ears / tail -> ring_to_surface
+    # 6. Limbs / ears / tail -> top_to_bottom or ring_to_surface
     if target_part:
+        if anchor and anchor.anchor_mode == "top_to_bottom":
+            attach = {
+                "targetPart": target_part.part_id,
+                "anchorMode": "top_to_bottom",
+            }
+            if anchor.offset_cm is not None:
+                attach["offsetCm"] = anchor.offset_cm
+            return {"attachTo": attach}
+
         p_rounds = _cro3d_eff_round_count(target_part)
         default_rr = [max(1, p_rounds - 3), max(1, p_rounds - 2)]
-        default_tilt = -36.0
         if part.category.value == "ear":
             default_rr = [max(2, round(p_rounds * 0.68)), max(3, round(p_rounds * 0.78))]
-            default_tilt = -58.0 if "垂" in part.name else 16.0
         elif part.category.value == "tail":
             default_rr = [3, min(5, p_rounds)]
-            default_tilt = -8.0
 
         rr = t_rr or default_rr
         rr = [max(1, min(p_rounds, rr[0])), max(1, min(p_rounds, rr[1]))]
@@ -1614,27 +1628,23 @@ def _cro3d_compile_assembly(
             else:
                 t_sr = [0, span]
         attach_end = "first" if (s_rr and s_rr[0] == 1 and s_rr[1] == 1) else "last"
-        is_horiz_target = abs(float(target_part.profile.rotation_3d[0])) > 1.0
-        is_belly_leg = (
-            part.category.value == "limb"
-            and ("leg" in pid_lower or "腿" in part.name)
-            and is_horiz_target
-            and (not t_zone or "belly" in t_zone or "leg" in t_zone)
-        )
         attach_obj: dict = {
             "targetPart": target_part.part_id,
             "anchorMode": "ring_to_surface",
             "roundRange": rr,
             "stitchRange": t_sr,
             "attachEnd": attach_end,
-            "tiltDeg": anchor.tilt_deg if (anchor and anchor.tilt_deg is not None) else (0.0 if is_belly_leg else default_tilt),
-            "rollDeg": anchor.roll_deg if (anchor and anchor.roll_deg is not None) else 0.0,
-            "offsetCm": anchor.offset_cm if (anchor and anchor.offset_cm is not None) else -0.20,
         }
         if t_zone:
             attach_obj["semanticZone"] = t_zone
-        if is_belly_leg:
-            attach_obj["alignWorldDown"] = True
+        if anchor and anchor.tilt_deg is not None:
+            attach_obj["tiltDeg"] = anchor.tilt_deg
+        if anchor and anchor.roll_deg is not None:
+            attach_obj["rollDeg"] = anchor.roll_deg
+        if anchor and anchor.offset_cm is not None:
+            attach_obj["offsetCm"] = anchor.offset_cm
+        if anchor and anchor.conform_strength is not None:
+            attach_obj["conformStrength"] = anchor.conform_strength
         return {"attachTo": attach_obj}
     return {}
 
@@ -1696,25 +1706,27 @@ def export_cro3d(spec: PatternSpec) -> dict:
             )
         )
         stuffing = (
-            0.52
-            if part.profile.shape.value == "hair_wig"
+            0.0
+            if (
+                role == "garment"
+                or _cro3d_is_shoe(part)
+                or part.profile.shape.value == "hair_wig"
+                or part.profile.mesh_shell_mode in ("cup", "open_bottom", "tube", "open_arc")
+                or _is_unstuffed_note(part.stuffing_note)
+            )
             else (
-                0.14
-                if (role == "garment" or _cro3d_is_shoe(part))
+                0.90
+                if part.category.value == "head"
                 else (
-                    0.90
-                    if part.category.value == "head"
+                    0.85
+                    if part.category.value == "body"
                     else (
-                        0.85
-                        if part.category.value == "body"
+                        0.22
+                        if part.category.value == "ear"
                         else (
-                            0.22
-                            if part.category.value == "ear"
-                            else (
-                                0.72
-                                if part.category.value == "tail"
-                                else (0.50 if part.category.value == "limb" else 0.35)
-                            )
+                            0.72
+                            if part.category.value == "tail"
+                            else (0.50 if part.category.value == "limb" else 0.35)
                         )
                     )
                 )
@@ -1748,7 +1760,7 @@ def export_cro3d(spec: PatternSpec) -> dict:
             if part.profile.oval_chain:
                 entry['ovalBase'] = {'chainCount': part.profile.oval_chain, 'aspectRatio': part.profile.oval_aspect_ratio}
             if part.profile.mesh_shell_mode in ('cup','open_bottom','tube','open_arc'):
-                entry['stuffing'] = .08
+                entry['stuffing'] = 0.0
                 entry['role'] = 'body' if part.profile.closed_end else 'accessory' if part.profile.closed_start else 'garment'
             if part.profile.open_arc_span_rad is not None:
                 entry['openArcStartRound'] = 0
@@ -1772,11 +1784,11 @@ def export_cro3d(spec: PatternSpec) -> dict:
                 entry["sphericalWrap"] = True
             first_open_idx = next((idx for idx, rnd in enumerate(part.rounds) if idx > 1 and rnd.is_row and not any(op.op.upper() == "FOLD" for op in rnd.operations)), -1)
             if first_open_idx > 1 and part.rounds and not part.rounds[0].is_row:
-                cap_st = max(12, part.rounds[first_open_idx - 1].stitches_out)
-                row_st = max(6, part.rounds[first_open_idx].stitches_out)
-                frac = max(0.52, min(0.84, row_st / float(cap_st)))
+                cap_st = max(1, part.rounds[first_open_idx - 1].stitches_out)
+                row_st = max(1, part.rounds[first_open_idx].stitches_out)
+                rad = min(6.2830, (row_st / float(cap_st)) * 6.2831853)
                 entry["openArcStartRound"] = first_open_idx
-                entry["openArcSpanRad"] = round(frac * 6.2831853, 4)
+                entry["openArcSpanRad"] = round(rad, 4)
                 entry["wrapOverParent"] = True
             if "garmentConfig" in compiled:
                 entry["garmentConfig"] = compiled["garmentConfig"]
@@ -1817,6 +1829,9 @@ def export_cro3d(spec: PatternSpec) -> dict:
 
     studio_fit = build_studio_fit_extension(spec)
 
+    body_or_first = next((p for p in spec.parts if p.category.value == "body"), None) or (spec.parts[0] if spec.parts else None)
+    stretch_factor = round(float(body_or_first.profile.stretch_allowance), 3) if body_or_first else 1.2
+
     doc = {
         "$format": "crochet3d",
         "version": "1.0.0",
@@ -1834,14 +1849,14 @@ def export_cro3d(spec: PatternSpec) -> dict:
         "gauge": {
             "stitchesPerCm": round(spec.gauge.stitches_per_cm * cal, 3),
             "rowsPerCm": rows_per_cm,
-            "stretchFactor": 1.2,
+            "stretchFactor": stretch_factor,
         },
         "simulation": {
-            "spiralMode": False,
-            "spiralShift": 0.45,
+            "spiralMode": True,
+            "spiralShift": 0.5,
             "globalInflation": 1.0,
-            "bendingStiffness": 0.35,
-            "iterations": 130,
+            "bendingStiffness": 0.38,
+            "iterations": 160,
         },
         "viewport": {
             "renderMode": "yarn3d",

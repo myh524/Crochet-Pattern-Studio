@@ -231,6 +231,75 @@ def create_app(
         from backend.app.engines.melinda_repro import build_melinda_repro
         return (await pipeline.import_blueprint(build_melinda_repro())).model_dump()
 
+    @app.get("/api/doll-param-studio/presets")
+    async def get_doll_param_studio_presets() -> dict[str, Any]:
+        from backend.app.engines.doll_param_studio import list_studio_presets
+        return list_studio_presets()
+
+    @app.post("/api/doll-param-studio/generate")
+    async def generate_doll_from_param_studio(req_body: dict[str, Any]) -> dict[str, Any]:
+        from pydantic import ValidationError
+        from backend.app.engines.doll_param_studio import (
+            DollParamStudioGenerateRequest,
+            DollParamValidationError,
+            build_custom_anatomical_request,
+        )
+
+        try:
+            gen_req = DollParamStudioGenerateRequest.model_validate(req_body)
+        except ValidationError as exc:
+            err_msgs = []
+            for e in exc.errors():
+                loc = ".".join(str(x) for x in e.get("loc", []))
+                err_msgs.append(f"{loc}: {e.get('msg', '参数格式错误')}" if loc else str(e.get("msg", "参数格式错误")))
+            raise HTTPException(status_code=422, detail="参数格式错误：" + "；".join(err_msgs)) from exc
+
+        target_order_id: Optional[str] = None
+        if gen_req.in_place and gen_req.order_id:
+            if pipeline.repo.get_spec(gen_req.order_id):
+                target_order_id = gen_req.order_id
+
+        try:
+            blueprint_req, effective_params, param_notices = build_custom_anatomical_request(
+                gen_req, order_id=target_order_id
+            )
+        except DollParamValidationError as exc:
+            raise HTTPException(status_code=422, detail=exc.message) from exc
+        except ValueError as exc:
+            raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+        spec = await pipeline.import_blueprint(blueprint_req)
+        proportion_report = compute_body_proportion_report(spec.parts, spec.gauge)
+        val = spec.validation or linter.validate_pattern(spec)
+        by_id = {p.part_id: p for p in spec.parts}
+        eff_rpc = max(0.2, spec.gauge.rows_per_cm * spec.gauge.calibration_factor)
+        est_height_cm = round(
+            (len(by_id["left_leg"].rounds) + len(by_id["body"].rounds) + len(by_id["head"].rounds)) / eff_rpc,
+            2,
+        )
+        total_rounds = sum(len(p.rounds) for p in spec.parts)
+        total_yarn_grams = round(sum(p.estimated_yarn_grams for p in spec.parts), 1)
+
+        return {
+            "order_id": spec.order_id,
+            "version": spec.version,
+            "created_new": target_order_id is None,
+            "effective_params": effective_params,
+            "param_notices": param_notices,
+            "proportion_report": proportion_report,
+            "lint_summary": {
+                "passed": bool(val.passed),
+                "error_count": int(val.error_count),
+                "warning_count": int(val.warning_count),
+                "issues": [iss.model_dump() for iss in val.issues],
+            },
+            "estimated_height_cm": est_height_cm,
+            "total_rounds": total_rounds,
+            "total_yarn_grams": total_yarn_grams,
+            "preview_ready": True,
+            "spec": spec.model_dump(),
+        }
+
     @app.post("/api/orders/import-blueprint")
     async def import_blueprint(req: BlueprintImportRequest) -> dict[str, Any]:
         try:
