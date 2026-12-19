@@ -8,6 +8,19 @@
 
 以 Studio `10132c764767797d09fa9cfc996cb7291c62b084` 为代码基线。另备只读的 crochet-3d-preview `6b5b6d9fa429ed46577dc483351abf570876d141` 检出目录。入口检查 SHA 及 SDK 的 src 和 index.html 工作区差异。前端原生 ESM，服务只将 Three 导入映射指向 Studio 现有文件，保留工坊求解和真实文件入口。无需前端构建或引擎副本。
 
+### 选择复跑方式
+
+纯源码 ZIP 可直接把 baseline 下的拆件和整装文件导入普通工坊。完整流程要读取 Studio 与 SDK 的 Git SHA，需有 .git 的真实检出目录。先在空的父目录获取两仓，SDK 需有对应仓库的读取权限，已有只读检出时直接设置环境变量，不要切换共享工作树。新分支推送后可这样获取。
+
+```powershell
+git clone --single-branch --branch myh524/feat-atlas-uniform-doll-pipeline https://github.com/myh524/Crochet-Pattern-Studio.git atlas-studio
+git clone https://github.com/myh524/Crochet-3D-Preview.git crochet-3d-preview
+git -C crochet-3d-preview switch --detach 6b5b6d9fa429ed46577dc483351abf570876d141
+Set-Location atlas-studio
+git rev-parse --show-toplevel
+git -C ../crochet-3d-preview rev-parse HEAD
+```
+
 从 **Studio 根目录** 执行。以下 PowerShell 假设 SDK 和含已有虚拟环境的 Studio 在相邻目录，路径请按实际位置设置。此处 `python` 是已有 NumPy、Playwright 的工具解释器，已验证 Python 3.12、Chrome 159。Studio 虚拟环境需能导入后端和 uvicorn。不在项目安装额外依赖。若用 Playwright 自带的已安装 Chromium，设置空的 BROWSER_CHANNEL，或把它设为本机存在的通道。
 
 ```powershell
@@ -121,3 +134,14 @@ accept 对每个 ID 检查索引行数、五视图链接、225 张独显图和�
 4. 用两种颈口对照验证通用原生对针接口，逐步移除 legSlot 借用。要求 16 对、逆序连续、零距、头身无互交，并明确是否同网格。
 5. 本实验调整后卷偏加减、根部旋向和分层，复查 portrait_q、背视、下颌距离、发间交叉。若要解决层间接触，再独立评估 SDK 碰撞模块。
 6. 实线先做针密与拉伸试片，再做足底换色、手过袖口、裙腰过胯、腋下缝合、帽口承重及湿定型。记录洗前后围度、装配余量、脚底稳定性，回写针表后重新复导。
+
+
+## 把流程迁到新角色
+
+[长耳兔与斗篷熊对照试验](trials/README.md)从两张独立设计图起步，首版与修订均有原生拆件和整装。复用的是 [普通工坊实导工具](assembled/workshop.py) 和 [网格量测](assembled/measure.py)。角色的针表、版型和装配点分开维护。校服流程不依赖新角色。
+
+1. 冻结图、量尺和前向。先记绝对身高和两个比例，再读最窄接口。椭圆足底沿长轴两头都能延伸，单看长边不能判断脚尖。另比足背 R3 与踝口均心 Z 差、前端针号、双脚最低点和前后差。改支路转角时把相应的局部减针一起转。
+2. 分别记录自由片和穿着片。看前襟至少量首行、扣下、中行、下摆的首末针 X 间距。孔口既要数边界环，也要将穿片中心线和孔缘放在同一截面复查。大孔的长边不能代表可穿厚度。
+3. 逐件核对缝入的支路末圈，每条边应有两侧邻面及跨件 post。分网格颈口既看一一配对，又看循环针序和最大距离。饰片加最近针心距离、双面交叉和关联工序。实导零相交仍可能整片悬空。
+4. 回看所有网格，包括身臂共网格自交。不要以衣身对手臂为零就判合体。试样伸长峰值、超限计数、孔位和视觉方向一起判。保留失败稿。每改一个接口用原文件选择器复导，重拍同机位并复测相邻层。
+5. 校服回归运行前面的 all。颈圈检查已改为从末圈读取针数，提取孔边和逐对求交也共用同一实现。对照 45 / 53 件、完整 parts、身高、肩袖 18 / 25 对相交和美琳达实载，避免把旧限制记成新变化。

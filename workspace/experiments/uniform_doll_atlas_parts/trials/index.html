@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.svg">
+<title>长耳兔和斗篷熊 · 图册试钩记录</title>
+<style>
+body{margin:auto;max-width:1220px;background:#f6f4ed;color:#232d2a;font:16px/1.7 system-ui;padding:0 4vw 8em}
+h1,h2,h3{line-height:1.26;font-weight:650}h1{font-size:clamp(2rem,5vw,3.8rem);margin:.45em 0}
+h2{font-size:2rem}section{border-top:1px solid #babbb2;margin-top:3em;padding-top:1em}
+a{color:#006358;text-underline-offset:4px}nav{display:flex;gap:1em;flex-wrap:wrap;padding:1.3em 0}
+.row,.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5em}
+.row{grid-template-columns:1.2fr 1fr;align-items:center}img{display:block;width:100%;height:auto;background:white;border-radius:10px}
+figure{margin:0}figcaption{padding:.7em 0;color:#425951}
+small,code{overflow-wrap:anywhere}summary{cursor:pointer;padding:.55em 0;font-weight:600;color:#005752}
+details{border-bottom:1px solid #ccc}details[open]{padding-bottom:1em}
+table{width:100%;font-variant-numeric:tabular-nums;border-collapse:collapse;margin:1em 0}
+td,th{text-align:right;border-bottom:1px solid #d6d5ca;padding:.4em}td:first-child,th:first-child{text-align:left}
+pre{background:white;padding:1em;white-space:pre-wrap;word-break:break-word}
+a[download]{display:inline-block;padding:.42em .74em;background:#164d46;color:white;text-decoration:none;border-radius:.4em;margin:.15em .25em .15em 0}
+select{padding:.6em;font:inherit;max-width:100%}
+@media(max-width:700px){.row{grid-template-columns:1fr}.shots{gap:.55em}table{font-size:13px}td,th{padding:.24em}}
+</style>
+<nav><b>56　试样记录</b><a href="#rabbit">长耳兔</a><a href="#bear">斗篷熊</a><a href="README.md">试钩与复跑手册</a><a href="targets/reference-prompts.md">设计提示词</a><a href="workshop">普通工坊</a><a href="verification.json">实导数据</a></nav>
+<h1>从设计图到试钩针表</h1>
+<p>先看设计目标，再对照同机位的真实导入结果。点击图片放大。下载任意单份工程，在普通工坊点「导入」并选择文件。两案均为棉线试样设计，未做实物试钩。</p>
+<main></main>
+<script type="module">
+const cases={
+rabbit:{title:"A　桃心长耳兔 · 19 cm",rev:5,goal:"宽圆头、分开的叶形长耳、桃色耳心和脚底、梨身、球尾与偏侧双穗。",note:"将独立耳心改成耳筒前弧换色，收胯并调整脚背减针。穗顶靠近围圈，耳根、尾球与两穗仍须手缝。工坊面饰显示微笑，实线按手册绣 Y 字嘴。耳筒比目标厚，耳尖突出高度少约 0.64 cm，脚底中心仍有 0.38 cm 前后差。"},
+bear:{title:"B　苔绿斗篷熊 · 22 cm",rev:6,goal:"圆耳透过双孔，浅色面口露眼。斗篷前襟从扣下向下摆打开，露出双掌。",note:"帽后片转开弧往返，耳根穿片连接外侧圆耳，斗篷两边隔行留针。工坊能观察开口，藏针缝合、蘑菇斑点和扣合强度留待实线验证。耳根穿片中心线通过两孔，但穿片厚度和孔的拉伸余量尚未验证。圆耳偏薄，斗篷比目标宽约 1.90 cm。"}}
+const main=document.querySelector('main')
+const img=(path,title)=>'<figure><a href="'+path+'"><img loading="lazy" src="'+path+'" alt="'+title+'"></a><figcaption>'+title+'</figcaption></figure>'
+const pair=(id,r,s,t)=>'<div class="shots">'+img('shots/'+id+0+s,"首版 · "+t)+img('shots/'+id+r+s,"修订 · "+t)+'</div>'
+const link=(id,t)=>'<a download href="baseline/'+id+'.cro3d">'+t+' ↓</a>'
+for(const [id,c] of Object.entries(cases)){
+ const curr=id+c.rev,prev=id+0
+ const sec=document.createElement('section');sec.id=id;main.append(sec)
+ let views=[['_s.webp','侧面'],['_b.webp','背面'],['_q.webp','斜前'],['-face_f.webp','头部'],['-face_s.webp','头侧'],['-neck_f.webp','颈部'],['-neck_q.webp','颈侧'],['-foot_s.webp','足侧'],['-foot_u.webp','足底'],['-flat_f.webp','拆件'],['-ui.png','工坊文件导入']]
+ if(id==='bear')views.push(['-cape_f.webp','斗篷开边'],['-cape_t.webp','斗篷俯视'],['-hood_f.webp','面口'],['-hood_t.webp','双耳孔'],['-roots_q.webp','耳根穿片与帽孔'])
+ else views.push(['-tail_s.webp','球尾与身片'])
+ sec.innerHTML='<h2>'+c.title+'</h2><div class="row">'+img('targets/'+id+'-target.png','设计目标 · ImageGen 原创图')+'<div><h3>'+c.goal+'</h3><p>'+c.note+'</p><p>'+link(prev+'-flat','首版拆件')+link(prev,'首版整装')+'</p><p>'+link(curr+'-flat','修订拆件')+link(curr,'修订整装')+'</p></div></div><h3>普通工坊实导</h3>'+pair(id,c.rev,'_f.webp','正面')+views.map(([s,t])=>'<details><summary>'+t+' · 同机位对比</summary>'+pair(id,c.rev,s,t)+'</details>').join('')+'<h3>针心实测</h3><div class="data">在本机运行 review.py audit 后查看数据。</div><h3>逐圈试钩</h3><p>短针 X，V 同针加一，A 两针并一，K 跳过，CH 锁针，MR 环起。环钩每圈起立 1 锁、引拔齐平，各不算针。往返片两端不合圈，反面行按镜像顺序读。颜色方括号从下一针起生效。选件查看全部圈行。</p><select aria-label="选择针表"></select><div class="plan"></div>'
+}
+const response=await fetch('verification.json')
+const data=response.status===200?(await response.json()).files:{}
+for(const [id,c] of Object.entries(cases)){
+ const el=document.getElementById(id),curr=id+c.rev,prev=id+0
+ if(data[prev]&&data[curr]){
+  const rows=Object.keys({...data[prev].metrics,...data[curr].metrics}).map(key=>{
+    const x=data[prev].metrics[key]
+    let y=data[curr].metrics[key]
+    if(x===undefined)return '<tr><td>'+key+'</td><td>—</td><td>'+y+'</td><td>—</td></tr>'
+    return '<tr><td>'+key+'</td><td>'+x+'</td><td>'+y+'</td><td>'+Number((y-x).toFixed(4))+'</td></tr>'
+  }).join('')
+  el.querySelector('.data').innerHTML='<p>长度用 cm。相交为针心三角面严格穿越对数，伸长为比值。差值为修订减首版。材料筛查线为 1.35。详见手册中的误差和未缝工序。</p><table><thead><tr><th>测项</th><th>首版</th><th>修订</th><th>差值</th></tr></thead><tbody>'+rows+'</tbody></table><details><summary>附件下载与文件复导核对</summary>'+[prev+'-flat',prev,curr+'-flat',curr].map(k=>{let a=data[k];return '<p>'+a.file+' · HTTP '+a.status+' · attachment · '+a.count+' 件 · '+a.stitches+' 针 · '+a.ms+' ms · '+a.errors+' 错误 · '+a.warnings+' 警告<br><small>SHA256 '+a.sha256+'</small></p>'}).join('')+'</details>'
+ }
+ let plans=[]
+ for(const k of [curr,prev]){
+  const f=await (await fetch('baseline/'+k+'.cro3d')).json()
+  for(const part of f.parts)plans.push([k,part])
+ }
+ const select=el.querySelector('select')
+ plans.forEach(([k,p],i)=>select.add(new Option((k===curr?'修订':'首版')+' · '+p.name,i)))
+ select.onchange=()=>{
+  let [k,p]=plans[select.value],n=data[k]?.rows[p.id.slice(3)]
+  let text=p.notes+'\n'+(p.foundationChains?'起锁 '+p.foundationChains+' 针。':'')+'底色 '+p.color+'\n'
+  text+=p.pattern.split('\n').map((r,i)=>r+(n?'　→ '+n[i]+' 针':'')).join('\n')
+  let pre=document.createElement('pre');pre.textContent=text;el.querySelector('.plan').replaceChildren(pre)
+ }
+ select.onchange()
+}
+</script>
+</html>

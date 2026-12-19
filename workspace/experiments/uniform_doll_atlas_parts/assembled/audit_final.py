@@ -1,20 +1,9 @@
+from bench import original,source
 from measure import *
 import itertools
 def armholes(m):
  q=m['parts']['coat'];a=np.array(q['p']).reshape(-1,3)
- e=edges(np.array(q['t']).reshape(-1,3))
- graph={}
- for (i,j),count in e.items():
-  if count==1:
-   graph.setdefault(i,set()).add(j);graph.setdefault(j,set()).add(i)
- components=[]
- while graph:
-  stack=[next(iter(graph))];ids=set()
-  while stack:
-   v=stack.pop()
-   if v not in ids:
-    ids.add(v);stack.extend(graph.pop(v))
-  components.append(list(ids))
+ components=boundaries(q)
  out=[]
  for ids in sorted(components,key=len):
   p=a[ids];center=p.mean(0)
@@ -67,13 +56,7 @@ def measure(name):
   sole=points(m,'shoe_'+side)[:,1]
   result['side'][side]=dict(soleMinY=round(float(sole.min()),8),footMinY=round(float(y),4),sock22_23=span(sock),chinMin=round(float(dist(lock,chin).min()),4),lockHeadMin=round(float(dist(lock,head).min()),4),cuffCenter=np.round(piv(m,'sleeve_'+side,1),4).tolist())
  result['soleDelta']=abs(round(result['side']['l']['soleMinY']-result['side']['r']['soleMinY'],8))
- result['allCrossings']={}
- meshes={k:tri(q) for k,q in m['parts'].items() if 't' in q}
- for x,y in itertools.combinations(meshes,2):
-  a,b=meshes[x],meshes[y]
-  if ((a.max((0,1))<b.min((0,1)))|(b.max((0,1))<a.min((0,1)))).any():continue
-  ij=pairs(a,b)
-  if len(ij):result['allCrossings'][x+' / '+y]=dict(n=len(ij),bandY=span(a[ij[:,0],:,1]))
+ result['allCrossings']=all_crossings(m)
  save(D/'metrics.json',result)
  print({k:v for k,v in result.items() if k not in ['seams','stretch','intersections','allCrossings']})
  print({k:v['n'] for k,v in result['allCrossings'].items()})

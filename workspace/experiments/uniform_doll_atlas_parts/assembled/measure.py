@@ -1,5 +1,5 @@
 """Strict interior segment/triangle crossing count, in unmodified workshop output."""
-from bench import *
+from workshop import *
 from collections import Counter
 def tri(q):
  return np.array(q['p']).reshape(-1,3)[np.array(q['t'],int).reshape(-1,3)]
@@ -35,10 +35,25 @@ def span(a):
 def dist(a,b):return np.linalg.norm(a[:,None]-b[None,:],axis=2)
 def edges(face):
  return Counter(tuple(sorted(e)) for j in range(3) for e in face[:,[j,(j+1)%3]].tolist())
+def boundaries(q):
+ e=edges(np.array(q['t']).reshape(-1,3))
+ graph={}
+ for (i,j),count in e.items():
+  if count==1:
+   graph.setdefault(i,set()).add(j);graph.setdefault(j,set()).add(i)
+ components=[]
+ while graph:
+  stack=[next(iter(graph))];ids=set()
+  while stack:
+   v=stack.pop()
+   if v not in ids:
+    ids.add(v);stack.extend(graph.pop(v))
+  components.append(list(ids))
+ return components
 def neck(m):
- a=points(m,'torso',35);b=points(m,'head',34)
+ a,b=[points(m,k,len(m['parts'][k]['rows'])) for k in ('torso','head')]
  d=dist(a,b);j=d.argmin(1)
- return dict(nearest=span(d.min(1)),pairs=(j+1).tolist(),distinct=len(set(j)),cyclic=bool(np.all((np.roll(j,-1)-j)%16==15) or np.all((np.roll(j,-1)-j)%16==1)))
+ return dict(nearest=span(d.min(1)),pairs=(j+1).tolist(),distinct=len(set(j)),cyclic=bool(np.all((np.roll(j,-1)-j)%len(b)==len(b)-1) or np.all((np.roll(j,-1)-j)%len(b)==1)))
 def seams(m):
  results={'neck':neck(m)}
  for k in ['torso','head']:
@@ -68,6 +83,16 @@ def checks(m):
    out[k+' / '+j]=len(pairs(a,b))
  out['head / torso']=len(pairs(t['head'],t['torso']))
  return out
+def all_crossings(m):
+ import itertools
+ result={}
+ meshes={k:tri(q) for k,q in m['parts'].items() if 't' in q}
+ for x,y in itertools.combinations(meshes,2):
+  a,b=meshes[x],meshes[y]
+  if ((a.max((0,1))<b.min((0,1)))|(b.max((0,1))<a.min((0,1)))).any():continue
+  ij=pairs(a,b)
+  if len(ij):result[x+' / '+y]=dict(n=len(ij),bandY=span(a[ij[:,0],:,1]))
+ return result
 def stretch(m):
  return {k:dict(peak=round(max(max(r['vertical'],r['ring'],r['foundationChain']) for r in q['mat']['rows']),4),over=sum(r['over'] for r in q['mat']['rows']),rows=q['mat']['rows']) for k,q in m['parts'].items() if q.get('mat')}
 if __name__=='__main__':

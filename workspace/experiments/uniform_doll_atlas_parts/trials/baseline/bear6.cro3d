@@ -1,0 +1,440 @@
+{
+ "$format": "crochet3d",
+ "version": "1.0.0",
+ "meta": {
+  "name": "斗篷熊 · 整装 6",
+  "id": "bear60",
+  "description": "按针表翻面或齐平引拔，起立和接头引拔不计。"
+ },
+ "gauge": {
+  "stitchesPerCm": 2.15,
+  "rowsPerCm": 2.37,
+  "stretchFactor": 1.05
+ },
+ "simulation": {
+  "spiralMode": false,
+  "spiralShift": 0,
+  "globalInflation": 1,
+  "bendingStiffness": 0.43,
+  "iterations": 150
+ },
+ "viewport": {
+  "renderMode": "yarn3d",
+  "studioTheme": "light",
+  "flipVertical": false,
+  "showRuler": false,
+  "showAnchors": false,
+  "showFaceDecor": true,
+  "camera": {
+   "position": [
+    0,
+    11,
+    35
+   ],
+   "target": [
+    0,
+    11,
+    0
+   ]
+  }
+ },
+ "faceLandmarks": {
+  "eye_size_mm": 11,
+  "eye_hex": "#281B16",
+  "blush_hex": "#F6A398"
+ },
+ "yarnPalette": [
+  {
+   "key": "c0",
+   "name": "#42231A",
+   "hex": "#42231A"
+  },
+  {
+   "key": "c1",
+   "name": "#556729",
+   "hex": "#556729"
+  },
+  {
+   "key": "c2",
+   "name": "#B86632",
+   "hex": "#B86632"
+  },
+  {
+   "key": "c3",
+   "name": "#D48B29",
+   "hex": "#D48B29"
+  },
+  {
+   "key": "c4",
+   "name": "#FFDCA1",
+   "hex": "#FFDCA1"
+  },
+  {
+   "key": "c5",
+   "name": "#FFE8C9",
+   "hex": "#FFE8C9"
+  }
+ ],
+ "parts": [
+  {
+   "id": "at_torso",
+   "name": "熊身",
+   "role": "body",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0.68,
+   "visible": true,
+   "pattern": "R1: 38X\nR2: 4X, V, 9X, V, 8X, V, 9X, V, 4X\nR3: 5X, V, 9X, V, 10X, V, 9X, V, 5X\nR4: 7X, V, 15X, V, 14X, V, 7X\nR5: 12X, V, 23X, V, 12X\nR6: 25X, V, 25X\nR7: 52X\nR8: 25X, A, 25X\nR9: 25X, A, 24X\nR10: 24X, A, 24X\nR11: 24X, A, 23X\nR12: 23X, A, 23X\nR13: 23X, A, 22X\nR14: 22X, A, 22X\nR15: 22X, A, 21X\nR16: 10X, A, 20X, A, 10X\nR17: 4X, A, 9X, A, 8X, A, 9X, A, 4X\nR18: 9X, A, 17X, A, 8X\nR19: X, A, X, A, X, A, X, A, X, A, 2X, A, X, A, X, A, X, A, X, A, 2X, A, X, A, X, A, X, A, X, A, X\nR20: 2X, A, 5X, A, 5X, A, 4X, A, 5X, A, 2X\nR21: 2X, A, 3X, A, 4X, A, 4X, A, 3X, A, 2X\nR22: X, A, 3X, A, 3X, A, 2X, A, 3X, A, X\nR23: 18X",
+   "notes": "裆底绕双腿各 16 针，桥两面各 3。R18 两侧腋各并 3，下圈起前活口 48。最后填棉留颈。",
+   "branchJoin": {
+    "kind": "crotch_chain",
+    "branches": [
+     "at_leg_r",
+     "at_leg_l"
+    ],
+    "bridgeChains": 3,
+    "bridgeColor": "#B86632",
+    "branchYawDeg": -90
+   }
+  },
+  {
+   "id": "at_leg_l",
+   "name": "左短腿连脚",
+   "role": "limb",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0.71,
+   "visible": true,
+   "pattern": "R1: 16CH\nR2: X, V, 2X, V, X, V, 2X, V, 2X, V, X, V, X\nR3: 2X, V, 5X, V, 4X, V, 5X, V, 2X\nR4: 26X\nR5: 11X, 2A, 11X\nR6: 8X, 4A, 8X\nR7: 8X, 2A, 8X\nR8: 8X, A, 8X\nR9: 8X, A, 7X\nR10: 16X\nR11: 16X",
+   "notes": "中心起 7 锁，两端各 3X，中段两面各 5X，R1 表示整周。轻填，末圈留活口。",
+   "ovalBase": {
+    "chainCount": 7,
+    "aspectRatio": 1.72
+   }
+  },
+  {
+   "id": "at_arm_l",
+   "name": "左臂连爪",
+   "role": "limb",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0.63,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 2V, X, 3V\nR3: X, V, 3X, V, 3X, V, X\nR4: 7X, V, 6X\nR5: 15X\nR6: 15X\nR7: 7X, A, 6X\nR8: 14X\nR9: 6X, A, 6X\nR10: 13X\nR11: 6X, A, 5X\nR12: 12X\nR13: 12X\nR14: 12X\nR15: 12X\nR16: 12X\nR17: 12X\nR18: 12X",
+   "notes": "从掌端向上，少量填棉，腋下留标记。",
+   "attachTo": {
+    "anchorMode": "crochet_in",
+    "targetPart": "at_torso",
+    "targetRound": 18,
+    "semanticZone": "shoulder_left",
+    "joinStyle": "sleeve_wrap",
+    "joinStitches": 3,
+    "tiltDeg": -66,
+    "attachEnd": "last"
+   }
+  },
+  {
+   "id": "at_leg_r",
+   "name": "右短腿连脚",
+   "role": "limb",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0.71,
+   "visible": true,
+   "pattern": "R1: 16CH\nR2: X, V, 2X, V, X, V, 2X, V, 2X, V, X, V, X\nR3: 2X, V, 5X, V, 4X, V, 5X, V, 2X\nR4: 26X\nR5: 11X, 2A, 11X\nR6: 8X, 4A, 8X\nR7: 8X, 2A, 8X\nR8: 8X, A, 8X\nR9: 8X, A, 7X\nR10: 16X\nR11: 16X",
+   "notes": "中心起 7 锁，两端各 3X，中段两面各 5X，R1 表示整周。轻填，末圈留活口。",
+   "ovalBase": {
+    "chainCount": 7,
+    "aspectRatio": 1.72
+   }
+  },
+  {
+   "id": "at_arm_r",
+   "name": "右臂连爪",
+   "role": "limb",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0.63,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 2V, X, 3V\nR3: X, V, 3X, V, 3X, V, X\nR4: 7X, V, 6X\nR5: 15X\nR6: 15X\nR7: 7X, A, 6X\nR8: 14X\nR9: 6X, A, 6X\nR10: 13X\nR11: 6X, A, 5X\nR12: 12X\nR13: 12X\nR14: 12X\nR15: 12X\nR16: 12X\nR17: 12X\nR18: 12X",
+   "notes": "从掌端向上，少量填棉，腋下留标记。",
+   "attachTo": {
+    "anchorMode": "crochet_in",
+    "targetPart": "at_torso",
+    "targetRound": 18,
+    "semanticZone": "shoulder_right",
+    "joinStyle": "sleeve_wrap",
+    "joinStitches": 3,
+    "tiltDeg": -66,
+    "attachEnd": "last"
+   }
+  },
+  {
+   "id": "at_head",
+   "name": "圆头",
+   "role": "body",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0.86,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, X, V, X, V, X, V, X, V, X, V\nR4: X, V, 2X, V, 2X, V, 2X, V, 2X, V, 2X, V, X\nR5: 2X, V, 3X, V, 3X, V, 3X, V, 3X, V, 3X, V, X\nR6: 2X, V, 4X, V, 4X, V, 4X, V, 4X, V, 4X, V, 2X\nR7: 3X, V, 5X, V, 5X, V, 5X, V, 5X, V, 5X, V, 2X\nR8: 3X, V, 6X, V, 6X, V, 6X, V, 6X, V, 6X, V, 3X\nR9: 4X, V, 9X, V, 9X, V, 8X, V, 9X, V, 4X\nR10: 6X, V, 12X, V, 13X, V, 12X, V, 6X\nR11: 9X, V, 18X, V, 18X, V, 9X\nR12: 15X, V, 29X, V, 14X\nR13: 31X, V, 30X\nR14: 63X\nR15: 63X\nR16: 63X\nR17: 63X\nR18: 63X\nR19: 63X\nR20: 63X\nR21: 15X, A, 29X, A, 15X\nR22: 7X, A, 13X, A, 13X, A, 13X, A, 7X\nR23: 5X, A, 9X, A, 10X, A, 9X, A, 9X, A, 5X\nR24: 3X, A, 7X, A, 7X, A, 6X, A, 7X, A, 7X, A, 3X\nR25: 2X, A, 5X, A, 4X, A, 5X, A, 5X, A, 4X, A, 5X, A, 2X\nR26: 2X, A, 3X, A, 4X, A, 4X, A, 3X, A, 4X, A, 3X, A, 2X\nR27: X, A, 3X, A, 2X, A, 3X, A, 3X, A, 2X, A, 3X, A, X\nR28: X, A, X, A, 2X, A, 2X, A, X, A, 2X, A, X, A, X\nR29: 18X",
+   "notes": "顶心环起，向下收颈，先定五官再填棉，逆向逐针对合。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_torso",
+    "targetRound": 23,
+    "attachRound": 29,
+    "flipChild": true,
+    "offsetX": 0,
+    "offsetCm": 0,
+    "offsetZ": 0,
+    "conformStrength": 1,
+    "legSlot": "right"
+   }
+  },
+  {
+   "id": "at_ear_l",
+   "name": "左圆耳",
+   "role": "accessory",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, X, V, 2X, V, X, V, X, V, X",
+   "notes": "圆耳外片环钩，沿下弧缝到耳根片。",
+   "baseOffset": [
+    4.96,
+    19.52,
+    -0.28
+   ],
+   "baseRotation": [
+    -1.5707963267948966,
+    0,
+    0
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_root_l",
+   "name": "左耳根穿片",
+   "role": "accessory",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0,
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: 2X",
+   "notes": "底边贴头，穿过帽孔，顶边接圆耳。",
+   "foundationChains": 2,
+   "openArcSpanRad": 2.827433388230814,
+   "openArcStartRound": 0,
+   "baseOffset": [
+    4.01,
+    18.66,
+    -0.36
+   ],
+   "baseRotation": [
+    0,
+    0,
+    -0.79
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_ear_r",
+   "name": "右圆耳",
+   "role": "accessory",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, X, V, 2X, V, X, V, X, V, X",
+   "notes": "圆耳外片环钩，沿下弧缝到耳根片。",
+   "baseOffset": [
+    -4.96,
+    19.52,
+    -0.28
+   ],
+   "baseRotation": [
+    -1.5707963267948966,
+    0,
+    0
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_root_r",
+   "name": "右耳根穿片",
+   "role": "accessory",
+   "color": "#B86632",
+   "mode": "joined",
+   "stuffing": 0,
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: 2X",
+   "notes": "底边贴头，穿过帽孔，顶边接圆耳。",
+   "foundationChains": 2,
+   "openArcSpanRad": 2.827433388230814,
+   "openArcStartRound": 0,
+   "baseOffset": [
+    -3.775,
+    19.015,
+    -0.33
+   ],
+   "baseRotation": [
+    0,
+    0,
+    0.79
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_muzzle",
+   "name": "象牙口鼻",
+   "role": "accessory",
+   "color": "#FFE8C9",
+   "mode": "joined",
+   "stuffing": 0.49,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, X, V, 2X, V, X, V, X, V, X\nR4: 2X, V, 5X, V, 5X, V, 2X\nR5: 20X",
+   "notes": "浅填，沿缘贴缝在头前。",
+   "wrapOverParent": true,
+   "garmentConfig": {
+    "wearOnPart": "at_head"
+   },
+   "baseOffset": [
+    0,
+    13.55,
+    5.12
+   ],
+   "baseRotation": [
+    -1.5707963267948966,
+    0,
+    0
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_nose",
+   "name": "鼻尖",
+   "role": "accessory",
+   "color": "#42231A",
+   "mode": "joined",
+   "stuffing": 0.3,
+   "visible": true,
+   "pattern": "R1: MR 5X\nR2: V, X, V, X, V\nR3: 3X, A, 3X",
+   "notes": "绣纵线和嘴角。",
+   "baseOffset": [
+    0,
+    15.02,
+    6.29
+   ],
+   "baseRotation": [
+    -1.5707963267948966,
+    0,
+    0
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_hood",
+   "name": "开颈兜帽",
+   "role": "accessory",
+   "color": "#556729",
+   "mode": "joined",
+   "stuffing": 0,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, X, V, X, V, X, V, X, V, X, V\nR4: X, V, 2X, V, 2X, V, 2X, V, 2X, V, 2X, V, X\nR5: 2X, V, 3X, V, 3X, V, 3X, V, 3X, V, 3X, V, X\nR6: 2X, V, 4X, V, 4X, V, 4X, V, 4X, V, 4X, V, 2X\nR7: 3X, V, 5X, V, 5X, V, 5X, V, 5X, V, 5X, V, 2X\nR8: 3X, V, 6X, V, 6X, V, 6X, V, 6X, V, 6X, V, 3X\nR9: 4X, V, 7X, V, 7X, V, 7X, V, 7X, V, 7X, V, 3X\nR10: 4X, V, 8X, V, 8X, V, 8X, V, 8X, V, 8X, V, 4X\nR11: 7X, V, 14X, V, 14X, V, 14X, V, 7X\nR12: 16X, V, 31X, V, 15X\nR13: K5, 56X, K5\nR14: 56X\nR15: 56X\nR16: 56X\nR17: 56X\nR18: 56X\nR19: 56X\nR20: 56X\nR21: 56X\nR22: 14X, K9, 9CH, 10X, K9, 9CH, 14X\nR23: 56X\nR24: 56X\nR25: 27X, A, 27X\nR26: 27X, A, 26X\nR27: 26X, A, 26X\nR28: 12X, A, 25X, A, 12X\nR29: 12X, A, 23X, A, 12X\nR30: [#FFDCA1] 11X, A, 23X, A, 11X",
+   "notes": "从后脑向前，R13 起留颈口往返，末圈燕麦色。",
+   "openArcStartRound": 12,
+   "openArcSpanRad": 5.183627878423159,
+   "wrapOverParent": true,
+   "sphericalWrap": true,
+   "garmentConfig": {
+    "wearOnPart": "at_head"
+   },
+   "baseOffset": [
+    0,
+    12.17,
+    -0.62
+   ],
+   "baseRotation": [
+    1.5707963267948966,
+    0,
+    3.141592653589793
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_cape",
+   "name": "开边短斗篷",
+   "role": "garment",
+   "color": "#556729",
+   "mode": "joined",
+   "stuffing": 0,
+   "visible": true,
+   "pattern": "R1: 32X\nR2: [#FFDCA1] X, [#556729] X, V, X, X, X, V, X, X, X, V, X, X, X, V, X, X, X, V, X, X, X, V, X, X, X, V, X, X, X, V, [#FFDCA1] X\nR3: [#FFDCA1] X, [#556729] X, V, X, X, X, X, V, X, X, X, X, V, X, X, X, X, V, X, X, X, X, V, X, X, X, X, V, X, X, X, X, V, X, X, X, X, V, X, [#FFDCA1] X\nR4: [#FFDCA1] X, [#556729] X, X, V, X, X, X, X, X, V, X, X, X, X, X, V, X, X, X, X, X, V, X, X, X, X, X, V, X, X, X, X, X, V, X, X, X, X, X, V, X, X, X, X, X, V, X, [#FFDCA1] X\nR5: [#FFDCA1] X, [#556729] X, X, V, X, X, X, X, X, X, V, X, X, X, X, X, X, V, X, X, X, X, X, X, V, X, X, X, X, X, X, V, X, X, X, X, X, X, V, X, X, X, X, X, X, V, X, X, X, X, X, X, V, X, X, [#FFDCA1] X\nR6: [#FFDCA1] X, [#556729] X, X, X, V, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, V, X, X, X, [#FFDCA1] X\nR7: [#FFDCA1] X, [#556729] X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, [#FFDCA1] X\nR8: [#FFDCA1] X, [#556729] X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, [#FFDCA1] X\nR9: K, [#FFDCA1] X, [#556729] X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, [#FFDCA1] X, K\nR10: [#FFDCA1] X, [#556729] X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, [#FFDCA1] X\nR11: K, [#FFDCA1] X, [#556729] X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, [#FFDCA1] X, K\nR12: [#FFDCA1] X, [#556729] X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, [#FFDCA1] X\nR13: K, [#FFDCA1] X, [#556729] X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, [#FFDCA1] X, K\nR14: [#FFDCA1] X, [#556729] X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, [#FFDCA1] X\nR15: K, [#FFDCA1] X, [#556729] X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, X, V, X, X, X, X, X, X, X, X, X, X, [#FFDCA1] X, K\nR16: [#FFDCA1] 24X, V, 47X, V, 23X",
+   "notes": "颈口起锁，逐行翻面，两端不引拔。下摆和两侧燕麦色。",
+   "openArcSpanRad": 5.717698629533424,
+   "garmentConfig": {
+    "topDown": true,
+    "wearOnPart": "at_torso",
+    "wearOffsetY": 0.12,
+    "maxStretchFactor": 1.35
+   },
+   "foundationChains": 32,
+   "openArcStartRound": 0
+  },
+  {
+   "id": "at_stem",
+   "name": "蘑菇柄",
+   "role": "accessory",
+   "color": "#FFDCA1",
+   "mode": "joined",
+   "stuffing": 0.4,
+   "visible": true,
+   "pattern": "R1: MR 5X\nR2: 2X, V, 2X\nR3: 6X\nR4: 6X",
+   "notes": "底起，固定在菌盖内。",
+   "baseOffset": [
+    0,
+    10.32,
+    4.08
+   ],
+   "baseRotation": [
+    0,
+    0,
+    0
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_button",
+   "name": "蘑菇盖扣",
+   "role": "accessory",
+   "color": "#D48B29",
+   "mode": "joined",
+   "stuffing": 0.35,
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: 3X, V, 5X, V, 2X\nR4: 14X",
+   "notes": "顶心起，浅色小点另绣。",
+   "baseOffset": [
+    0,
+    11.4,
+    4.34
+   ],
+   "baseRotation": [
+    3.141592653589793,
+    0,
+    0
+   ],
+   "alignBottomToY": true
+  }
+ ],
+ "stats": {
+  "partCount": 16,
+  "totalStitches": 6013,
+  "dimensionsCm": {
+   "height": 22.51,
+   "width": 15.43,
+   "depth": 13.52
+  }
+ }
+}
