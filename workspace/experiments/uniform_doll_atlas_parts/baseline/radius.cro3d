@@ -1,0 +1,228 @@
+{
+ "$format": "crochet3d",
+ "version": "1.0.0",
+ "meta": {
+  "id": "atlas56sewn",
+  "name": "校服娃娃 · 整装试样",
+  "author": "Astra · 56",
+  "description": "由原 45 件组装，首锁及圈末引拔不计针，详见各片 notes。",
+  "tags": [
+   "校服",
+   "拆件"
+  ],
+  "createdAt": "2026-12-18T06:00:00Z",
+  "updatedAt": "2026-12-18T06:00:00Z",
+  "exportedBy": "Atlas • Crochet3D 1.0.0"
+ },
+ "yarnPalette": [
+  {
+   "key": "c0",
+   "name": "桃肤",
+   "hex": "#F3BA92"
+  },
+  {
+   "key": "c1",
+   "name": "豆沙棕",
+   "hex": "#924D57"
+  },
+  {
+   "key": "c2",
+   "name": "浅樱粉",
+   "hex": "#F3ABAE"
+  },
+  {
+   "key": "c3",
+   "name": "乳白",
+   "hex": "#FFF8E9"
+  },
+  {
+   "key": "c4",
+   "name": "松石绿",
+   "hex": "#318058"
+  },
+  {
+   "key": "c5",
+   "name": "麦米",
+   "hex": "#DBAD7D"
+  },
+  {
+   "key": "c6",
+   "name": "蓝灰",
+   "hex": "#596E99"
+  },
+  {
+   "key": "c7",
+   "name": "酒红",
+   "hex": "#963B44"
+  },
+  {
+   "key": "c8",
+   "name": "深咖",
+   "hex": "#4F2B23"
+  },
+  {
+   "key": "c9",
+   "name": "深松绿",
+   "hex": "#244735"
+  }
+ ],
+ "gauge": {
+  "stitchesPerCm": 2.84,
+  "rowsPerCm": 3.08,
+  "stretchFactor": 1.05
+ },
+ "simulation": {
+  "spiralMode": false,
+  "spiralShift": 0,
+  "globalInflation": 1,
+  "bendingStiffness": 0.43,
+  "iterations": 150
+ },
+ "viewport": {
+  "renderMode": "yarn3d",
+  "studioTheme": "light",
+  "flipVertical": false,
+  "showRuler": false,
+  "showAnchors": false,
+  "showFaceDecor": true,
+  "camera": {
+   "position": [
+    0,
+    15,
+    47
+   ],
+   "target": [
+    0,
+    15,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "at_torso",
+   "name": "躯干与短颈",
+   "role": "body",
+   "color": "#F3BA92",
+   "stuffing": 0.54,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 44X\nR2: 44X\nR3: 44X\nR4: 44X\nR5: 44X\nR6: 44X\nR7: 13X, A, 29X\nR8: 31X, A, 10X\nR9: 6X, A, 19X, A, 13X\nR10: 14X, A, 18X, A, 4X\nR11: 5X, A, 17X, A, 12X\nR12: 12X, A, 16X, A, 4X\nR13: 10X, A, 22X\nR14: 33X\nR15: 33X\nR16: 33X\nR17: 33X\nR18: 24X, V, 8X\nR19: 5X, V, 16X, V, 11X\nR20: 13X, V, 17X, V, 4X\nR21: 6X, V, 18X, V, 12X\nR22: 30X, V, 9X\nR23: 41X\nR24: 41X\nR25: 8X, A, 16X, A, 15X, A, 8X\nR26: 4X, A, 8X, A, 8X, A, 8X, A, 8X, A, 4X\nR27: 3X, A, 5X, A, 6X, A, 5X, A, 6X, A, 5X, A, 3X\nR28: 2X, A, 5X, A, 4X, A, 5X, A, 4X, A, 5X, A, 2X\nR29: X, A, 3X, A, 3X, A, 3X, A, 2X, A, 3X, A, 3X, A, X\nR30: X, A, 3X, A, 2X, A, 2X, A, 3X, A, 2X, A, X\nR31: 2X, A, 3X, A, 3X, A, 3X, A, X\nR32: 16X\nR33: 16X\nR34: 16X\nR35: 16X",
+   "notes": "R1 绕右腿 18、裆桥 4 锁、左腿 18、裆桥背面 4 针，共 44。R24 两侧各并腋下 4 针，R25 沿剩余胸背及外臂钩。R35 留 16 针对头末圈。",
+   "branchJoin": {
+    "kind": "crotch_chain",
+    "branches": [
+     "at_leg_r",
+     "at_leg_l"
+    ],
+    "bridgeChains": 4,
+    "branchYawDeg": 90,
+    "bridgeColor": "#F3BA92"
+   }
+  },
+  {
+   "id": "at_leg_r",
+   "name": "右腿脚 · 松绿换肤色",
+   "role": "limb",
+   "color": "#244735",
+   "stuffing": 0.72,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 16CH\nR2: 2V, 5X, 3V, 5X, V\nR3: V, 8X, V, 2X, V, 8X, V\nR4: BLO 26SL\nR5: 26X\nR6: 26X\nR7: A, 22X, A\nR8: 2A, 18X, A\nR9: A, 15X, 2A\nR10: A, 14X, A\nR11: A, 12X, A\nR12: 14X\nR13: 14X\nR14: 14X\nR15: 14X\nR16: 10X, V, 3X\nR17: 15X\nR18: 15X\nR19: 15X\nR20: 11X, V, 3X\nR21: 16X\nR22: 16X\nR23: [#F3BA92] 16X\nR24: 16X\nR25: 16X\nR26: 16X\nR27: 16X\nR28: 12X, V, 3X\nR29: 17X\nR30: 17X\nR31: 17T\nR32: 17X\nR33: 17X\nR34: 17X\nR35: 5X, V, 11X\nR36: 18X\nR37: 18X\nR38: 18X\nR39: 18X\nR40: 18X",
+   "ovalBase": {
+    "chainCount": 7,
+    "aspectRatio": 1.95
+   },
+   "notes": "足底起 7 锁另起 1，在首尾各 3X、中段两面各 5X。R1 记整周 16 针，标记趾尖为圈首。R4 挑后半针松引拔一周立边（26 引拔计针），R7–11 趾端集中减。R22 末引拔带入肤色，R23 起连钩，R31 中长针补高度。全程同线径，边填边向上，留 18 针腿口。"
+  },
+  {
+   "id": "at_leg_l",
+   "name": "左腿脚 · 松绿换肤色",
+   "role": "limb",
+   "color": "#244735",
+   "stuffing": 0.72,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 16CH\nR2: 2V, 5X, 3V, 5X, V\nR3: V, 8X, V, 2X, V, 8X, V\nR4: BLO 26SL\nR5: 26X\nR6: 26X\nR7: A, 22X, A\nR8: 2A, 18X, A\nR9: A, 15X, 2A\nR10: A, 14X, A\nR11: A, 12X, A\nR12: 14X\nR13: 14X\nR14: 14X\nR15: 14X\nR16: 10X, V, 3X\nR17: 15X\nR18: 15X\nR19: 15X\nR20: 11X, V, 3X\nR21: 16X\nR22: 16X\nR23: [#F3BA92] 16X\nR24: 16X\nR25: 16X\nR26: 16X\nR27: 16X\nR28: 12X, V, 3X\nR29: 17X\nR30: 17X\nR31: 17T\nR32: 17X\nR33: 17X\nR34: 17X\nR35: 5X, V, 11X\nR36: 18X\nR37: 18X\nR38: 18X\nR39: 18X\nR40: 18X",
+   "ovalBase": {
+    "chainCount": 7,
+    "aspectRatio": 1.95
+   },
+   "notes": "足底起 7 锁另起 1，在首尾各 3X、中段两面各 5X。R1 记整周 16 针，标记趾尖为圈首。R4 挑后半针松引拔一周立边（26 引拔计针），R7–11 趾端集中减。R22 末引拔带入肤色，R23 起连钩，R31 中长针补高度。全程同线径，边填边向上，留 18 针腿口。"
+  },
+  {
+   "id": "at_arm_r",
+   "name": "右臂与手",
+   "role": "limb",
+   "color": "#F3BA92",
+   "stuffing": 0.62,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, 3X, V, 3X, V, 2X\nR4: 11X, V, 3X\nR5: 16X\nR6: 11X, A, 3X\nR7: 2X, A, 5X, A, 4X\nR8: 9X, A, 2X\nR9: 12X\nR10: 12X\nR11: 12X\nR12: 12X\nR13: 12X\nR14: 12X\nR15: 12X\nR16: 12X\nR17: 3X, V, 8X\nR18: 13X\nR19: 13X\nR20: 13X\nR21: 13X\nR22: 13X\nR23: 13X\nR24: 13X\nR25: 4X, V, 8X\nR26: 14X\nR27: 14X\nR28: 14X\nR29: 14X\nR30: 14X\nR31: 14X\nR32: 14X",
+   "notes": "手向肩，末圈 14 针。依身片 R24–25 记号扣并接，留出腋下。",
+   "attachTo": {
+    "anchorMode": "crochet_in",
+    "targetPart": "at_torso",
+    "semanticZone": "shoulder_right",
+    "joinStyle": "sleeve_wrap",
+    "joinStitches": 4,
+    "targetRound": 24,
+    "tiltDeg": -68,
+    "attachEnd": "last"
+   }
+  },
+  {
+   "id": "at_arm_l",
+   "name": "左臂与手",
+   "role": "limb",
+   "color": "#F3BA92",
+   "stuffing": 0.62,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, 3X, V, 3X, V, 2X\nR4: 11X, V, 3X\nR5: 16X\nR6: 11X, A, 3X\nR7: 2X, A, 5X, A, 4X\nR8: 9X, A, 2X\nR9: 12X\nR10: 12X\nR11: 12X\nR12: 12X\nR13: 12X\nR14: 12X\nR15: 12X\nR16: 12X\nR17: 3X, V, 8X\nR18: 13X\nR19: 13X\nR20: 13X\nR21: 13X\nR22: 13X\nR23: 13X\nR24: 13X\nR25: 4X, V, 8X\nR26: 14X\nR27: 14X\nR28: 14X\nR29: 14X\nR30: 14X\nR31: 14X\nR32: 14X",
+   "notes": "手向肩，末圈 14 针。依身片 R24–25 记号扣并接，留出腋下。",
+   "attachTo": {
+    "anchorMode": "crochet_in",
+    "targetPart": "at_torso",
+    "semanticZone": "shoulder_left",
+    "joinStyle": "sleeve_wrap",
+    "joinStitches": 4,
+    "targetRound": 24,
+    "tiltDeg": -68,
+    "attachEnd": "last"
+   }
+  },
+  {
+   "id": "at_head",
+   "name": "头部 · 圆颊",
+   "role": "body",
+   "color": "#F3BA92",
+   "stuffing": 0.88,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: V, X, V, X, V, X, V, X, V, X, V, X\nR4: 2X, V, 2X, V, 2X, V, 2X, V, 2X, V, 2X, V\nR5: X, V, 3X, V, 3X, V, 3X, V, 3X, V, 3X, V, 2X\nR6: 3X, V, 4X, V, 4X, V, 4X, V, 4X, V, 4X, V, X\nR7: X, V, 5X, V, 5X, V, 5X, V, 5X, V, 5X, V, 4X\nR8: 5X, V, 6X, V, 6X, V, 6X, V, 6X, V, 6X, V, X\nR9: 3X, V, 8X, V, 9X, V, 8X, V, 9X, V, 6X\nR10: 9X, V, 13X, V, 12X, V, 12X, V, 3X\nR11: 6X, V, 18X, V, 18X, V, 12X\nR12: 22X, V, 29X, V, 7X\nR13: 9X, V, 30X, V, 21X\nR14: 48X, V, 15X\nR15: 65X\nR16: 65X\nR17: 65X\nR18: 65X\nR19: 10X, V, 31X, V, 22X\nR20: 67X\nR21: 67X\nR22: 67X\nR23: 67X\nR24: 49X, A, 16X\nR25: 10X, A, 31X, A, 21X\nR26: 15X, A, 19X, A, 19X, A, 5X\nR27: 4X, A, 13X, A, 14X, A, 13X, A, 9X\nR28: 7X, A, 10X, A, 9X, A, 10X, A, 9X, A, 2X\nR29: 3X, A, 8X, A, 8X, A, 9X, A, 8X, A, 6X\nR30: 6X, A, 7X, A, 8X, A, 7X, A, 7X, A, 2X\nR31: X, A, 5X, A, 5X, A, 5X, A, 5X, A, 5X, A, 4X\nR32: 3X, A, 4X, A, 4X, A, 4X, A, 4X, A, 4X, A, X\nR33: X, A, 2X, A, 2X, A, 2X, A, 3X, A, 2X, A, 2X, A, 2X\nR34: X, A, 2X, A, X, A, X, A, X, A, 2X, A, X, A",
+   "notes": "头顶至下颌，R34 留 16 针，对齐颈部 R35，顺周每针一对回缝。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_torso",
+    "targetRound": 35,
+    "attachRound": 34,
+    "flipChild": true,
+    "offsetX": 0,
+    "offsetCm": 0,
+    "offsetZ": 0,
+    "conformStrength": 1.0
+   }
+  }
+ ],
+ "faceLandmarks": {
+  "eye_size_mm": 14.4,
+  "eye_hex": "#411930",
+  "blush_hex": "#f27e80",
+  "eye_round_range": [
+   17,
+   21
+  ],
+  "eye_spacing_stitches": 10
+ }
+}

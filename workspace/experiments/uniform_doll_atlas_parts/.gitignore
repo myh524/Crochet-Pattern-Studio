@@ -1,0 +1,12 @@
+/atlas.cro3d
+/report.json
+/verify.json
+/shots/
+/assembled/control/
+/assembled/shots/
+/assembled/tmp/
+/assembled/*.json
+/assembled/*.cro3d
+/result.json
+__pycache__/
+/ref/

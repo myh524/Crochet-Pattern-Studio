@@ -1,0 +1,1441 @@
+{
+ "$format": "crochet3d",
+ "version": "1.0.0",
+ "meta": {
+  "id": "atlas56sewn",
+  "name": "校服娃娃 · 整装试样",
+  "author": "Astra · 56",
+  "description": "由原 45 件组装，首锁及圈末引拔不计针，详见各片 notes。",
+  "tags": [
+   "校服",
+   "整装",
+   "实导"
+  ],
+  "createdAt": "2026-12-18T06:00:00Z",
+  "updatedAt": "2026-12-20T00:00:00+08:00",
+  "exportedBy": "Atlas • Crochet3D 1.0.0"
+ },
+ "yarnPalette": [
+  {
+   "key": "c0",
+   "name": "桃肤",
+   "hex": "#F3BA92"
+  },
+  {
+   "key": "c1",
+   "name": "豆沙棕",
+   "hex": "#924D57"
+  },
+  {
+   "key": "c2",
+   "name": "浅樱粉",
+   "hex": "#F3ABAE"
+  },
+  {
+   "key": "c3",
+   "name": "乳白",
+   "hex": "#FFF8E9"
+  },
+  {
+   "key": "c4",
+   "name": "松石绿",
+   "hex": "#318058"
+  },
+  {
+   "key": "c5",
+   "name": "麦米",
+   "hex": "#DBAD7D"
+  },
+  {
+   "key": "c6",
+   "name": "蓝灰",
+   "hex": "#596E99"
+  },
+  {
+   "key": "c7",
+   "name": "酒红",
+   "hex": "#963B44"
+  },
+  {
+   "key": "c8",
+   "name": "深咖",
+   "hex": "#4F2B23"
+  },
+  {
+   "key": "c9",
+   "name": "深松绿",
+   "hex": "#244735"
+  }
+ ],
+ "gauge": {
+  "stitchesPerCm": 2.84,
+  "rowsPerCm": 3.08,
+  "stretchFactor": 1.05
+ },
+ "simulation": {
+  "spiralMode": false,
+  "spiralShift": 0,
+  "globalInflation": 1,
+  "bendingStiffness": 0.43,
+  "iterations": 150
+ },
+ "viewport": {
+  "renderMode": "yarn3d",
+  "studioTheme": "light",
+  "flipVertical": false,
+  "showRuler": false,
+  "showAnchors": false,
+  "showFaceDecor": true,
+  "camera": {
+   "position": [
+    0,
+    15,
+    47
+   ],
+   "target": [
+    0,
+    15,
+    0
+   ]
+  }
+ },
+ "parts": [
+  {
+   "id": "at_torso",
+   "name": "躯干与短颈",
+   "role": "body",
+   "color": "#F3BA92",
+   "stuffing": 0.54,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 44X\nR2: 44X\nR3: 44X\nR4: 44X\nR5: 44X\nR6: 44X\nR7: 13X, A, 29X\nR8: 31X, A, 10X\nR9: 6X, A, 19X, A, 13X\nR10: 14X, A, 18X, A, 4X\nR11: 5X, A, 17X, A, 12X\nR12: 12X, A, 16X, A, 4X\nR13: 10X, A, 22X\nR14: 33X\nR15: 33X\nR16: 33X\nR17: 33X\nR18: 24X, V, 8X\nR19: 5X, V, 16X, V, 11X\nR20: 13X, V, 17X, V, 4X\nR21: 6X, V, 18X, V, 12X\nR22: 30X, V, 9X\nR23: 41X\nR24: 41X\nR25: 8X, A, 16X, A, 15X, A, 8X\nR26: 4X, A, 8X, A, 8X, A, 8X, A, 8X, A, 4X\nR27: 3X, A, 5X, A, 6X, A, 5X, A, 6X, A, 5X, A, 3X\nR28: 2X, A, 5X, A, 4X, A, 5X, A, 4X, A, 5X, A, 2X\nR29: X, A, 3X, A, 3X, A, 3X, A, 2X, A, 3X, A, 3X, A, X\nR30: X, A, 3X, A, 2X, A, 2X, A, 3X, A, 2X, A, X\nR31: 2X, A, 3X, A, 3X, A, 3X, A, X\nR32: 16X\nR33: 16X\nR34: 16X\nR35: 16X",
+   "notes": "R1 绕右腿 18、裆桥 4 锁、左腿 18、裆桥背面 4 针，共 44。R24 两侧各并腋下 4 针，R25 沿剩余胸背及外臂钩。R35 留 16 针对头末圈。",
+   "branchJoin": {
+    "kind": "crotch_chain",
+    "branches": [
+     "at_leg_r",
+     "at_leg_l"
+    ],
+    "bridgeChains": 4,
+    "branchYawDeg": 90,
+    "bridgeColor": "#F3BA92"
+   }
+  },
+  {
+   "id": "at_leg_r",
+   "name": "右腿脚 · 松绿换肤色",
+   "role": "limb",
+   "color": "#244735",
+   "stuffing": 0.72,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 16CH\nR2: 2V, 5X, 3V, 5X, V\nR3: V, 8X, V, 2X, V, 8X, V\nR4: BLO 26SL\nR5: 26X\nR6: 26X\nR7: A, 22X, A\nR8: 2A, 18X, A\nR9: A, 15X, 2A\nR10: A, 14X, A\nR11: A, 12X, A\nR12: 14X\nR13: 14X\nR14: 14X\nR15: 14X\nR16: 10X, V, 3X\nR17: 15X\nR18: 15X\nR19: 15X\nR20: 11X, V, 3X\nR21: 16X\nR22: 16X\nR23: [#F3BA92] 16X\nR24: 16X\nR25: 16X\nR26: 16X\nR27: 16X\nR28: 12X, V, 3X\nR29: 17X\nR30: 17X\nR31: 17T\nR32: 17X\nR33: 17X\nR34: 17X\nR35: 5X, V, 11X\nR36: 18X\nR37: 18X\nR38: 18X\nR39: 18X\nR40: 18X",
+   "ovalBase": {
+    "chainCount": 7,
+    "aspectRatio": 1.95
+   },
+   "notes": "足底起 7 锁另起 1，在首尾各 3X、中段两面各 5X。R1 记整周 16 针，标记趾尖为圈首。R4 挑后半针松引拔一周立边（26 引拔计针），R7–11 趾端集中减。R22 末引拔带入肤色，R23 起连钩，R31 中长针补高度。全程同线径，边填边向上，留 18 针腿口。"
+  },
+  {
+   "id": "at_leg_l",
+   "name": "左腿脚 · 松绿换肤色",
+   "role": "limb",
+   "color": "#244735",
+   "stuffing": 0.72,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 16CH\nR2: 2V, 5X, 3V, 5X, V\nR3: V, 8X, V, 2X, V, 8X, V\nR4: BLO 26SL\nR5: 26X\nR6: 26X\nR7: A, 22X, A\nR8: 2A, 18X, A\nR9: A, 15X, 2A\nR10: A, 14X, A\nR11: A, 12X, A\nR12: 14X\nR13: 14X\nR14: 14X\nR15: 14X\nR16: 10X, V, 3X\nR17: 15X\nR18: 15X\nR19: 15X\nR20: 11X, V, 3X\nR21: 16X\nR22: 16X\nR23: [#F3BA92] 16X\nR24: 16X\nR25: 16X\nR26: 16X\nR27: 16X\nR28: 12X, V, 3X\nR29: 17X\nR30: 17X\nR31: 17T\nR32: 17X\nR33: 17X\nR34: 17X\nR35: 5X, V, 11X\nR36: 18X\nR37: 18X\nR38: 18X\nR39: 18X\nR40: 18X",
+   "ovalBase": {
+    "chainCount": 7,
+    "aspectRatio": 1.95
+   },
+   "notes": "足底起 7 锁另起 1，在首尾各 3X、中段两面各 5X。R1 记整周 16 针，标记趾尖为圈首。R4 挑后半针松引拔一周立边（26 引拔计针），R7–11 趾端集中减。R22 末引拔带入肤色，R23 起连钩，R31 中长针补高度。全程同线径，边填边向上，留 18 针腿口。"
+  },
+  {
+   "id": "at_arm_r",
+   "name": "右臂与手",
+   "role": "limb",
+   "color": "#F3BA92",
+   "stuffing": 0.62,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, 3X, V, 3X, V, 2X\nR4: 11X, V, 3X\nR5: 16X\nR6: 11X, A, 3X\nR7: 2X, A, 5X, A, 4X\nR8: 9X, A, 2X\nR9: 12X\nR10: 12X\nR11: 12X\nR12: 12X\nR13: 12X\nR14: 12X\nR15: 12X\nR16: 12X\nR17: 3X, V, 8X\nR18: 13X\nR19: 13X\nR20: 13X\nR21: 13X\nR22: 13X\nR23: 13X\nR24: 13X\nR25: 4X, V, 8X\nR26: 14X\nR27: 14X\nR28: 14X\nR29: 14X\nR30: 14X\nR31: 14X\nR32: 14X",
+   "notes": "手向肩，末圈 14 针。依身片 R24–25 记号扣并接，留出腋下。",
+   "attachTo": {
+    "anchorMode": "crochet_in",
+    "targetPart": "at_torso",
+    "semanticZone": "shoulder_right",
+    "joinStyle": "sleeve_wrap",
+    "joinStitches": 4,
+    "targetRound": 24,
+    "tiltDeg": -68,
+    "attachEnd": "last"
+   }
+  },
+  {
+   "id": "at_arm_l",
+   "name": "左臂与手",
+   "role": "limb",
+   "color": "#F3BA92",
+   "stuffing": 0.62,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: X, V, 3X, V, 3X, V, 2X\nR4: 11X, V, 3X\nR5: 16X\nR6: 11X, A, 3X\nR7: 2X, A, 5X, A, 4X\nR8: 9X, A, 2X\nR9: 12X\nR10: 12X\nR11: 12X\nR12: 12X\nR13: 12X\nR14: 12X\nR15: 12X\nR16: 12X\nR17: 3X, V, 8X\nR18: 13X\nR19: 13X\nR20: 13X\nR21: 13X\nR22: 13X\nR23: 13X\nR24: 13X\nR25: 4X, V, 8X\nR26: 14X\nR27: 14X\nR28: 14X\nR29: 14X\nR30: 14X\nR31: 14X\nR32: 14X",
+   "notes": "手向肩，末圈 14 针。依身片 R24–25 记号扣并接，留出腋下。",
+   "attachTo": {
+    "anchorMode": "crochet_in",
+    "targetPart": "at_torso",
+    "semanticZone": "shoulder_left",
+    "joinStyle": "sleeve_wrap",
+    "joinStitches": 4,
+    "targetRound": 24,
+    "tiltDeg": -68,
+    "attachEnd": "last"
+   }
+  },
+  {
+   "id": "at_head",
+   "name": "头部 · 圆颊",
+   "role": "body",
+   "color": "#F3BA92",
+   "stuffing": 0.88,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: V, X, V, X, V, X, V, X, V, X, V, X\nR4: 2X, V, 2X, V, 2X, V, 2X, V, 2X, V, 2X, V\nR5: X, V, 3X, V, 3X, V, 3X, V, 3X, V, 3X, V, 2X\nR6: 3X, V, 4X, V, 4X, V, 4X, V, 4X, V, 4X, V, X\nR7: X, V, 5X, V, 5X, V, 5X, V, 5X, V, 5X, V, 4X\nR8: 5X, V, 6X, V, 6X, V, 6X, V, 6X, V, 6X, V, X\nR9: 3X, V, 8X, V, 9X, V, 8X, V, 9X, V, 6X\nR10: 9X, V, 13X, V, 12X, V, 12X, V, 3X\nR11: 6X, V, 18X, V, 18X, V, 12X\nR12: 22X, V, 29X, V, 7X\nR13: 9X, V, 30X, V, 21X\nR14: 48X, V, 15X\nR15: 65X\nR16: 65X\nR17: 65X\nR18: 65X\nR19: 10X, V, 31X, V, 22X\nR20: 67X\nR21: 67X\nR22: 67X\nR23: 67X\nR24: 49X, A, 16X\nR25: 10X, A, 31X, A, 21X\nR26: 15X, A, 19X, A, 19X, A, 5X\nR27: 4X, A, 13X, A, 14X, A, 13X, A, 9X\nR28: 7X, A, 10X, A, 9X, A, 10X, A, 9X, A, 2X\nR29: 3X, A, 8X, A, 8X, A, 9X, A, 8X, A, 6X\nR30: 6X, A, 7X, A, 8X, A, 7X, A, 7X, A, 2X\nR31: X, A, 5X, A, 5X, A, 5X, A, 5X, A, 5X, A, 4X\nR32: 3X, A, 4X, A, 4X, A, 4X, A, 4X, A, 4X, A, X\nR33: X, A, 2X, A, 2X, A, 2X, A, 3X, A, 2X, A, 2X, A, 2X\nR34: X, A, 2X, A, X, A, X, A, X, A, 2X, A, X, A",
+   "notes": "头顶至下颌，R34 留 16 针，对齐颈部 R35，顺周每针一对回缝。从头顶环起，R19–23 扩颊。R29 前定位绣眼，填棉后留 16 针颈孔。每圈以正脸中央为相对第 0 针，眼心 R19 左右各 5 针，眼宽 4 针高 5 圈。眉 R15，笑口 R23–24。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_torso",
+    "targetRound": 35,
+    "attachRound": 34,
+    "flipChild": true,
+    "offsetX": 0,
+    "offsetCm": 0,
+    "offsetZ": 0,
+    "conformStrength": 1.0,
+    "legSlot": "right"
+   }
+  },
+  {
+   "id": "at_coat",
+   "name": "米色外套衣身 · 开襟双袖洞",
+   "role": "garment",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 27X\nR2: 2X, V, 3X, V, 4X, V, 3X, V, 4X, V, 3X, V, 2X\nR3: 2X, V, 5X, V, 4X, V, 5X, V, 4X, V, 5X, V, 2X\nR4: 3X, V, 5X, V, 6X, V, 5X, V, 6X, V, 5X, V, 3X\nR5: 3X, V, 7X, V, 6X, V, 7X, V, 6X, V, 7X, V, 3X\nR6: 4T, TV, 7T, TV, 8T, TV, 7T, TV, 8T, TV, 7T, TV, 4T\nR7: 5F, FV, 11F, FV, 10F, FV, 10F, FV, 11F, FV, 5F\nR8: 7E, EV, 15E, EV, 14E, EV, 15E, EV, 7E\nR9: 10F, K14, 8CH, 18F, K14, 8CH, 10F\nR10: 8F, FA, 16F, FA, 16F, FA, 8F\nR11: 8F, FA, 15F, FA, 15F, FA, 7F\nR12: 7F, FA, 14F, FA, 14F, FA, 7F\nR13: 22F, FA, 21F\nR14: 11X, V, 21X, V, 10X\nR15: 5X, V, 11X, V, 10X, V, 11X, V, 5X\nR16: 6X, V, 11X, V, 12X, V, 11X, V, 6X\nR17: 6X, V, 13X, V, 12X, V, 13X, V, 6X\nR18: 9X, V, 19X, V, 18X, V, 9X\nR19: 10X, V, 19X, V, 19X, V, 10X\nR20: 16X, V, 31X, V, 15X\nR21: 16X, V, 32X, V, 16X\nR22: 17X, V, 33X, V, 16X\nR23: 17X, V, 34X, V, 17X",
+   "foundationChains": 27,
+   "openBackRows": 23,
+   "notes": "领口往返，R8 两侧各留 14 针，R9 补 8 锁，各 22 针与袖山对齐。后中起 27 锁。R6 中长针，R7、9–13 长针，R8 长长针。起立分别 2、3、4 锁，均不另计。后中上段穿好暗缝，下 4 行留衩，前中心另钉扣襟。",
+   "garmentConfig": {
+    "topDown": true,
+    "wearOnPart": "at_torso",
+    "wearOffsetY": -0.5,
+    "maxStretchFactor": 1.35
+   }
+  },
+  {
+   "id": "at_sleeve_l",
+   "name": "左袖 · 白线袖口",
+   "role": "garment",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 22X\nR2: 22X\nR3: 22X\nR4: [#FFF8E9] 22X\nR5: [#DBAD7D] BLO 4X, A, 9X, A, 5X\nR6: 20X\nR7: 20X\nR8: 20X\nR9: 20X\nR10: 9X, A, 9X\nR11: 19X\nR12: 19X\nR13: 19X\nR14: 19X\nR15: 19X\nR16: 9X, V, 9X\nR17: 20X\nR18: 20X\nR19: 20X\nR20: 20X\nR21: 10X, V, 9X\nR22: 21X\nR23: 21X\nR24: 10X, V, 10X\nR25: 22X\nR26: 22X",
+   "foundationChains": 22,
+   "garmentConfig": {
+    "topDown": false,
+    "maxStretchFactor": 1.35
+   },
+   "notes": "起 22 锁合圈，四圈袖口，R4 白，R5 留前半针翻痕，之后钩向 22 针袖山。",
+   "attachTo": {
+    "anchorMode": "ring_to_surface",
+    "targetPart": "at_arm_l",
+    "roundRange": [
+     31,
+     31
+    ],
+    "stitchRange": [
+     4,
+     10
+    ],
+    "attachEnd": "last",
+    "offsetCm": -0.3,
+    "alignWorldDown": false,
+    "tiltDeg": -101,
+    "rollDeg": 90
+   }
+  },
+  {
+   "id": "at_sleeve_r",
+   "name": "右袖 · 白线袖口",
+   "role": "garment",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 22X\nR2: 22X\nR3: 22X\nR4: [#FFF8E9] 22X\nR5: [#DBAD7D] BLO 4X, A, 9X, A, 5X\nR6: 20X\nR7: 20X\nR8: 20X\nR9: 20X\nR10: 9X, A, 9X\nR11: 19X\nR12: 19X\nR13: 19X\nR14: 19X\nR15: 19X\nR16: 9X, V, 9X\nR17: 20X\nR18: 20X\nR19: 20X\nR20: 20X\nR21: 10X, V, 9X\nR22: 21X\nR23: 21X\nR24: 10X, V, 10X\nR25: 22X\nR26: 22X",
+   "foundationChains": 22,
+   "garmentConfig": {
+    "topDown": false,
+    "maxStretchFactor": 1.35
+   },
+   "notes": "起 22 锁合圈，四圈袖口，R4 白，R5 留前半针翻痕，之后钩向 22 针袖山。",
+   "attachTo": {
+    "anchorMode": "ring_to_surface",
+    "targetPart": "at_arm_r",
+    "roundRange": [
+     31,
+     31
+    ],
+    "stitchRange": [
+     4,
+     10
+    ],
+    "attachEnd": "last",
+    "offsetCm": -0.6,
+    "alignWorldDown": false,
+    "tiltDeg": -102.1,
+    "rollDeg": 88
+   }
+  },
+  {
+   "id": "at_skirt",
+   "name": "蓝灰百褶裙 · 后开口",
+   "role": "garment",
+   "color": "#596E99",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 46X\nR2: 46X\nR3: 46X\nR4: BLO 11X, V, 22X, V, 11X\nR5: BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X\nR6: BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X, BLO X, BOTH 1X, FLO X, BOTH X\nR7: BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V, BLO X, BOTH 1X, FLO X, BOTH V\nR8: BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X\nR9: BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X\nR10: BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X, BLO X, BOTH 2X, FLO X, BOTH X\nR11: BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V, BLO X, BOTH 2X, FLO X, BOTH V\nR12: BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X\nR13: BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X\nR14: BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X, BLO X, BOTH 3X, FLO X, BOTH X\nR15: [#FFF8E9] BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V, BLO X, BOTH 3X, FLO X, BOTH V\nR16: [#596E99] BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X\nR17: [#FFF8E9] BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X\nR18: BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X\nR19: BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X\nR20: [#596E99] BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X, BLO X, BOTH 4X, FLO X, BOTH X",
+   "foundationChains": 46,
+   "openBackRows": 12,
+   "notes": "后中 46 锁另起 1。R1–12 翻面，R13 起合圈引拔。R4 外放，R5 起十二褶，每组内外半针对应山折和谷折；反面行按正面针位逆读并交换内外半针。R15 乳白细线，R17–19 宽白边，R20 蓝灰压边。后腰做线袢配白扣。",
+   "garmentConfig": {
+    "wearOnPart": "at_torso",
+    "wearOffsetY": -7.05,
+    "maxStretchFactor": 1.35
+   }
+  },
+  {
+   "id": "at_cap",
+   "name": "发帽 · 开口圆顶",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6V\nR3: V, X, V, X, V, X, V, X, V, X, V, X\nR4: 2X, V, 2X, V, 2X, V, 2X, V, 2X, V, 2X, V\nR5: X, V, 3X, V, 3X, V, 3X, V, 3X, V, 3X, V, 2X\nR6: 3X, V, 4X, V, 4X, V, 4X, V, 4X, V, 4X, V, X\nR7: X, V, 5X, V, 5X, V, 5X, V, 5X, V, 5X, V, 4X\nR8: 5X, V, 6X, V, 6X, V, 6X, V, 6X, V, 6X, V, X\nR9: 2X, V, 7X, V, 7X, V, 7X, V, 7X, V, 7X, V, 5X\nR10: 8X, V, 9X, V, 10X, V, 10X, V, 10X, V, 2X\nR11: 4X, V, 14X, V, 14X, V, 13X, V, 10X\nR12: 15X, V, 20X, V, 20X, V, 5X\nR13: 10X, V, 32X, V, 22X\nR14: 51X, V, 16X\nR15: 22X, V, 46X\nR16: 70X\nR17: 70X\nR18: 70X\nR19: 70X\nR20: 70X",
+   "notes": "顶心环起，R14 后放平，留整圈 70 针帽口。前中预留 15 针排刘海，左右各 3 针接侧束，其余试排后卷。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 1,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 0,
+    "offsetCm": 0.39,
+    "offsetZ": 0,
+    "conformStrength": 0
+   },
+   "wrapOverParent": true,
+   "sphericalWrap": true
+  },
+  {
+   "id": "at_bang0",
+   "name": "左外刘海片",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 3X\nR7: 3X\nR8: 3X\nR9: 3X\nR10: 3X\nR11: 3X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。从根边向下钩，五片根边共 15 针，收尾藏在线内。仅根边并缝，其余悬离。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 9,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -2.1,
+    "offsetCm": 0.03,
+    "offsetZ": 2.048,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_bang1",
+   "name": "左内刘海片",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 3X\nR7: 3X\nR8: 3X\nR9: 3X\nR10: 3X\nR11: 3X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。从根边向下钩，五片根边共 15 针，收尾藏在线内。仅根边并缝，其余悬离。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 9,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -1.05,
+    "offsetCm": 0.03,
+    "offsetZ": 2.7095000000000002,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_bang2",
+   "name": "中央刘海片",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 3X\nR7: 3X\nR8: 3X\nR9: 3X\nR10: 3X\nR11: 3X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。从根边向下钩，五片根边共 15 针，收尾藏在线内。仅根边并缝，其余悬离。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 9,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 0,
+    "offsetCm": 0.03,
+    "offsetZ": 2.93,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_bang3",
+   "name": "右内刘海片",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 3X\nR7: 3X\nR8: 3X\nR9: 3X\nR10: 3X\nR11: 3X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。从根边向下钩，五片根边共 15 针，收尾藏在线内。仅根边并缝，其余悬离。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 9,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 1.05,
+    "offsetCm": 0.03,
+    "offsetZ": 2.7095000000000002,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_bang4",
+   "name": "右外刘海片",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 3X\nR7: 3X\nR8: 3X\nR9: 3X\nR10: 3X\nR11: 3X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。从根边向下钩，五片根边共 15 针，收尾藏在线内。仅根边并缝，其余悬离。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 9,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 2.1,
+    "offsetCm": 0.03,
+    "offsetZ": 2.048,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_ear_l",
+   "name": "左耳 · 小扇片",
+   "role": "accessory",
+   "color": "#F3BA92",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 4X\nR2: V, 2X, V\nR3: 6X\nR4: A, 2X, A\nR5: 2A",
+   "foundationChains": 4,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 4 锁针，另起 1 针后回钩 R1，每行翻面。平根在下，从两端加宽再收圆。末针藏在弧边，初行四针作耳根，不塞棉。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 20,
+    "attachRound": 3,
+    "flipChild": false,
+    "offsetX": 3.91,
+    "offsetCm": 0,
+    "offsetZ": 0.28,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_lock_l",
+   "name": "左侧发束",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 3X\nR7: 3X\nR8: 3X\nR9: 3X\nR10: 3X\nR11: 3X\nR12: 3X\nR13: 3X\nR14: 3X\nR15: 3X\nR16: 3X\nR17: 3X\nR18: 3X\nR19: 3X\nR20: 3X\nR21: 3X\nR22: 3X\nR23: V, A\nR24: 3X\nR25: V, A\nR26: 3X\nR27: 3X\nR28: 3X\nR29: A, V\nR30: 3X\nR31: 3X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。从根起窄片。R23、25 同向偏移，R29 回弯；湿定型将下段按左右方向反向别弯。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 13,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 3.56,
+    "offsetCm": -0.1,
+    "offsetZ": 2.59,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_clip_l",
+   "name": "左粉色三角发饰",
+   "role": "accessory",
+   "color": "#F3ABAE",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 7X\nR2: 7X\nR3: A, 3X, A\nR4: 5X\nR5: A, X, A\nR6: A, X",
+   "foundationChains": 7,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 7 锁针，另起 1 针后回钩 R1，每行翻面。从宽边向尖角，R3、5 两边各减 1，R6 再减 1，留宽边两端线尾各 8 cm。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 14,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 3.5,
+    "offsetCm": 0.1,
+    "offsetZ": 3.12,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_ear_r",
+   "name": "右耳 · 小扇片",
+   "role": "accessory",
+   "color": "#F3BA92",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 4X\nR2: V, 2X, V\nR3: 6X\nR4: A, 2X, A\nR5: 2A",
+   "foundationChains": 4,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 4 锁针，另起 1 针后回钩 R1，每行翻面。平根在下，从两端加宽再收圆。末针藏在弧边，初行四针作耳根，不塞棉。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 20,
+    "attachRound": 3,
+    "flipChild": false,
+    "offsetX": -3.91,
+    "offsetCm": 0,
+    "offsetZ": 0.28,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_lock_r",
+   "name": "右侧发束",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 3X\nR7: 3X\nR8: 3X\nR9: 3X\nR10: 3X\nR11: 3X\nR12: 3X\nR13: 3X\nR14: 3X\nR15: 3X\nR16: 3X\nR17: 3X\nR18: 3X\nR19: 3X\nR20: 3X\nR21: 3X\nR22: 3X\nR23: A, V\nR24: 3X\nR25: A, V\nR26: 3X\nR27: 3X\nR28: 3X\nR29: V, A\nR30: 3X\nR31: 3X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。从根起窄片。R23、25 同向偏移，R29 回弯；湿定型将下段按左右方向反向别弯。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 13,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -3.56,
+    "offsetCm": -0.1,
+    "offsetZ": 2.59,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_clip_r",
+   "name": "右粉色三角发饰",
+   "role": "accessory",
+   "color": "#F3ABAE",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 7X\nR2: 7X\nR3: A, 3X, A\nR4: 5X\nR5: A, X, A\nR6: A, X",
+   "foundationChains": 7,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 7 锁针，另起 1 针后回钩 R1，每行翻面。从宽边向尖角，R3、5 两边各减 1，R6 再减 1，留宽边两端线尾各 8 cm。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 14,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -3.5,
+    "offsetCm": 0.1,
+    "offsetZ": 3.12,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_wave0",
+   "name": "左外后发卷束",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 6X\nR2: 6X\nR3: 6X\nR4: 6X\nR5: 6X\nR6: 6X\nR7: 6X\nR8: 6X\nR9: 6X\nR10: 6X\nR11: 6X\nR12: 6X\nR13: 6X\nR14: 6X\nR15: 6X\nR16: 6X\nR17: 6X\nR18: 6X\nR19: V, 3X, A\nR20: 6X\nR21: 6X\nR22: 6X\nR23: V, 3X, A\nR24: 6X\nR25: 6X\nR26: 6X\nR27: A, 3X, V\nR28: 6X\nR29: 6X\nR30: 6X\nR31: A, 3X, V\nR32: 6X\nR33: 6X\nR34: 6X\nR35: V, 3X, A\nR36: 6X\nR37: 6X\nR38: 6X",
+   "foundationChains": 6,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 6 锁针，另起 1 针后回钩 R1，每行翻面。从发根向下每行宽 6 针，R19、23 向一侧偏移，R27、31 反向，R35 再回弯。末端 5 cm 湿定型作 S 弯，根边平排。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 12,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -3.48,
+    "offsetCm": -0.09,
+    "offsetZ": -2.7862,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_wave1",
+   "name": "左内后发卷束",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 6X\nR2: 6X\nR3: 6X\nR4: 6X\nR5: 6X\nR6: 6X\nR7: 6X\nR8: 6X\nR9: 6X\nR10: 6X\nR11: 6X\nR12: 6X\nR13: 6X\nR14: 6X\nR15: 6X\nR16: 6X\nR17: 6X\nR18: 6X\nR19: V, 3X, A\nR20: 6X\nR21: 6X\nR22: 6X\nR23: V, 3X, A\nR24: 6X\nR25: 6X\nR26: 6X\nR27: A, 3X, V\nR28: 6X\nR29: 6X\nR30: 6X\nR31: A, 3X, V\nR32: 6X\nR33: 6X\nR34: 6X\nR35: V, 3X, A\nR36: 6X\nR37: 6X\nR38: 6X",
+   "foundationChains": 6,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 6 锁针，另起 1 针后回钩 R1，每行翻面。从发根向下每行宽 6 针，R19、23 向一侧偏移，R27、31 反向，R35 再回弯。末端 5 cm 湿定型作 S 弯，根边平排。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 12,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -1.8,
+    "offsetCm": -0.09,
+    "offsetZ": -3.8949999999999996,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_wave2",
+   "name": "中央后发卷束",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 6X\nR2: 6X\nR3: 6X\nR4: 6X\nR5: 6X\nR6: 6X\nR7: 6X\nR8: 6X\nR9: 6X\nR10: 6X\nR11: 6X\nR12: 6X\nR13: 6X\nR14: 6X\nR15: 6X\nR16: 6X\nR17: 6X\nR18: 6X\nR19: V, 3X, A\nR20: 6X\nR21: 6X\nR22: 6X\nR23: V, 3X, A\nR24: 6X\nR25: 6X\nR26: 6X\nR27: A, 3X, V\nR28: 6X\nR29: 6X\nR30: 6X\nR31: A, 3X, V\nR32: 6X\nR33: 6X\nR34: 6X\nR35: V, 3X, A\nR36: 6X\nR37: 6X\nR38: 6X",
+   "foundationChains": 6,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 6 锁针，另起 1 针后回钩 R1，每行翻面。从发根向下每行宽 6 针，R19、23 向一侧偏移，R27、31 反向，R35 再回弯。末端 5 cm 湿定型作 S 弯，根边平排。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 12,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 0,
+    "offsetCm": -0.09,
+    "offsetZ": -4.3,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_wave3",
+   "name": "右内后发卷束",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 6X\nR2: 6X\nR3: 6X\nR4: 6X\nR5: 6X\nR6: 6X\nR7: 6X\nR8: 6X\nR9: 6X\nR10: 6X\nR11: 6X\nR12: 6X\nR13: 6X\nR14: 6X\nR15: 6X\nR16: 6X\nR17: 6X\nR18: 6X\nR19: V, 3X, A\nR20: 6X\nR21: 6X\nR22: 6X\nR23: V, 3X, A\nR24: 6X\nR25: 6X\nR26: 6X\nR27: A, 3X, V\nR28: 6X\nR29: 6X\nR30: 6X\nR31: A, 3X, V\nR32: 6X\nR33: 6X\nR34: 6X\nR35: V, 3X, A\nR36: 6X\nR37: 6X\nR38: 6X",
+   "foundationChains": 6,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 6 锁针，另起 1 针后回钩 R1，每行翻面。从发根向下每行宽 6 针，R19、23 向一侧偏移，R27、31 反向，R35 再回弯。末端 5 cm 湿定型作 S 弯，根边平排。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 12,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 1.8,
+    "offsetCm": -0.09,
+    "offsetZ": -3.8949999999999996,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_wave4",
+   "name": "右外后发卷束",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 6X\nR2: 6X\nR3: 6X\nR4: 6X\nR5: 6X\nR6: 6X\nR7: 6X\nR8: 6X\nR9: 6X\nR10: 6X\nR11: 6X\nR12: 6X\nR13: 6X\nR14: 6X\nR15: 6X\nR16: 6X\nR17: 6X\nR18: 6X\nR19: V, 3X, A\nR20: 6X\nR21: 6X\nR22: 6X\nR23: V, 3X, A\nR24: 6X\nR25: 6X\nR26: 6X\nR27: A, 3X, V\nR28: 6X\nR29: 6X\nR30: 6X\nR31: A, 3X, V\nR32: 6X\nR33: 6X\nR34: 6X\nR35: V, 3X, A\nR36: 6X\nR37: 6X\nR38: 6X",
+   "foundationChains": 6,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 6 锁针，另起 1 针后回钩 R1，每行翻面。从发根向下每行宽 6 针，R19、23 向一侧偏移，R27、31 反向，R35 再回弯。末端 5 cm 湿定型作 S 弯，根边平排。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_head",
+    "targetRound": 12,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 3.48,
+    "offsetCm": -0.09,
+    "offsetZ": -2.7862,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_under0",
+   "name": "后发 · 补束 1",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 5X\nR2: 5X\nR3: 5X\nR4: 5X\nR5: 5X\nR6: 5X\nR7: 5X\nR8: 5X\nR9: 5X\nR10: 5X\nR11: 5X\nR12: 5X\nR13: 5X\nR14: 5X\nR15: 5X\nR16: 5X\nR17: 5X\nR18: 5X\nR19: V, 2X, A\nR20: 5X\nR21: 5X\nR22: 5X\nR23: V, 2X, A\nR24: 5X\nR25: 5X\nR26: 5X\nR27: A, 2X, V\nR28: 5X\nR29: 5X\nR30: 5X\nR31: A, 2X, V",
+   "foundationChains": 5,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 5 锁往返 31 行，补缝在相邻两后卷之间，交错藏住后脑。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 15,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -2.66,
+    "offsetCm": -0.05,
+    "offsetZ": -3.4747939999999997,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_under1",
+   "name": "后发 · 补束 2",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 5X\nR2: 5X\nR3: 5X\nR4: 5X\nR5: 5X\nR6: 5X\nR7: 5X\nR8: 5X\nR9: 5X\nR10: 5X\nR11: 5X\nR12: 5X\nR13: 5X\nR14: 5X\nR15: 5X\nR16: 5X\nR17: 5X\nR18: 5X\nR19: V, 2X, A\nR20: 5X\nR21: 5X\nR22: 5X\nR23: V, 2X, A\nR24: 5X\nR25: 5X\nR26: 5X\nR27: A, 2X, V\nR28: 5X\nR29: 5X\nR30: 5X\nR31: A, 2X, V",
+   "foundationChains": 5,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 5 锁往返 31 行，补缝在相邻两后卷之间，交错藏住后脑。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 15,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": -0.91,
+    "offsetCm": -0.05,
+    "offsetZ": -4.3182065,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_under2",
+   "name": "后发 · 补束 3",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 5X\nR2: 5X\nR3: 5X\nR4: 5X\nR5: 5X\nR6: 5X\nR7: 5X\nR8: 5X\nR9: 5X\nR10: 5X\nR11: 5X\nR12: 5X\nR13: 5X\nR14: 5X\nR15: 5X\nR16: 5X\nR17: 5X\nR18: 5X\nR19: V, 2X, A\nR20: 5X\nR21: 5X\nR22: 5X\nR23: V, 2X, A\nR24: 5X\nR25: 5X\nR26: 5X\nR27: A, 2X, V\nR28: 5X\nR29: 5X\nR30: 5X\nR31: A, 2X, V",
+   "foundationChains": 5,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 5 锁往返 31 行，补缝在相邻两后卷之间，交错藏住后脑。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 15,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 0.91,
+    "offsetCm": -0.05,
+    "offsetZ": -4.3182065,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_under3",
+   "name": "后发 · 补束 4",
+   "role": "accessory",
+   "color": "#924D57",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 5X\nR2: 5X\nR3: 5X\nR4: 5X\nR5: 5X\nR6: 5X\nR7: 5X\nR8: 5X\nR9: 5X\nR10: 5X\nR11: 5X\nR12: 5X\nR13: 5X\nR14: 5X\nR15: 5X\nR16: 5X\nR17: 5X\nR18: 5X\nR19: V, 2X, A\nR20: 5X\nR21: 5X\nR22: 5X\nR23: V, 2X, A\nR24: 5X\nR25: 5X\nR26: 5X\nR27: A, 2X, V\nR28: 5X\nR29: 5X\nR30: 5X\nR31: A, 2X, V",
+   "foundationChains": 5,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 5 锁往返 31 行，补缝在相邻两后卷之间，交错藏住后脑。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_cap",
+    "targetRound": 15,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 2.66,
+    "offsetCm": -0.05,
+    "offsetZ": -3.4747939999999997,
+    "conformStrength": 0
+   }
+  },
+  {
+   "id": "at_collar_l",
+   "name": "左白翻领",
+   "role": "accessory",
+   "color": "#FFF8E9",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: V, 2X\nR7: 4X\nR8: V, 3X\nR9: 5X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。后颈向前各做一半，靠外缘放宽形成领尖。各 9 行，内缘总长约 5.8 cm。背中留活口，前端贴前襟。",
+   "baseOffset": [
+    1.14,
+    20.95,
+    2.99
+   ],
+   "baseRotation": [
+    0,
+    0.17,
+    1.18
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_lapel_l",
+   "name": "左外套驳头",
+   "role": "accessory",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: X, V\nR4: 3X\nR5: 3X\nR6: X, V, X\nR7: 4X\nR8: 4X\nR9: X, A, X\nR10: X, A",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "2 锁起，10 行。窄端对第一扣上方，侧缘缝到白领下，保留内侧翻边。",
+   "baseOffset": [
+    1.23,
+    19.14,
+    3.12
+   ],
+   "baseRotation": [
+    -0.18,
+    0.3,
+    -0.55
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_pocket_l",
+   "name": "左外套袋盖 · 白边",
+   "role": "accessory",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: [#FFF8E9] X, [#DBAD7D] 3X\nR2: [#FFF8E9] X, [#DBAD7D] 3X\nR3: [#FFF8E9] X, [#DBAD7D] 3X\nR4: [#FFF8E9] X, [#DBAD7D] 3X\nR5: [#FFF8E9] X, [#DBAD7D] 3X\nR6: [#FFF8E9] X, [#DBAD7D] 3X",
+   "foundationChains": 4,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 4 锁针，另起 1 针后回钩 R1，每行翻面。从左右短边向内钩 6 行，针表按正面同侧列出，实钩第 1、3、5 行首针和第 2、4、6 行末针用乳白线短针，沿下缘成线。衣身腰下两侧对称定位。",
+   "baseOffset": [
+    1.78,
+    14.62,
+    3.01
+   ],
+   "baseRotation": [
+    -0.6,
+    -0.4,
+    -1.5707963267948966
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_tail_l",
+   "name": "左绿领结尾片",
+   "role": "accessory",
+   "color": "#318058",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: X, V\nR3: 3X\nR4: 2X, V\nR5: 2X, 2T",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 2 锁针，另起 1 针后回钩 R1，每行翻面。从束带下缘向外放宽，末端斜边自短针过渡到中长针。",
+   "baseOffset": [
+    0.85,
+    19.99,
+    3.32
+   ],
+   "baseRotation": [
+    0,
+    0,
+    3.621592653589793
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_collar_r",
+   "name": "右白翻领",
+   "role": "accessory",
+   "color": "#FFF8E9",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 3X\nR2: 3X\nR3: 3X\nR4: 3X\nR5: 3X\nR6: 2X, V\nR7: 4X\nR8: 3X, V\nR9: 5X",
+   "foundationChains": 3,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 3 锁针，另起 1 针后回钩 R1，每行翻面。后颈向前各做一半，靠外缘放宽形成领尖。各 9 行，内缘总长约 5.8 cm。背中留活口，前端贴前襟。",
+   "baseOffset": [
+    -1.14,
+    20.95,
+    2.99
+   ],
+   "baseRotation": [
+    0,
+    -0.17,
+    -1.18
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_lapel_r",
+   "name": "右外套驳头",
+   "role": "accessory",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: X, V\nR4: 3X\nR5: 3X\nR6: X, V, X\nR7: 4X\nR8: 4X\nR9: X, A, X\nR10: X, A",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "2 锁起，10 行。窄端对第一扣上方，侧缘缝到白领下，保留内侧翻边。",
+   "baseOffset": [
+    -1.23,
+    19.14,
+    3.12
+   ],
+   "baseRotation": [
+    -0.18,
+    -0.3,
+    0.55
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_pocket_r",
+   "name": "右外套袋盖 · 白边",
+   "role": "accessory",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: [#FFF8E9] X, [#DBAD7D] 3X\nR2: [#FFF8E9] X, [#DBAD7D] 3X\nR3: [#FFF8E9] X, [#DBAD7D] 3X\nR4: [#FFF8E9] X, [#DBAD7D] 3X\nR5: [#FFF8E9] X, [#DBAD7D] 3X\nR6: [#FFF8E9] X, [#DBAD7D] 3X",
+   "foundationChains": 4,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 4 锁针，另起 1 针后回钩 R1，每行翻面。从左右短边向内钩 6 行，针表按正面同侧列出，实钩第 1、3、5 行首针和第 2、4、6 行末针用乳白线短针，沿下缘成线。衣身腰下两侧对称定位。",
+   "baseOffset": [
+    -1.78,
+    14.62,
+    3.01
+   ],
+   "baseRotation": [
+    0.6,
+    -0.4,
+    -1.5707963267948966
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_tail_r",
+   "name": "右绿领结尾片",
+   "role": "accessory",
+   "color": "#318058",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: X, V\nR3: 3X\nR4: 2X, V\nR5: 2T, 2X",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 2 锁针，另起 1 针后回钩 R1，每行翻面。从束带下缘向外放宽，末端斜边自短针过渡到中长针。",
+   "baseOffset": [
+    -0.85,
+    19.99,
+    3.32
+   ],
+   "baseRotation": [
+    0,
+    0,
+    2.661592653589793
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_bib",
+   "name": "白色尖前襟",
+   "role": "accessory",
+   "color": "#FFF8E9",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 7X\nR2: 7X\nR3: 7X\nR4: 7X\nR5: 7X\nR6: 7X\nR7: 3X, A, 2X\nR8: 2X, A, 2X\nR9: 2X, A, X\nR10: X, A, X\nR11: X, A",
+   "foundationChains": 7,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "7 锁起往返，领下收尖，领片左右各接 3 针，中间留 1 针定位领结。",
+   "baseOffset": [
+    0,
+    19.34,
+    3.13
+   ],
+   "baseRotation": [
+    0.1,
+    0,
+    3.141592653589793
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_lapel_band",
+   "name": "米色外套 · 翻领带",
+   "role": "accessory",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 24X\nR2: 3X, V, 5X, V, 5X, V, 5X, V, 2X\nR3: 3X, V, 6X, V, 6X, V, 6X, V, 3X\nR4: 4X, V, 7X, V, 7X, V, 7X, V, 3X",
+   "foundationChains": 24,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 4.39822971502571,
+   "notes": "后领挑 24 锁，逐行加至 36。首尾向前翻至两侧驳领上缘，中心固定颈后。",
+   "attachTo": {
+    "anchorMode": "ring_to_ring",
+    "targetPart": "at_torso",
+    "targetRound": 34,
+    "attachRound": 1,
+    "flipChild": true,
+    "offsetX": 0,
+    "offsetCm": -0.31,
+    "offsetZ": 0,
+    "conformStrength": 0
+   },
+   "garmentConfig": {
+    "wearOnPart": "at_coat"
+   }
+  },
+  {
+   "id": "at_bow",
+   "name": "绿领结 · 双层结翼",
+   "role": "accessory",
+   "color": "#318058",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 5X\nR2: 5X\nR3: 5X\nR4: 5X\nR5: 2X, A, X\nR6: X, A, X\nR7: 3X\nR8: 3X\nR9: X, V, X\nR10: 2X, V, X\nR11: 5X\nR12: 5X\nR13: 5X",
+   "foundationChains": 5,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "结翼正面起 5 锁，往返收腰，两端折回，背缝处束紧。",
+   "baseOffset": [
+    0,
+    20.96,
+    3.45
+   ],
+   "baseRotation": [
+    0,
+    0,
+    1.5707963267948966
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_knot",
+   "name": "绿领结 · 束带",
+   "role": "accessory",
+   "color": "#318058",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: 2X\nR4: 2X\nR5: 2X",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 2 锁针，另起 1 针后回钩 R1，每行翻面。沿两层结翼中心绕一圈，背面试量后对缝。",
+   "baseOffset": [
+    0,
+    21.05,
+    3.86
+   ],
+   "baseRotation": [
+    0,
+    0,
+    0
+   ],
+   "alignBottomToY": true
+  },
+  {
+   "id": "at_placket",
+   "name": "外套 · 前扣襟",
+   "role": "accessory",
+   "color": "#DBAD7D",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: 2X\nR4: 2X\nR5: 2X\nR6: 2X\nR7: 2X\nR8: 2X\nR9: 2X\nR10: 2X\nR11: 2X\nR12: 2X\nR13: 2X\nR14: 2X\nR15: 2X",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "两针宽短针带，沿前中从下摆往上暗缝，三扣穿过襟带。",
+   "baseOffset": [
+    0.1,
+    14.4,
+    2.82
+   ],
+   "baseRotation": [
+    -0.16,
+    0,
+    0
+   ],
+   "alignBottomToY": true,
+   "garmentConfig": {
+    "wearOnPart": "at_coat"
+   }
+  },
+  {
+   "id": "at_button0",
+   "name": "外套棕扣 1",
+   "role": "accessory",
+   "color": "#4F2B23",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6X",
+   "notes": "环起 6 针，平钩一圈，穿线收紧，缝门襟。",
+   "baseOffset": [
+    0,
+    18.56,
+    3.21
+   ],
+   "alignBottomToY": true,
+   "baseRotation": [
+    -1.5707963267948966,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "at_button1",
+   "name": "外套棕扣 2",
+   "role": "accessory",
+   "color": "#4F2B23",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6X",
+   "notes": "环起 6 针，平钩一圈，穿线收紧，缝门襟。",
+   "baseOffset": [
+    0,
+    17.24,
+    2.99
+   ],
+   "alignBottomToY": true,
+   "baseRotation": [
+    -1.5707963267948966,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "at_button2",
+   "name": "外套棕扣 3",
+   "role": "accessory",
+   "color": "#4F2B23",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: MR 6X\nR2: 6X",
+   "notes": "环起 6 针，平钩一圈，穿线收紧，缝门襟。",
+   "baseOffset": [
+    0,
+    15.86,
+    3.38
+   ],
+   "alignBottomToY": true,
+   "baseRotation": [
+    -1.5707963267948966,
+    0,
+    0
+   ]
+  },
+  {
+   "id": "at_shoe_l",
+   "name": "左鞋 · 深咖底连酒红围帮",
+   "role": "accessory",
+   "color": "#4F2B23",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 18CH\nR2: 2V, 6X, 3V, 6X, V\nR3: V, X, V, 7X, V, X, V, X, V, 7X, V, X\nR4: BLO 30X\nR5: [#963B44] 4X, A, 13X, A, 9X\nR6: 9X, A, 12X, A, 3X\nR7: 3X, A, 11X, A, 8X\nR8: 24X",
+   "ovalBase": {
+    "chainCount": 8,
+    "aspectRatio": 2.2
+   },
+   "notes": "起 8 锁另起 1，首尾各 3X，长边各 6X。R1 记整周 18。趾尖标作圈首，R4 后半针立边，R5 换酒红。末圈共 24 针，趾尖左右各 6 针待缝鞋面，后半口保持开放。",
+   "attachTo": {
+    "anchorMode": "ring_to_surface",
+    "targetPart": "at_leg_l",
+    "roundRange": [
+     7,
+     7
+    ],
+    "stitchRange": [
+     0,
+     23
+    ],
+    "attachEnd": "last",
+    "offsetCm": 0.09355,
+    "alignWorldDown": true,
+    "tiltDeg": 0,
+    "rollDeg": 90
+   },
+   "wrapOverParent": true
+  },
+  {
+   "id": "at_vamp_l",
+   "name": "左鞋 · 酒红鞋面",
+   "role": "accessory",
+   "color": "#963B44",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 4X\nR2: V, 2X, V\nR3: 3X, V, 2X\nR4: 7X\nR5: 7X\nR6: 7X\nR7: X, A, 4X\nR8: 3X, A, X",
+   "foundationChains": 4,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 4 锁针，另起 1 针后回钩 R1，每行翻面。从趾尖向脚背，先两边放针后收。前 4 针对趾尖，左右前六行行端各挑 4 点（R1、3、4、6）对应围帮，R7–8 悬空作鞋舌。",
+   "baseOffset": [
+    1.74,
+    1.52,
+    1.38
+   ],
+   "baseRotation": [
+    -1.39,
+    0,
+    0
+   ],
+   "alignBottomToY": true,
+   "garmentConfig": {
+    "wearOnPart": "at_leg_l"
+   }
+  },
+  {
+   "id": "at_strap_l",
+   "name": "左鞋 · 酒红搭带",
+   "role": "accessory",
+   "color": "#963B44",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: 2X\nR4: 2X\nR5: 2X\nR6: 2X\nR7: 2X\nR8: 2X",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 2 锁针，另起 1 针后回钩 R1，每行翻面。短边起，横跨鞋舌近 R6 处。两端各 2 针固定在围帮与鞋面接缝附近。",
+   "baseOffset": [
+    1.74,
+    2.05,
+    1.02
+   ],
+   "baseRotation": [
+    0,
+    1.5707963267948966,
+    1.5707963267948966
+   ],
+   "alignBottomToY": true,
+   "garmentConfig": {
+    "wearOnPart": "at_leg_l"
+   }
+  },
+  {
+   "id": "at_shoe_r",
+   "name": "右鞋 · 深咖底连酒红围帮",
+   "role": "accessory",
+   "color": "#4F2B23",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 18CH\nR2: 2V, 6X, 3V, 6X, V\nR3: V, X, V, 7X, V, X, V, X, V, 7X, V, X\nR4: BLO 30X\nR5: [#963B44] 4X, A, 13X, A, 9X\nR6: 9X, A, 12X, A, 3X\nR7: 3X, A, 11X, A, 8X\nR8: 24X",
+   "ovalBase": {
+    "chainCount": 8,
+    "aspectRatio": 2.2
+   },
+   "notes": "起 8 锁另起 1，首尾各 3X，长边各 6X。R1 记整周 18。趾尖标作圈首，R4 后半针立边，R5 换酒红。末圈共 24 针，趾尖左右各 6 针待缝鞋面，后半口保持开放。",
+   "attachTo": {
+    "anchorMode": "ring_to_surface",
+    "targetPart": "at_leg_r",
+    "roundRange": [
+     7,
+     7
+    ],
+    "stitchRange": [
+     0,
+     23
+    ],
+    "attachEnd": "last",
+    "offsetCm": 0.06,
+    "alignWorldDown": true,
+    "tiltDeg": 0,
+    "rollDeg": 90
+   },
+   "wrapOverParent": true
+  },
+  {
+   "id": "at_vamp_r",
+   "name": "右鞋 · 酒红鞋面",
+   "role": "accessory",
+   "color": "#963B44",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 4X\nR2: V, 2X, V\nR3: 3X, V, 2X\nR4: 7X\nR5: 7X\nR6: 7X\nR7: X, A, 4X\nR8: 3X, A, X",
+   "foundationChains": 4,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 4 锁针，另起 1 针后回钩 R1，每行翻面。从趾尖向脚背，先两边放针后收。前 4 针对趾尖，左右前六行行端各挑 4 点（R1、3、4、6）对应围帮，R7–8 悬空作鞋舌。",
+   "baseOffset": [
+    -1.74,
+    1.52,
+    1.38
+   ],
+   "baseRotation": [
+    -1.39,
+    0,
+    0
+   ],
+   "alignBottomToY": true,
+   "garmentConfig": {
+    "wearOnPart": "at_leg_r"
+   }
+  },
+  {
+   "id": "at_strap_r",
+   "name": "右鞋 · 酒红搭带",
+   "role": "accessory",
+   "color": "#963B44",
+   "stuffing": 0,
+   "mode": "joined",
+   "visible": true,
+   "pattern": "R1: 2X\nR2: 2X\nR3: 2X\nR4: 2X\nR5: 2X\nR6: 2X\nR7: 2X\nR8: 2X",
+   "foundationChains": 2,
+   "openArcStartRound": 0,
+   "openArcSpanRad": 2.827433388230814,
+   "notes": "起 2 锁针，另起 1 针后回钩 R1，每行翻面。短边起，横跨鞋舌近 R6 处。两端各 2 针固定在围帮与鞋面接缝附近。",
+   "baseOffset": [
+    -1.74,
+    2.05,
+    1.02
+   ],
+   "baseRotation": [
+    0,
+    1.5707963267948966,
+    1.5707963267948966
+   ],
+   "alignBottomToY": true,
+   "garmentConfig": {
+    "wearOnPart": "at_leg_r"
+   }
+  }
+ ],
+ "faceLandmarks": {
+  "eye_size_mm": 15.7,
+  "eye_hex": "#411930",
+  "blush_hex": "#f27e80",
+  "eye_round_range": [
+   17,
+   21
+  ],
+  "eye_spacing_stitches": 10
+ },
+ "stats": {
+  "partCount": 53,
+  "totalStitches": 13032,
+  "dimensionsCm": {
+   "height": 31.27,
+   "width": 15.33,
+   "depth": 9.8
+  }
+ }
+}

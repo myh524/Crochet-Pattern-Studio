@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg"><title>校服娃娃 · 拆件图册</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#263a34;background:#f6f4ee;font:15px/1.65 "Microsoft YaHei",sans-serif}a{color:#245744;text-underline-offset:4px}a:hover{color:#913f49}
+header{background:#183e32;color:#fffcf1}header>div,main{max-width:1390px;margin:auto;padding:24px 4%}header>div,.spread,.buttons,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1,h2,h3,p,figure{margin:0}h1,h2{font:700 32px/1.4 SimSun,serif;letter-spacing:1px}h1 small{font:13px sans-serif;color:#d4e7d8;letter-spacing:2px}header p{color:#d8e7da;font-size:13px;margin-top:6px}
+.buttons a,.go{padding:10px 16px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:14px;white-space:nowrap}header a{color:white;border:1px solid #93ad99}header a:hover{color:#ffead2}.buttons a.main{background:#f9dfb3;color:#3f321f;border-color:transparent}
+main{padding-top:16px}details{border-top:1px solid #dad9ce;margin-top:14px;padding-top:12px}summary{font-weight:bold;cursor:pointer}summary:hover{color:#86434b}details p,details ul{margin:10px 0}
+.hint{color:#61736b;font-size:13px}.line{margin-bottom:15px}.line div{display:flex;gap:12px;flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:255px minmax(0,1fr);gap:24px;align-items:start}nav{position:sticky;top:12px;background:#ebece3;border-radius:10px;padding:12px;max-height:calc(100vh - 40px);display:flex;flex-direction:column}input{padding:10px;border:1px solid #d2d7c9;border-radius:6px;width:100%;font:inherit}
+#menu{overflow:auto;scrollbar-width:thin;margin-top:6px}h4{margin:14px 8px 5px;letter-spacing:2px;font-size:13px;color:#6c776f}
+#menu a{display:flex;gap:8px;align-items:center;text-decoration:none;font-size:14px;line-height:1.4;padding:9px 7px;border-radius:5px}#menu a:hover{background:#fff9}#menu a.active{color:white;background:#245743}#menu span{font:12px monospace;opacity:.8}i{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none;border:1px solid #0002}
+article{background:#fffefa;border:1px solid #e0dfd5;border-radius:12px;padding:22px;min-width:0}h2{font-size:26px}.go{background:#8c414b;color:#fff}.go:hover{color:#ffe4c4}
+.views{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}figure a{display:block;background:#edf0f2;border-radius:6px;overflow:hidden}img{display:block;width:100%}figure a:hover img{transform:scale(1.06)}figcaption{text-align:center;color:#66706b;font-size:13px}
+.notes{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}.notes h3{font-size:14px;margin-bottom:4px}.notes p{font-size:14px}.diff{background:#f8ede7;padding:10px 14px;border-radius:6px;color:#693e36}
+.data{max-height:345px;overflow:auto;margin:12px 0;border:1px solid #e1e3dc;border-radius:7px}table{border-collapse:collapse;width:100%;font-size:14px}th,td{text-align:left;padding:7px 12px;border-bottom:1px solid #e1e3dc}th{position:sticky;top:0;background:#e9eee8;white-space:nowrap}td:nth-child(2){font:14px/1.55 Consolas,monospace;overflow-wrap:anywhere}td:first-child,td:last-child{white-space:nowrap}tr:nth-child(even){background:#f8f8f5}
+#face{margin-top:16px}.face{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;font-size:14px}
+#refs{margin:18px 0 0}#refs img{border:1px solid #dedbd2}code{font:12px/1.5 Consolas,monospace;overflow-wrap:anywhere}footer{padding:24px 0}#topline{font-size:13px;color:#6f746a}#proof{margin-top:22px;background:#eeefe7;border-radius:8px;padding:16px}#proof p{margin:5px 0}
+@media(max-width:920px){.grid{grid-template-columns:1fr}nav{position:relative;top:0;max-height:220px}#menu{display:flex;flex-wrap:wrap}#menu h4{width:100%}.notes{grid-template-columns:1fr}article{padding:12px}.views{gap:4px}.face{grid-template-columns:1fr}th,td{padding:6px}h1{font-size:26px}h2{font-size:22px}main{padding:12px}#topline{font-size:12px}}
+</style></head><body>
+<header><div><div><h1>校服娃娃　<small>30 cm · 拆件图册</small></h1><p id="stats">未装配试钩稿　/　正在读取工程</p></div><div class="buttons"><a href="shots/workshop.png" target="_blank">工坊实机截图 ↗</a><a href="workshop?part=all" target="_blank">工坊全览 ↗</a><a href="atlas.cro3d" class="main" download>下载全部零件 ↓</a></div></div></header>
+<main><div class="line"><span class="hint">点击部件名看针表，点任一视图放大。工坊链接会导入同一份文件。</span><div><a href="#proof">尺寸与差异</a><a href="shots/overview.png" target="_blank">全部摊开</a></div></div>
+<div class="grid"><nav><input type="search" id="search" placeholder="查部件或编号" aria-label="查部件或编号"><div id="menu"></div></nav>
+<article id="item"><div class="spread"><div><div id="topline"></div><h2 id="name"></h2></div><a id="solo" class="go" target="_blank">工坊单独查看 ↗</a></div>
+<div id="views" class="views"></div><div id="dims" class="hint"></div><br>
+<div class="notes"><section><h3>起针与收尾　</h3><p id="how"></p></section><section class="diff"><h3>形态与试样</h3><p id="diff"></p></section></div>
+<div id="face"></div><details open id="table"><summary>原生针表</summary><div class="data"><table><thead><tr><th>圈 / 行</th><th>工坊针路</th><th>消耗 → 产出</th></tr></thead><tbody id="rows"></tbody></table></div></details>
+<div class="hint">MR 环起　CH 锁针　X 短针　V 一针钩二　A 二并一　T 中长针　SL 引拔　K 跳过　BLO 后半针　FLO 前半针　BOTH 双线圈。色码从标记处生效。</div>
+<details><summary>如何按针表实钩</summary><p>四股牛奶棉、2 mm 钩针，试样起点为每 10 cm 横 28.4 针、纵 30.8 圈。所有环钩默认引拔齐平，首针记号扣，每圈首起 1 锁，纯中长针圈起 2 锁，末针后引拔入首针。起立与收圈引拔不计数，表中明列的 SL、跨洞 CH 计数。</p><p>椭圆 R1 的 CH 数是两面绕钩完成的周界代理，实际中心链数见各件制法。衣身、裙腰和发片等开边行不引拔，另起 1 锁翻面。工坊的敞口弧片按同一观察方向列针，按正面定好起侧，反面行逆读，BLO 与 FLO 随正反面互换。衣身两袖洞以跳针和锁针留出，首末针之间不跨线。</p><p>小件用同一工程针密估算。辅助起链、针表外缝线、线袢、刺绣、压褶不计入工坊针数。微缩配件另做薄片样，再按实测厚度选线。</p></details></article></div>
+<section id="proof"><h3>工坊量测与试装边界</h3><p id="audit"></p>
+<p>整娃目标约 30 cm。头、躯干、腿分别约 7.45、9.92、12.15 cm 高，未扣接缝。左右腿均 40 圈，R22 与 R23 之间从松绿切至肤色，距足底约 <b id="sock"></b> cm。没有另做袜套。所有尺寸来自求解针心，均未实钩、填棉或组合试穿。</p>
+<p>图中的完整领结拆为一条可折的双层结翼、束带与两条尾片。白领左右两片配一片前襟。外套的翻领带、两片驳头和两只袋盖另钩，后摆小开衩尚未表达。棕扣和裙扣用线结或实物扣，未建为钩片。裙子有后开口、十二组内外半针褶线与双色底边，仍需手工压褶。无支撑时袖洞和裙后开口贴近。鞋底与围帮连钩，左右各配一片鞋面及一条搭带，整鞋图仅作参照。</p>
+<p>先用 16 针颈口对头底、70 针帽口对实测头围，确认发束重量。再试袖口过掌、袖山对洞、裙后开口过胯。鞋围帮约 4.35 × 2.61 cm，比图册 4.5 × 2.3 cm 宽，试穿时先用记号扣暂夹鞋面。</p>
+<details><summary>长片团缩试验与求解记录</summary><p>长向起链时，侧束最大跨度仅 3.53 cm，后发仅 2.24 cm。改成短边起、首行即敞开的往返弧片，侧束长约 9.7–9.8 cm，后发约 11.9 cm。保留同圈偏加减，末端弧度仍偏浅。　　</p><p id="hash"></p><a href="report.json" target="_blank">逐行针心与版本</a>　<a href="verify.json" target="_blank">整份复导与独显记录</a></details></section>
+<footer class="hint">图册为腿脚一体版。每张图中的多个视角描述同一件，左右成对件均在工程中分列。原图不随工程分发。</footer></main>
+<script type="module">
+const $=id=>document.getElementById(id),get=async path=>(await fetch(path)).json()
+const [doc,report,v]=await Promise.all(['atlas.cro3d','report.json','verify.json'].map(get))
+const types=['素体','头发','小配件','制服','鞋子'],parts=doc.parts,num=i=>String(i+1).padStart(2,'0'),rows=report.items
+const fig=(src,title)=>'<figure><a href="'+src+'" target="_blank"><img src="'+src+'" alt="'+title+'"></a><figcaption>'+title+'</figcaption></figure>'
+$('stats').textContent='未装配试钩稿　/　'+parts.length+' 件　·　'+v.stitches.toLocaleString()+' 针　·　'+v.rounds+' 圈与行　/　Crochet3D 1.0.0'
+$('sock').textContent=v.parts.at_leg_l.switchCm.toFixed(2)
+$('audit').textContent='标准导出 '+v.exported+' 件，文件复导 '+v.imported+' 件，逐件独显 '+v.solo+' 件。针数校验 '+v.errors+' 错误、'+v.warnings+' 预警。正视针心包围框最小净距约 '+v.minGapXY.toFixed(2)+' cm。'
+$('hash').innerHTML='<code>Studio　'+report.studio+'<br>SDK　'+report.sdk+'<br>SHA-256　'+v.sha256+'</code>'
+let selected=''
+function menu(){
+ const s=$('search').value.trim()
+ $('menu').innerHTML=types.map((name,j)=>{
+ const match=parts.filter((p,i)=>rows[p.id].plate===j&&(name+p.name+num(i)).includes(s))
+ return match.length?'<h4>'+name+'　'+match.length+'</h4>'+match.map(p=>'<a href="#'+p.id+'" class="'+(selected===p.id?'active':'')+'"><span>'+num(parts.indexOf(p))+'</span><i style="background:'+p.color+'"></i>'+p.name+'</a>').join(''):''
+ }).join('')||'没有匹配的部件'
+}
+function show(id){
+ const p=parts.find(x=>x.id===id)||parts[0],r=rows[p.id],idx=parts.indexOf(p)
+ selected=p.id;menu()
+ $('name').textContent=p.name
+ $('topline').textContent=num(idx)+' / 45　'+types[r.plate]+'　·　'+r.rows.length+' 圈或行　·　'+r.st+' 针'
+ $('solo').href='workshop?part='+p.id
+ $('views').innerHTML=['正面','侧面','背面','上方','底部'].map((s,i)=>fig('shots/'+p.id+'_'+i+'.webp',s)).join('')
+ $('dims').textContent='针心宽 × 高 × 深　'+r.size.map(n=>n.toFixed(2)).join(' × ')+' cm　｜　网格边界 '+r.edges.length+' 组，分别含 '+r.edges.join('、')+' 个顶点'
+ $('how').textContent=p.notes;$('diff').textContent=r.diff
+ $('rows').innerHTML=p.pattern.split('\n').map((line,i)=>'<tr><td>R'+(i+1)+'</td><td>'+line.split(': ')[1]+'</td><td>'+(i?r.rows[i].in:'起针')+' → '+r.rows[i].out+'</td></tr>').join('')
+ document.querySelector('.data').scrollTop=0;$('table').open=true
+ $('face').innerHTML=idx?'':'<div class="face"><div><b>原图五官 · 刺绣定位</b><br>按图中头宽归一，左右眼心约在 28% 和 74%，自顶向下约 54%。正面中针记为 0，画面左负右正。R17–21 在 ±5 针处各铺 4 针宽的酒红缎面绣，中央深棕瞳孔，上方白线法结作高光。R16–18 沿上缘回针，两侧外伸 1 针作睫毛。R15 的 ±3 至 ±7 针弧绣眉，嘴从 R23 的 −2 经 R24 的 0 到 R23 的 +2 回针。<br><span class="hint">工坊正中针号（从 1 计）　'+(v.face||[]).map(([i,n])=>'R'+i+' 第'+n+'针').join('　')+'。图中贴眼效果用手绣近似，正式工程无贴图或五官图层。</span></div></div>'
+ const a=document.querySelector('#menu a.active')
+ if(a)$('menu').scrollTop=Math.max(0,a.offsetTop-130)
+}
+$('search').oninput=menu
+window.onhashchange=()=>{if(location.hash.startsWith('#at_')){show(location.hash.slice(1));$('item').scrollIntoView({block:'start'})}}
+show(location.hash.slice(1))
+</script></body></html>
